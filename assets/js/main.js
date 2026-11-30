@@ -185,36 +185,6 @@
       credit: '',
       highlight: '多角色快节奏动作喜剧 · 150 秒剧本改编'
     },
-    {
-      id: 'ai_jinxi', dir: 'ai',
-      duration: '0:15',
-      title: '《锦息》',
-      year: '2026', tags: ['商业短片', '产品概念', 'AI 影像'],
-      role: '概念 / 分镜 / AI 生成 / 剪辑',
-      team: '工作室项目',
-      tools: ['即梦', 'AIGC 视频生成', 'After Effects', '剪辑合成'],
-      result: '', scale: '', teamSize: '',
-      poster: 'images/posters/ai_jinxi.jpg',
-      videoFile: 'ai_jinxi_15s.mp4',
-      desc: '《锦息》产品概念短片：以香液滴落、东方纹样与光雾为视觉核心，15 秒完成品牌调性与产品记忆点的商业表达。',
-      credit: '',
-      highlight: '宇梦造物 · 商业向 AI 概念短片 · 1080p'
-    },
-    {
-      id: 'ai_headphones', dir: 'ai',
-      duration: '0:22',
-      title: '《破界之声》',
-      year: '2026', tags: ['商业短片', '耳机产品', 'AI 影像'],
-      role: '概念 / 分镜 / AI 生成 / 剪辑',
-      team: '工作室项目',
-      tools: ['即梦', 'AIGC 视频生成', 'After Effects', '剪辑合成'],
-      result: '', scale: '', teamSize: '',
-      poster: 'images/posters/ai_headphones.jpg',
-      videoFile: 'ai_headphones_22s.mp4',
-      desc: '《破界之声》耳机产品概念短片：以声波、材质与光影塑造「突破边界」的听觉可视化，22 秒商业概念成片。',
-      credit: '',
-      highlight: '宇梦造物 · 商业向 AI 概念短片 · 1080p'
-    },
     /* ---- 贰 · 交互装置 ---- */
     {
       id: 'itd_shange', dir: 'interactive',
@@ -484,6 +454,12 @@
         { src: 'assets/images/assets3/scene_cave_light.jpg', title: 'AI 场景 · 洞窟天光', desc: 'AI 场景概念 · 光影与体积感' },
         { src: 'assets/images/assets3/scene_night_gate.jpg', title: 'AI 场景 · 夜雪城门', desc: 'AI 场景概念 · 奇幻叙事' },
         { src: 'assets/images/assets3/scene_room.jpg', title: 'AI 场景 · 窗棂山河', desc: 'AI 场景概念 · 室内外景深' }
+,
+        { src: 'assets/images/assets4/scene_temple.jpg', title: '废墟神殿', desc: 'AI 场景概念：坍塌神殿、丁达尔光与石阶长廊' },
+        { src: 'assets/images/assets4/scene_canyon.jpg', title: '峡谷秘境', desc: 'AI 场景概念：峡谷溪流、苔藓与顶部天光' },
+        { src: 'assets/images/assets4/scene_buddha.jpg', title: '巨佛遗构', desc: 'AI 场景概念：巨型石佛与废墟建筑群，俯视构图' },
+        { src: 'assets/images/assets4/board_battlefield.jpg', title: '灾厄战线 · 战场概念九宫格', desc: '战场概念镜头九宫格：红色天幕、巨兽骸骨与插剑大地' },
+        { src: 'assets/images/assets4/bus_seating.jpg', title: '《未散场》EP1 · 车内座位俯视图', desc: 'AI 短剧《未散场》制作图：30 人座客车座位与角色站位俯视图' }
       ]
     },
     {
@@ -637,6 +613,33 @@
       ]
     },
     {
+      slug: 'creatures',
+      group: 'AI 角色 · 怪物设定', en: 'AI CHARACTERS · CREATURES', portrait: false,
+      intro: 'AI 角色设计：从木偶、缚灵到绒毛 IP 与八臂黄鸡佛，含正 / 侧 / 背三视图与设定变体。',
+      items: [
+        { src: 'assets/images/assets4/doll_wood_girl.jpg', title: '木质人偶少女 · 三视图', desc: '木纹质感人偶角色，铜铃发饰与破布长裙，正 / 侧 / 背三视图' },
+        { src: 'assets/images/assets4/bell_monster.jpg', title: '铜铃缚灵 · 三视图', desc: '身背铜铃与木架缚具的鬼怪角色，正 / 侧 / 背三视图与面部特写' },
+        { src: 'assets/images/assets4/plush_sailor.jpg', title: '独眼绒毛怪 · 水手服三视图', desc: '黑色绒毛独眼 IP 角色，藏蓝水手服造型，正 / 侧 / 背三视图' },
+        { src: 'assets/images/assets4/plush_bunny.jpg', title: '缝线布偶兔 · 三视图', desc: '灰色缝线布偶兔角色，红色补丁与 X 形眼睛，三视图' },
+        { src: 'assets/images/assets4/suit_antler.jpg', title: '鹿角独眼怪 · 西装三视图', desc: '鹿角独眼绒毛角色，深蓝条纹西装造型，三视图' },
+        { src: 'assets/images/assets4/pink_antler.jpg', title: '鹿角绒毛少女 · 开衫三视图', desc: '浅粉绒毛鹿角角色，针织开衫与碎花长裙，三视图' },
+        { src: 'assets/images/assets4/dog_demon_a.jpg', title: '黑犬魔将 · 设定 A', desc: '黑犬魔将全身设定：骨杖、青焰灯笼与披风造型' },
+        { src: 'assets/images/assets4/dog_demon_b.jpg', title: '黑犬魔将 · 设定 B', desc: '黑犬魔将另一角度设定：翼、锁链与青焰光源' },
+        { src: 'assets/images/assets4/chicken_general.jpg', title: '黄鸡武将 · 单体设定', desc: 'Q 版黄鸡武将，黑红焰纹战袍与紫色宝珠' },
+        { src: 'assets/images/assets4/chicken_buddha_a.jpg', title: '八臂黄鸡佛 · 设定 A', desc: '八臂黄鸡佛概念：佛光背环、经轮与多臂造型' },
+        { src: 'assets/images/assets4/chicken_buddha_b.jpg', title: '八臂黄鸡佛 · 设定 B', desc: '八臂黄鸡佛概念变体：紫色背景与金属质感细化' }
+      ]
+    },
+    {
+      slug: 'realfig',
+      group: 'AI 写实人物 · 三视图', en: 'AI REALISTIC FIGURES', portrait: false,
+      intro: '写实向 AI 人物：面部特写 + 正 / 侧 / 背三视图，用于短剧角色定妆与一致性测试。',
+      items: [
+        { src: 'assets/images/assets4/real_male_denim.jpg', title: '写实男性 · 牛仔衬衫三视图', desc: '写实向男性角色：面部特写 + 正 / 侧 / 背三视图，牛仔衬衫造型' },
+        { src: 'assets/images/assets4/real_male_hoodie.jpg', title: '写实男性 · 黑卫衣三视图', desc: '写实向男性角色：黑色字母卫衣 + 卡其长裤，三视图与面部特写' }
+      ]
+    },
+    {
       slug: 'fanart',
       group: '二创练习 · 非商用海报', en: 'FAN-ART POSTERS (PRACTICE)', portrait: false,
       intro: 'AI 群像构图与电影感压字排版的个人二创练习，仅作学习展示，非商用。',
@@ -645,6 +648,9 @@
         { src: 'images/process/ultra_poster_2.jpg', title: '《ULTRAAX》二创海报', desc: 'AI 二创练习 · 非商用：大标题压字与英雄群像构图' },
         { src: 'images/process/ultra_poster_3.jpg', title: '《NOVA FORCE》二创海报', desc: 'AI 二创练习 · 非商用：竖版电影海报，冷色调与光效设计' },
         { src: 'images/process/ultra_poster_4.jpg', title: '《GALAXY GUARDIANS》二创海报 · 二', desc: 'AI 二创练习 · 非商用：另一版群像构图与色彩方案' }
+,
+        { src: 'assets/images/assets4/fanart_dogs_a.jpg', title: '火影狗 · 服化设定（非商用二创）', desc: 'AI 二创练习：以犬类角色重绘忍者服化，12 套造型对照，非商用' },
+        { src: 'assets/images/assets4/fanart_dogs_b.jpg', title: '火影狗 · 发型配色设定（非商用二创）', desc: 'AI 二创练习：24 种发色/发型变体对照，非商用' }
       ]
     },
     {
