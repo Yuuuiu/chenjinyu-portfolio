@@ -558,6 +558,33 @@
   /* 创作过程图片组（按项目聚类加前缀，AI 强相关分组置顶） */
   var PROCESS_GALLERY = [
     {
+      slug: 'realfig',
+      group: 'AI 写实人物 · 三视图', en: 'AI REALISTIC FIGURES', portrait: false,
+      intro: '写实向 AI 人物：面部特写 + 正 / 侧 / 背三视图，用于短剧角色定妆与一致性测试。',
+      items: [
+        { src: 'assets/images/assets4/real_male_denim.jpg', title: '写实男性 · 牛仔衬衫三视图', desc: '写实向男性角色：面部特写 + 正 / 侧 / 背三视图，牛仔衬衫造型' },
+        { src: 'assets/images/assets4/real_male_hoodie.jpg', title: '写实男性 · 黑卫衣三视图', desc: '写实向男性角色：黑色字母卫衣 + 卡其长裤，三视图与面部特写' }
+      ]
+    },
+    {
+      slug: 'creatures',
+      group: 'AI 角色 · 怪物设定', en: 'AI CHARACTERS · CREATURES', portrait: false,
+      intro: 'AI 角色设计：从木偶、缚灵到绒毛 IP 与八臂黄鸡佛，含正 / 侧 / 背三视图与设定变体。',
+      items: [
+        { src: 'assets/images/assets4/doll_wood_girl.jpg', title: '木质人偶少女 · 三视图', desc: '木纹质感人偶角色，铜铃发饰与破布长裙，正 / 侧 / 背三视图' },
+        { src: 'assets/images/assets4/bell_monster.jpg', title: '铜铃缚灵 · 三视图', desc: '身背铜铃与木架缚具的鬼怪角色，正 / 侧 / 背三视图与面部特写' },
+        { src: 'assets/images/assets4/plush_sailor.jpg', title: '独眼绒毛怪 · 水手服三视图', desc: '黑色绒毛独眼 IP 角色，藏蓝水手服造型，正 / 侧 / 背三视图' },
+        { src: 'assets/images/assets4/plush_bunny.jpg', title: '缝线布偶兔 · 三视图', desc: '灰色缝线布偶兔角色，红色补丁与 X 形眼睛，三视图' },
+        { src: 'assets/images/assets4/suit_antler.jpg', title: '鹿角独眼怪 · 西装三视图', desc: '鹿角独眼绒毛角色，深蓝条纹西装造型，三视图' },
+        { src: 'assets/images/assets4/pink_antler.jpg', title: '鹿角绒毛少女 · 开衫三视图', desc: '浅粉绒毛鹿角角色，针织开衫与碎花长裙，三视图' },
+        { src: 'assets/images/assets4/dog_demon_a.jpg', title: '黑犬魔将 · 设定 A', desc: '黑犬魔将全身设定：骨杖、青焰灯笼与披风造型' },
+        { src: 'assets/images/assets4/dog_demon_b.jpg', title: '黑犬魔将 · 设定 B', desc: '黑犬魔将另一角度设定：翼、锁链与青焰光源' },
+        { src: 'assets/images/assets4/chicken_general.jpg', title: '黄鸡武将 · 单体设定', desc: 'Q 版黄鸡武将，黑红焰纹战袍与紫色宝珠' },
+        { src: 'assets/images/assets4/chicken_buddha_a.jpg', title: '八臂黄鸡佛 · 设定 A', desc: '八臂黄鸡佛概念：佛光背环、经轮与多臂造型' },
+        { src: 'assets/images/assets4/chicken_buddha_b.jpg', title: '八臂黄鸡佛 · 设定 B', desc: '八臂黄鸡佛概念变体：紫色背景与金属质感细化' }
+      ]
+    },
+    {
       slug: 'concept',
       group: '绣藏 · 概念与分镜', en: 'XIUZANG CONCEPT & PV', portrait: false,
       intro: '《绣藏》概念设计文档与 PV 成片静帧，展示角色、场景与镜头的最终呈现。',
@@ -610,33 +637,6 @@
         { src: 'images/process/td_2.jpg', title: 'TD 节点网络 · 反馈与合成', desc: 'Feedback / Composite 节点链路搭建过程' },
         { src: 'images/process/td_3.jpg', title: 'TD 节点网络 · 图案生成', desc: '图案生成与色彩映射节点网络' },
         { src: 'images/process/td_4.jpg', title: 'TD 节点网络 · 流体交互', desc: '流体交互效果节点网络与实时预览' }
-      ]
-    },
-    {
-      slug: 'creatures',
-      group: 'AI 角色 · 怪物设定', en: 'AI CHARACTERS · CREATURES', portrait: false,
-      intro: 'AI 角色设计：从木偶、缚灵到绒毛 IP 与八臂黄鸡佛，含正 / 侧 / 背三视图与设定变体。',
-      items: [
-        { src: 'assets/images/assets4/doll_wood_girl.jpg', title: '木质人偶少女 · 三视图', desc: '木纹质感人偶角色，铜铃发饰与破布长裙，正 / 侧 / 背三视图' },
-        { src: 'assets/images/assets4/bell_monster.jpg', title: '铜铃缚灵 · 三视图', desc: '身背铜铃与木架缚具的鬼怪角色，正 / 侧 / 背三视图与面部特写' },
-        { src: 'assets/images/assets4/plush_sailor.jpg', title: '独眼绒毛怪 · 水手服三视图', desc: '黑色绒毛独眼 IP 角色，藏蓝水手服造型，正 / 侧 / 背三视图' },
-        { src: 'assets/images/assets4/plush_bunny.jpg', title: '缝线布偶兔 · 三视图', desc: '灰色缝线布偶兔角色，红色补丁与 X 形眼睛，三视图' },
-        { src: 'assets/images/assets4/suit_antler.jpg', title: '鹿角独眼怪 · 西装三视图', desc: '鹿角独眼绒毛角色，深蓝条纹西装造型，三视图' },
-        { src: 'assets/images/assets4/pink_antler.jpg', title: '鹿角绒毛少女 · 开衫三视图', desc: '浅粉绒毛鹿角角色，针织开衫与碎花长裙，三视图' },
-        { src: 'assets/images/assets4/dog_demon_a.jpg', title: '黑犬魔将 · 设定 A', desc: '黑犬魔将全身设定：骨杖、青焰灯笼与披风造型' },
-        { src: 'assets/images/assets4/dog_demon_b.jpg', title: '黑犬魔将 · 设定 B', desc: '黑犬魔将另一角度设定：翼、锁链与青焰光源' },
-        { src: 'assets/images/assets4/chicken_general.jpg', title: '黄鸡武将 · 单体设定', desc: 'Q 版黄鸡武将，黑红焰纹战袍与紫色宝珠' },
-        { src: 'assets/images/assets4/chicken_buddha_a.jpg', title: '八臂黄鸡佛 · 设定 A', desc: '八臂黄鸡佛概念：佛光背环、经轮与多臂造型' },
-        { src: 'assets/images/assets4/chicken_buddha_b.jpg', title: '八臂黄鸡佛 · 设定 B', desc: '八臂黄鸡佛概念变体：紫色背景与金属质感细化' }
-      ]
-    },
-    {
-      slug: 'realfig',
-      group: 'AI 写实人物 · 三视图', en: 'AI REALISTIC FIGURES', portrait: false,
-      intro: '写实向 AI 人物：面部特写 + 正 / 侧 / 背三视图，用于短剧角色定妆与一致性测试。',
-      items: [
-        { src: 'assets/images/assets4/real_male_denim.jpg', title: '写实男性 · 牛仔衬衫三视图', desc: '写实向男性角色：面部特写 + 正 / 侧 / 背三视图，牛仔衬衫造型' },
-        { src: 'assets/images/assets4/real_male_hoodie.jpg', title: '写实男性 · 黑卫衣三视图', desc: '写实向男性角色：黑色字母卫衣 + 卡其长裤，三视图与面部特写' }
       ]
     },
     {
