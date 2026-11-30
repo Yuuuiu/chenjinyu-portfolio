@@ -460,6 +460,9 @@
         { src: 'assets/images/assets4/scene_buddha.jpg', title: '巨佛遗构', desc: 'AI 场景概念：巨型石佛与废墟建筑群，俯视构图' },
         { src: 'assets/images/assets4/board_battlefield.jpg', title: '灾厄战线 · 战场概念九宫格', desc: '战场概念镜头九宫格：红色天幕、巨兽骸骨与插剑大地' },
         { src: 'assets/images/assets4/bus_seating.jpg', title: '《未散场》EP1 · 车内座位俯视图', desc: 'AI 短剧《未散场》制作图：30 人座客车座位与角色站位俯视图' }
+,
+        { src: 'assets/images/assets4/scene_study.jpg', title: '古风书斋 · 窗外山河', desc: 'AI 场景：古风书斋内景与窗外「柳风山河」城景' },
+        { src: 'assets/images/assets4/scene_dragonfire.jpg', title: '青龙焚城', desc: 'AI 场景：青龙喷火与废墟城市，巨物与末世构图' }
       ]
     },
     {
@@ -569,9 +572,55 @@
       items: [
         { src: 'assets/images/assets4/real_male_denim.jpg', title: '写实男性 · 牛仔衬衫三视图', desc: '写实向男性角色：面部特写 + 正 / 侧 / 背三视图，牛仔衬衫造型' },
         { src: 'assets/images/assets4/real_male_hoodie.jpg', title: '写实男性 · 黑卫衣三视图', desc: '写实向男性角色：黑色字母卫衣 + 卡其长裤，三视图与面部特写' }
+,
+        { src: 'assets/images/assets4/real_male_tattoo.jpg', title: '写实男性 · 光头肌肉男三视图', desc: '写实向角色：面部特写 + 正 / 侧 / 背三视图，黑金刺绣 T 恤与金链' },
+        { src: 'assets/images/assets4/real_male_mech.jpg', title: '写实男性 · 银发机械臂三视图', desc: '写实向角色：银发、机械臂与夹克造型，正 / 侧 / 背三视图' }
+      ]
+    },,
+    {
+      slug: 'beastlore',
+      group: 'AI 神兽 · 设定稿', en: 'BEAST LORE & CONCEPT', portrait: false,
+      intro: '工笔风神兽设定：王簪枝、墨角、水墨麒麟、诡翼虎与重明鸟，附材质与部位标注。',
+      items: [
+        { src: 'assets/images/assets4/beast_wangzan.jpg', title: '王簪枝 · 森罗生灵设定', desc: '工笔神兽设定稿：枯木枝角、云蚕丝鬃毛，附材质标注与头 / 尾 / 腿细节' },
+        { src: 'assets/images/assets4/beast_inkhorn.jpg', title: '墨角神兽 · 设定稿', desc: '黑红双色神兽设定：骨质面甲、飘渺灵烟与鎏金纹样，附部位标注' },
+        { src: 'assets/images/assets4/beast_inkqilin.jpg', title: '水墨神兽 · 设定稿', desc: '水墨风神兽设定：古骨面甲、暗红筋骨与鎏金饰环' },
+        { src: 'assets/images/assets4/beast_qilin.jpg', title: '水墨麒麟 · 设定稿', desc: '水墨麒麟设定稿：骨质面甲、灵烟与铜质鎏金细节' },
+        { src: 'assets/images/assets4/beast_wingtiger.jpg', title: '诡翼虎 · 设定稿', desc: '《诡翼虎》神兽设定：墨色羽翼、古金饰件与善恶寓意题记' },
+        { src: 'assets/images/assets4/beast_chongming.jpg', title: '重明鸟 · 设定稿', desc: '《重明》神兽设定：橙蓝火焰鬃毛、鳞纹与金饰' }
       ]
     },
-
+    {
+      slug: 'ghostlore',
+      group: 'AI 鬼怪 · 民俗设定', en: 'GHOST LORE & FOLK', portrait: false,
+      intro: '鬼故事向设定：兔面傀、吊铃索命、轿魂娘与引魂幡，民俗恐怖题材的角色设计。',
+      items: [
+        { src: 'assets/images/assets4/ghost_rabbit.jpg', title: '兔面傀 · 鬼戏设定', desc: '民俗鬼怪设定：兔面具木偶与红绳牵线、破旗鬼寺氛围' },
+        { src: 'assets/images/assets4/ghost_bell.jpg', title: '吊铃索命 · 设定', desc: '鬼故事设定：夜行招魂者，铃铛符纸与幽蓝鬼火' },
+        { src: 'assets/images/assets4/ghost_bride.jpg', title: '轿魂娘 · 设定', desc: '鬼故事设定：轿中女鬼，蛛足与红盖头、白袍长爪' },
+        { src: 'assets/images/assets4/ghost_banner.jpg', title: '引魂幡 · 设定', desc: '鬼故事设定：引魂幡与白袍鬼影，幡旗招魂意象' }
+      ]
+    },
+    {
+      slug: 'demonwar',
+      group: 'AI 妖魔 · 战士设定', en: 'DEMON WARRIORS', portrait: false,
+      intro: '妖魔化战士概念：白狼战将、蛇相僧与狮面妖将，写实风怪物角色设计。',
+      items: [
+        { src: 'assets/images/assets4/demon_wolf.jpg', title: '白狼战将', desc: '白狼战士概念：狼首、尖刺甲与长柄战刀，暗色战场' },
+        { src: 'assets/images/assets4/demon_snake.jpg', title: '蛇相僧', desc: '蛇首人身僧侣概念：佛珠、僧袍与盘绕蛇身' },
+        { src: 'assets/images/assets4/demon_lion.jpg', title: '狮面妖将', desc: '狮面妖将概念：粉鬃狮首、金甲巨刀与山城场景' }
+      ]
+    },
+    {
+      slug: 'plushtoy',
+      group: 'AI 玩偶 · 毛绒设计', en: 'PLUSH TOY DESIGN', portrait: false,
+      intro: '毛绒玩偶设计：独眼红绒、蝙蝠紫绒与花冠紫绒怪，含正 / 侧 / 背视图。',
+      items: [
+        { src: 'assets/images/assets4/plush_red.jpg', title: '独眼红绒玩偶 · 三视图', desc: '毛绒玩偶设计：红色绒毛、独眼与缝线，正 / 侧 / 背三视图' },
+        { src: 'assets/images/assets4/plush_bat.jpg', title: '蝙蝠紫绒玩偶 · 三视图', desc: '毛绒玩偶设计：紫色蝙蝠耳、独眼与钥匙孔肚皮' },
+        { src: 'assets/images/assets4/plush_flower.jpg', title: '花冠紫绒怪 · 双视图', desc: '毛绒玩偶设计：花冠、长舌与藤蔓尾巴的紫色怪物' }
+      ]
+    }
   ];
 
   /* ==================== 数据（伍 · 创作过程 / 工作流） ==================== */
