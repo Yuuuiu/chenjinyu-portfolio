@@ -543,7 +543,7 @@
         { src: 'assets/images/jinxi_keyframe_01_drop.jpg', title: '《锦息》产品概念短片 · 关键帧一', desc: '金色香液滴入水面、东方纹样随涟漪展开的产品概念镜头' },
         { src: 'assets/images/jinxi_keyframe_02_bottle.jpg', title: '《锦息》产品概念短片 · 关键帧二', desc: '产品与光雾氛围的概念镜头，商业向产品视觉提案' }
       ]
-    }
+    },
     {
       slug: 'creatures',
       group: 'AI 角色 · 怪物设定', en: 'AI CHARACTERS · CREATURES', portrait: false,
