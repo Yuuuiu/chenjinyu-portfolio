@@ -544,28 +544,6 @@
         { src: 'assets/images/jinxi_keyframe_02_bottle.jpg', title: '《锦息》产品概念短片 · 关键帧二', desc: '产品与光雾氛围的概念镜头，商业向产品视觉提案' }
       ]
     }
-  ];
-
-  /* ==================== 数据（伍 · 创作过程 / 工作流） ==================== */
-  var PROCESS_STEPS = [
-    { num: '01', name: '概念与叙事', desc: '以文化主题组织世界观、视觉方向与创作立意' },
-    { num: '02', name: '分镜与定妆', desc: '将叙事拆为镜头与角色三视图，锚定画风一致性' },
-    { num: '03', name: 'AIGC 生成', desc: '即梦 / MJ 提示词迭代产出高精画面与动态镜头' },
-    { num: '04', name: '实时交互', desc: '交互作品通过 TD / Processing 建立输入与视觉反馈' },
-    { num: '05', name: '剪辑与脚本', desc: '完成剪辑合成与 ffmpeg 脚本批处理，延展海报与展板' }
-  ];
-
-  /* 创作过程图片组（按项目聚类加前缀，AI 强相关分组置顶） */
-  var PROCESS_GALLERY = [
-    {
-      slug: 'realfig',
-      group: 'AI 写实人物 · 三视图', en: 'AI REALISTIC FIGURES', portrait: false,
-      intro: '写实向 AI 人物：面部特写 + 正 / 侧 / 背三视图，用于短剧角色定妆与一致性测试。',
-      items: [
-        { src: 'assets/images/assets4/real_male_denim.jpg', title: '写实男性 · 牛仔衬衫三视图', desc: '写实向男性角色：面部特写 + 正 / 侧 / 背三视图，牛仔衬衫造型' },
-        { src: 'assets/images/assets4/real_male_hoodie.jpg', title: '写实男性 · 黑卫衣三视图', desc: '写实向男性角色：黑色字母卫衣 + 卡其长裤，三视图与面部特写' }
-      ]
-    },
     {
       slug: 'creatures',
       group: 'AI 角色 · 怪物设定', en: 'AI CHARACTERS · CREATURES', portrait: false,
@@ -584,6 +562,29 @@
         { src: 'assets/images/assets4/chicken_buddha_b.jpg', title: '八臂黄鸡佛 · 设定 B', desc: '八臂黄鸡佛概念变体：紫色背景与金属质感细化' }
       ]
     },
+    {
+      slug: 'realfig',
+      group: 'AI 写实人物 · 三视图', en: 'AI REALISTIC FIGURES', portrait: false,
+      intro: '写实向 AI 人物：面部特写 + 正 / 侧 / 背三视图，用于短剧角色定妆与一致性测试。',
+      items: [
+        { src: 'assets/images/assets4/real_male_denim.jpg', title: '写实男性 · 牛仔衬衫三视图', desc: '写实向男性角色：面部特写 + 正 / 侧 / 背三视图，牛仔衬衫造型' },
+        { src: 'assets/images/assets4/real_male_hoodie.jpg', title: '写实男性 · 黑卫衣三视图', desc: '写实向男性角色：黑色字母卫衣 + 卡其长裤，三视图与面部特写' }
+      ]
+    },
+
+  ];
+
+  /* ==================== 数据（伍 · 创作过程 / 工作流） ==================== */
+  var PROCESS_STEPS = [
+    { num: '01', name: '概念与叙事', desc: '以文化主题组织世界观、视觉方向与创作立意' },
+    { num: '02', name: '分镜与定妆', desc: '将叙事拆为镜头与角色三视图，锚定画风一致性' },
+    { num: '03', name: 'AIGC 生成', desc: '即梦 / MJ 提示词迭代产出高精画面与动态镜头' },
+    { num: '04', name: '实时交互', desc: '交互作品通过 TD / Processing 建立输入与视觉反馈' },
+    { num: '05', name: '剪辑与脚本', desc: '完成剪辑合成与 ffmpeg 脚本批处理，延展海报与展板' }
+  ];
+
+  /* 创作过程图片组（按项目聚类加前缀，AI 强相关分组置顶） */
+  var PROCESS_GALLERY = [
     {
       slug: 'concept',
       group: '绣藏 · 概念与分镜', en: 'XIUZANG CONCEPT & PV', portrait: false,
