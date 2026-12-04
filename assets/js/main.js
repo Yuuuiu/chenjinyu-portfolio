@@ -2108,6 +2108,7 @@
 
   /* ==================== 移动端导航折叠 ==================== */
   var navToggle = byId('navToggle');
+  var navToggleLabel = navToggle && navToggle.querySelector('.nav-toggle-label');
   var siteNav = byId('siteNav');
 
   if (navToggle && siteNav) {
@@ -2227,6 +2228,12 @@
     function select(hash) {
       if (hash === current) { return; }
       current = hash;
+      var selected = links.find(function (a) { return a.getAttribute('href') === hash; });
+      if (navToggleLabel && selected) {
+        var label = selected.textContent.trim();
+        navToggleLabel.textContent = label;
+        navToggle.setAttribute('aria-label', '导航菜单，当前：' + label);
+      }
       links.forEach(function (a) {
         var active = a.getAttribute('href') === hash;
         a.classList.toggle('active', active);
