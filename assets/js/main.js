@@ -21,7 +21,7 @@
   }
 
   function imgUrl(p) {
-    if (p === 'images/gallery/portfolio-sanyuesan-v4.svg' || p === 'images/gallery/portfolio-merch-v4.svg') return p;
+    if (p === 'images/gallery/portfolio-sanyuesan-v4-mobile.jpg' || p === 'images/gallery/portfolio-merch-v4-mobile.jpg') return p;
     if (!p) { return p; }
     if (p.indexOf('images/gallery/course-selected/') === 0) { return p; }
     if (p.indexOf('assets/') === 0) {
@@ -324,8 +324,8 @@
         { src: 'images/gallery/ip_guqi_1.jpg', title: '《古器争鸣》文物拟人 IP · 展板一', desc: '青铜器拟人角色卡牌设计 · 组队项目' },
         { src: 'images/gallery/ip_guqi_2.jpg', title: '《古器争鸣》文物拟人 IP · 展板二', desc: '青铜器拟人角色卡牌设计 · 组队项目' },
         { src: 'images/gallery/board_adcal.jpg', title: '《AD钙奶 · 成长营养搭子》品牌 IP', desc: '消费心理与品牌传播课程 · 品牌 IP 视觉' },
-        { src: 'images/gallery/portfolio-sanyuesan-v4.svg', title: '《三月三的起源与流传》游戏角色 IP', desc: '设计基础课程 · 展板重制｜文化线索、角色设定与游戏界面' },
-        { src: 'images/gallery/portfolio-merch-v4.svg', title: 'IP 文创衍生设计', desc: '体验设计课程 · 展板重制｜蟠龙纹与文创产品概念' }
+        { src: 'images/gallery/portfolio-sanyuesan-v4-mobile.jpg', title: '《三月三的起源与流传》游戏角色 IP', desc: '设计基础课程 · 展板重制｜文化线索、角色设定与游戏界面' },
+        { src: 'images/gallery/portfolio-merch-v4-mobile.jpg', title: 'IP 文创衍生设计', desc: '体验设计课程 · 展板重制｜蟠龙纹与文创产品概念' }
       ]
     },
     {
@@ -1261,7 +1261,7 @@
                   (it.href ? ' data-href="' + it.href + '"' : '') +
                   ' aria-label="查看 ' + it.title + '">' +
                   '<div class="g-thumb">' +
-                    '<img src="' + imgUrl(it.src) + '" alt="' + it.title + ' · ' + g.group + '" ' + wAttr + ' loading="lazy" decoding="async">' +
+                    '<img src="' + imgUrl(it.src) + '" alt="' + it.title + ' · ' + g.group + '" ' + wAttr + ' loading="' + (it.src.endsWith('-v4-mobile.jpg') ? 'eager' : 'lazy') + '" decoding="async">' +
                     '<span class="g-zoom" aria-hidden="true">' + (it.href ? '↗' : '＋') + '</span>' +
                   '</div>' +
                   '<figcaption>' +
