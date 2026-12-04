@@ -1823,6 +1823,20 @@
       }).join('') + '</div></section>';
   }
 
+  function renderPalmEvidence() {
+    return '<section class="xiuzang-evidence" aria-labelledby="palmEvidenceTitle">' +
+      '<p class="case-kicker">SCRIPT TO SCREEN · 从剧本到分镜</p>' +
+      '<h5 id="palmEvidenceTitle">把一个没兑现的约定，拆成一条镜头线</h5>' +
+      '<p class="case-idea">前期剧本从父亲没兑现的海滩之约出发，用现实、记忆和幻境来回切换。这里摘的是制作思路，不是成片的逐镜复刻。</p>' +
+      '<details class="xiuzang-exploration xiuzang-process"><summary>创作过程档案｜剧本、分镜、道具</summary>' +
+      '<div class="xiuzang-process-grid">' +
+      '<section><h6>01 · 先交代这个约定</h6><p>从车里的对话切入，先让观众知道父亲答应了什么。这样后面即使切到幻境，观众也知道他放不下的是谁、是哪件事。</p></section>' +
+      '<section><h6>02 · 用重复场景连接现实和幻境</h6><p>分镜稿把台阶当成反复出现的空间，让声音先跨过场景，再改变画面，让观众先感到不对劲，再意识到这是记忆。</p></section>' +
+      '<section><h6>03 · 给记忆一个能看见的东西</h6><p>前期把录像带、玩具熊分别列进道具表。这些可以反复出现的物件，比增加解释台词更适合提醒观众前后两幕有关联。</p></section>' +
+      '</div></details>' +
+      '</section>';
+  }
+
   function renderProjectNotes(id) {
     var note = PROJECT_NOTES[id];
     if (!note) { return ''; }
@@ -1840,7 +1854,7 @@
     return '<section class="project-note" aria-label="案例拆解">' +
       '<p class="case-kicker">CASE STUDY · 工作流与案例拆解</p>' +
       '<h4 class="case-focus">' + note.focus + '</h4><p class="case-idea">' + note.idea + '</p>' +
-      (id === 'ai_xiuzhang' ? renderXiuzangEvidence() : '') +
+      (id === 'ai_xiuzhang' ? renderXiuzangEvidence() : (id === 'ai_cannes' ? renderPalmEvidence() : '')) +
       '<ol class="case-steps">' + note.steps.map(function (step, i) {
         return '<li><span class="case-step-num">0' + (i + 1) + '</span><h5>' + step.title + '</h5><p>' + step.text + '</p></li>';
       }).join('') + '</ol>' +
