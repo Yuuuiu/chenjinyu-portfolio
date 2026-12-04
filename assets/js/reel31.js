@@ -6,8 +6,8 @@
   const close = dialog.querySelector('.reel-close');
   const video = dialog.querySelector('video');
   const alert = dialog.querySelector('.reel-alert');
-  const local = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-  const src = local ? video.dataset.local : video.dataset.public;
+  const preview = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  const src = preview ? 'assets/videos/chenjinyu_showreel_31s.mp4' : video.dataset.public;
   opener.addEventListener('click', () => {
     if (dialog.open) return;
     alert.hidden = true;

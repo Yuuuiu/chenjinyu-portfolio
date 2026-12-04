@@ -9,7 +9,7 @@
   /* ==================== 资源源 ==================== */
   /* 国内加速：视频与图片全部托管在阿里云 OSS（上海），GitHub Pages 只承载 HTML/CSS/JS */
   var LOCAL_PREVIEW = window.location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\]|(?:10\.\d+|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d+\.\d+)$/.test(window.location.hostname);
-  var VIDEO_BASE = LOCAL_PREVIEW ? 'videos/' : 'https://chenjinyu-portfolio.oss-cn-shanghai.aliyuncs.com/videos/';
+  var VIDEO_BASE = 'https://chenjinyu-portfolio.oss-cn-shanghai.aliyuncs.com/videos/';
   var IMG_BASE = 'https://chenjinyu-portfolio.oss-cn-shanghai.aliyuncs.com/';
 
   /* 图片路径统一转换：本地相对路径 → OSS 直链 */
@@ -21,7 +21,9 @@
   }
 
   function imgUrl(p) {
+    if (p === 'images/gallery/portfolio-sanyuesan-v4.svg' || p === 'images/gallery/portfolio-merch-v4.svg') return p;
     if (!p) { return p; }
+    if (p.indexOf('images/gallery/course-selected/') === 0) { return p; }
     if (p.indexOf('assets/') === 0) {
       return LOCAL_PREVIEW ? p : (IMG_BASE + 'images/' + p.split('/').pop());
     }
@@ -322,8 +324,8 @@
         { src: 'images/gallery/ip_guqi_1.jpg', title: '《古器争鸣》文物拟人 IP · 展板一', desc: '青铜器拟人角色卡牌设计 · 组队项目' },
         { src: 'images/gallery/ip_guqi_2.jpg', title: '《古器争鸣》文物拟人 IP · 展板二', desc: '青铜器拟人角色卡牌设计 · 组队项目' },
         { src: 'images/gallery/board_adcal.jpg', title: '《AD钙奶 · 成长营养搭子》品牌 IP', desc: '消费心理与品牌传播课程 · 品牌 IP 视觉' },
-        { src: 'images/gallery/board_designbasics.jpg', title: '《三月三的起源与流传》游戏角色 IP', desc: '设计基础课程 · 民族文化角色设定与游戏界面延展' },
-        { src: 'images/gallery/ip_wenchuang.jpg', title: 'IP 文创衍生设计', desc: '体验设计课程 · IP 衍生品设计方案' }
+        { src: 'images/gallery/portfolio-sanyuesan-v4.svg', title: '《三月三的起源与流传》游戏角色 IP', desc: '设计基础课程 · 展板重制｜文化线索、角色设定与游戏界面' },
+        { src: 'images/gallery/portfolio-merch-v4.svg', title: 'IP 文创衍生设计', desc: '体验设计课程 · 展板重制｜蟠龙纹与文创产品概念' }
       ]
     },
     {
@@ -423,15 +425,9 @@
       group: 'AI 角色 · 三视图合集', en: 'AI CHARACTERS · TURNAROUND', portrait: false,
       intro: 'AI 角色设计三视图与服装细节。',
       items: [
-        { src: 'assets/images/bulk/char_01.jpg', title: 'AI 角色设定 · 01', desc: 'AI 角色设计 · 三视图与服装细节' },
-        { src: 'assets/images/bulk/char_02.jpg', title: 'AI 角色设定 · 02', desc: 'AI 角色设计 · 三视图与服装细节' },
-        { src: 'assets/images/bulk/char_03.jpg', title: 'AI 角色设定 · 03', desc: 'AI 角色设计 · 三视图与服装细节' },
-        { src: 'assets/images/bulk/char_04.jpg', title: 'AI 角色设定 · 04', desc: 'AI 角色设计 · 三视图与服装细节' },
         { src: 'assets/images/bulk/char_05.jpg', title: 'AI 角色设定 · 05', desc: 'AI 角色设计 · 三视图与服装细节' },
-        { src: 'assets/images/bulk/char_06.jpg', title: 'AI 角色设定 · 06', desc: 'AI 角色设计 · 三视图与服装细节' },
         { src: 'assets/images/bulk/char_07.jpg', title: 'AI 角色设定 · 07', desc: 'AI 角色设计 · 三视图与服装细节' },
-        { src: 'assets/images/bulk/char_08.jpg', title: 'AI 角色设定 · 08', desc: 'AI 角色设计 · 三视图与服装细节' },
-        { src: 'assets/images/bulk/char_09.jpg', title: 'AI 角色设定 · 09', desc: 'AI 角色设计 · 三视图与服装细节' }
+        { src: 'assets/images/bulk/char_08.jpg', title: 'AI 角色设定 · 08', desc: 'AI 角色设计 · 三视图与服装细节' }
       ]
     },
     {
@@ -508,6 +504,29 @@
         { src: 'images/gallery/board_wusheng.jpg', title: '《无声暗涌》展板', desc: '情绪物质化动态影像 · Ae 结课' },
         { src: 'images/gallery/board_guhuai.jpg', title: '《孤怀楚殇》前期内容展板', desc: '屈原文化数字创作 · 综合创作5（第十组）' },
         { src: 'images/gallery/board_qiehuang.jpg', title: '《茄香味俱全》展板', desc: '视听语言课程结课' }
+      ]
+    },
+    {
+      slug: 'course-ui',
+      group: 'UI 与体验设计', en: 'UI & EXPERIENCE DESIGN', portrait: true,
+      intro: '三组课程设计：壮锦数字大屏的研究与体验、《织梦壮乡》的信息架构与功能界面，以及《食韵中华》的移动端高保真。',
+      items: [
+        { src: 'images/gallery/course-selected/brocade-research.jpg', title: '壮锦数字大屏 · 用户研究与体验路径', desc: '用户画像、旅程图与样机概念 · 课程设计' },
+        { src: 'images/gallery/course-selected/weave-system.jpg', title: '《织梦壮乡》01 · 界面规范', desc: '信息架构、视觉与布局规范 · 体验设计团队项目' },
+        { src: 'images/gallery/course-selected/weave-features.jpg', title: '《织梦壮乡》02 · 功能展示', desc: '文化总览、工艺与数字传承模块 · 高保真方案' },
+        { src: 'images/gallery/course-selected/weave-dashboard.jpg', title: '《织梦壮乡》03 · 大屏首页', desc: '放大查看界面分区和图表布局 · 高保真原型' },
+        { src: 'images/gallery/course-selected/food-home.jpg', title: '《食韵中华》 · 首页', desc: '移动端高保真 · 美食内容信息层级' },
+        { src: 'images/gallery/course-selected/food-map.jpg', title: '《食韵中华》 · 美食地图', desc: '移动端高保真' },
+        { src: 'images/gallery/course-selected/food-community.jpg', title: '《食韵中华》 · 美食社区', desc: '移动端高保真 · 社区内容与互动入口' }
+      ]
+    },
+    {
+      slug: 'course-3d',
+      group: '三维场景', en: '3D ENVIRONMENT', portrait: false,
+      intro: '《秋月共赏》是大二 Cinema 4D 课程的场景作品。先看成图，再看展板里怎么组织物件、构图和色彩。',
+      items: [
+        { src: 'images/gallery/course-selected/moon-render.jpg', title: '《秋月共赏》 · 场景渲染', desc: 'Cinema 4D 课程作品 · 场景成图' },
+        { src: 'images/gallery/course-selected/moon-board.jpg', title: '《秋月共赏》 · 设计展板', desc: '设计说明与画面细节 · 点击查看大图' }
       ]
     },
     {
@@ -836,12 +855,6 @@
       desc: '自动化批量制卡脚本：统一全片字卡排版与配色规范，显著提升视频后期出片效率。'
     },
     {
-      file: 'docs/code/audio_visual_interaction.pde', lang: 'Processing',
-      name: 'audio_visual_interaction.pde',
-      title: '山歌回音壁 · 音画互动核心源码',
-      desc: '《山歌回音壁》声光互动装置核心：声音信号实时驱动灯光与画面联动（国二作品同源）。'
-    },
-    {
       file: 'docs/code/realtime_interactive.pde', lang: 'Processing',
       name: 'realtime_interactive.pde',
       title: '实时互动展示 · Processing 源文件',
@@ -978,7 +991,7 @@
         { title: '成果', text: '获中国好创意大赛学术组国家级二等奖。' }
       ],
       images: [],
-      docs: [{ href: fileUrl('docs/code/audio_visual_interaction.pde'), label: '音画互动核心源码', kind: '源码', download: true }]
+      docs: []
     },
     ai_dasheng: {
       focus: '暗黑科幻概念片 / 废墟战场大场面 / 即梦动态探索',
@@ -1045,7 +1058,8 @@
       images: [
         'assets/images/xinmai_board_1.jpg',
         'assets/images/xinmai_board_2.jpg',
-        'assets/images/xinmai_board_3.jpg'
+        'assets/images/xinmai_board_3.jpg',
+        'images/gallery/course-selected/xinmai-installation.jpg'
       ],
       docs: [
         { href: fileUrl('docs/xinmai_design.pdf'), label: '多感官情绪互动装置设计', kind: 'PDF' },
@@ -1239,7 +1253,7 @@
             '<span class="g-group-count">' + g.items.length + ' 件 · 点击查看大图</span>' +
           '</div>' +
           (g.intro ? '<p class="g-group-intro">' + g.intro + '</p>' : '') +
-          '<div class="gallery-grid">' +
+          '<div class="gallery-grid" id="grid-gallery-' + g.slug + '">' +
             g.items.map(function (it, i) {
               return '' +
                 '<figure class="gallery-item' + (g.portrait ? ' g-portrait' : '') + (it.href ? ' is-link' : '') + '"' +
@@ -1257,7 +1271,7 @@
                 '</figure>';
             }).join('') +
           '</div>' +
-          (g.items.length > 8 ? '<div class="gallery-expand-wrap"><button class="gallery-expand" type="button" data-total="' + g.items.length + '">展开全部 ' + g.items.length + ' 件 ＋</button></div>' : '') +
+          (g.items.length > 8 ? '<div class="gallery-expand-wrap gallery-more"><button class="gallery-expand" type="button" data-total="' + g.items.length + '" aria-expanded="false" aria-controls="grid-gallery-' + g.slug + '"><span class="gallery-more-label">查看更多作品</span><span class="gallery-more-count">另 ' + (g.items.length - 8) + ' 件</span><span class="gallery-more-chevron" aria-hidden="true"></span></button></div>' : '') +
         '</div>';
     }).join('');
 
@@ -1576,6 +1590,13 @@
       if (!group) { return; }
       var expanded = group.classList.toggle('expanded');
       var total = btn.getAttribute('data-total') || '';
+      var label = btn.querySelector('.gallery-more-label');
+      if (label) {
+        btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        label.textContent = expanded ? '收起作品' : '查看更多作品';
+        if (!expanded && btn.getBoundingClientRect().top < 90) group.scrollIntoView({ block: 'start' });
+        return;
+      }
       btn.textContent = expanded ? '收起 －' : ('展开全部 ' + total + ' 件 ＋');
       if (!expanded) {
         group.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1834,6 +1855,7 @@
       '<section><h6>02 · 用重复场景连接现实和幻境</h6><p>分镜稿把台阶当成反复出现的空间，让声音先跨过场景，再改变画面，让观众先感到不对劲，再意识到这是记忆。</p></section>' +
       '<section><h6>03 · 给记忆一个能看见的东西</h6><p>前期把录像带、玩具熊分别列进道具表。这些可以反复出现的物件，比增加解释台词更适合提醒观众前后两幕有关联。</p></section>' +
       '</div></details>' +
+      '' +
       '</section>';
   }
 
@@ -1946,7 +1968,7 @@
     } else {
       if (wrap) { wrap.classList.remove('bili-mode'); }
       if (bili) { bili.classList.remove('active'); bili.innerHTML = ''; }
-      currentVideoUrl = VIDEO_BASE + ((!LOCAL_PREVIEW && work.videoFile) || (work.id + '.mp4'));
+      currentVideoUrl = VIDEO_BASE + (work.videoFile || (work.id + '.mp4'));
       modalVideo.pause();
       modalVideo.setAttribute('preload', 'none');
       modalVideo.setAttribute('poster', imgUrl(work.poster || ('images/posters/' + work.id + '.jpg')));
@@ -2101,6 +2123,15 @@
         navToggle.setAttribute('aria-expanded', 'false');
       }
     });
+    document.addEventListener('click', function (e) {
+      if (siteNav.classList.contains('open') && !siteNav.contains(e.target) && !navToggle.contains(e.target)) navToggle.click();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && siteNav.classList.contains('open')) {
+        navToggle.click();
+        navToggle.focus();
+      }
+    });
   }
 
   /* ==================== 导航「更多」下拉 ==================== */
@@ -2157,10 +2188,6 @@
     for (var i = 0; i < els.length; i++) {
       els[i].classList.add('visible', 'force-visible');
     }
-    var cards = sec.querySelectorAll('.work-card, .gallery-item, .dir-card');
-    for (var j = 0; j < cards.length; j++) {
-      cards[j].classList.add('reveal-in');
-    }
   }
 
   function initAnchorReveal() {
@@ -2186,30 +2213,62 @@
 
   /* ==================== 当前区块导航高亮 ==================== */
   function initActiveNav() {
-    var links = Array.prototype.slice.call(
-      document.querySelectorAll('.site-nav a[href^="#"]')
-    );
-    var map = {};
-    links.forEach(function (a) {
-      var id = a.getAttribute('href').slice(1);
-      var sec = byId(id);
-      if (sec) { map[id] = a; }
-    });
+    var links = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[href^="#"]'));
+    var header = document.querySelector('.site-header');
+    var more = byId('navMoreToggle');
+    var sections = links.map(function (a) {
+      var hash = a.getAttribute('href');
+      return { hash: hash, el: byId(hash.slice(1)), inMore: !!a.closest('.nav-more-menu') };
+    }).filter(function (s) { return s.el; });
+    if (!sections.length) { return; }
 
-    if (!('IntersectionObserver' in window)) { return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) { return; }
-        links.forEach(function (a) { a.classList.remove('active'); a.removeAttribute('aria-current'); });
-        var link = map[entry.target.id];
-        if (link) { link.classList.add('active'); link.setAttribute('aria-current', 'true'); }
+    var current = '';
+    var scheduled = false;
+    function select(hash) {
+      if (hash === current) { return; }
+      current = hash;
+      links.forEach(function (a) {
+        var active = a.getAttribute('href') === hash;
+        a.classList.toggle('active', active);
+        if (active) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
       });
-    }, { rootMargin: '-40% 0px -55% 0px' });
+      if (more) more.classList.toggle('section-active', sections.some(function (s) {
+        return s.hash === hash && s.inMore;
+      }));
+    }
+    function selectAnchor() {
+      var hash = window.location.hash.replace(/^(#(?:gallery|process))-.+$/, '$1');
+      if (sections.some(function (s) { return s.hash === hash; })) select(hash);
+    }
+    function followScroll() {
+      scheduled = false;
+      var line = Math.max(0, header ? header.getBoundingClientRect().bottom : 0) + 20;
+      var hash = sections[0].hash;
+      for (var i = 1; i < sections.length; i++) {
+        if (sections[i].el.getBoundingClientRect().top > line) { break; }
+        hash = sections[i].hash;
+      }
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max > 0 && window.scrollY >= max - 2) hash = sections[sections.length - 1].hash;
+      select(hash);
+    }
+    function schedule() {
+      if (scheduled) { return; }
+      scheduled = true;
+      window.requestAnimationFrame(followScroll);
+    }
 
-    Object.keys(map).forEach(function (id) {
-      var el = byId(id);
-      if (el) { io.observe(el); }
+    select('#home');
+    selectAnchor();
+    links.forEach(function (a) {
+      a.addEventListener('click', function () { select(a.getAttribute('href')); });
     });
+    window.addEventListener('hashchange', function () { selectAnchor(); schedule(); });
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('pageshow', schedule);
+    schedule();
   }
 
   /* ==================== 金色粒子背景 ==================== */
@@ -2239,6 +2298,18 @@
   renderFeatured();
   renderDirections();
   renderWorks();
+  if (byId('grid-ai')) {
+    var extras = document.createElement('details');
+    extras.className = 'ai-extra-video';
+    extras.innerHTML = '<summary>更多影像 <span>1 部</span></summary>' +
+      '<div class="ai-extra-content"><h3>《余韵》香水概念广告</h3>' +
+      '<video controls playsinline preload="none" aria-label="《余韵》15 秒香水概念广告" ' +
+      'poster="assets/images/afterglow_refined_cover.jpg" src="assets/videos/afterglow_refined.mp4"></video></div>';
+    byId('grid-ai').insertAdjacentElement('afterend', extras);
+    extras.addEventListener('toggle', function () {
+      if (!extras.open) extras.querySelector('video').pause();
+    });
+  }
   renderGallery();
   renderProcess();
   renderWriting();

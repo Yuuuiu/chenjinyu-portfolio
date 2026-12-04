@@ -158,7 +158,7 @@
   /* ---------- 磁吸 ---------- */
   function initMagnetic() {
     if (!hasHover || reduce) { return; }
-    var els = document.querySelectorAll('.site-nav a, .featured-card, .brand, .hero-scroll');
+    var els = document.querySelectorAll('.featured-card, .brand, .hero-scroll');
     [].forEach.call(els, function (el) {
       el.addEventListener('mousemove', function (e) {
         var r = el.getBoundingClientRect();
