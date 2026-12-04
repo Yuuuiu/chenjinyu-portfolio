@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
@@ -59,6 +59,7 @@
   <link rel="stylesheet" href="assets/css/polish.css">
   <link rel="stylesheet" href="assets/css/theme-editorial.css">
   <link rel="stylesheet" href="assets/css/theme-mono.css">
+  <link rel="stylesheet" href="assets/css/reel31.css">
 </head>
 <body>
   <a class="skip-link" href="#home">跳到主要内容</a>
@@ -82,7 +83,6 @@
       </a>
       <nav class="site-nav" id="siteNav" aria-label="主导航">
         <a href="#home" class="active">首页</a>
-        <button class="nav-showreel" type="button" data-showreel>Showreel</button>
         <a href="#ai">AI 影像</a>
         <a href="#interactive">交互装置</a>
         <a href="#film">影视创作</a>
@@ -123,12 +123,16 @@
           <li><span id="photoCount">73</span> 张图集 · <span id="writingCount">9</span> 份策划文档</li>
         </ul>
         <div class="hero-actions">
-          <button class="btn-primary btn-showreel" type="button" data-showreel>▶ 播放 60 秒 Showreel</button>
           <a class="btn-ghost" href="https://chenjinyu-portfolio.oss-cn-shanghai.aliyuncs.com/files/resume.pdf" target="_blank" rel="noopener">下载简历 PDF</a>
           <button class="btn-ghost" type="button" data-copy-text="17377121184">复制微信号</button>
         </div>
         <div class="hero-featured">
-          <p class="featured-head">核心代表作&nbsp;&nbsp;FEATURED WORKS（点击观看成片与工作流拆解）</p>
+          <div class="reel-featured-line">
+            <p class="featured-head">核心代表作&nbsp;&nbsp;FEATURED WORKS</p>
+            <button type="button" id="reel31Open" class="reel-entry" aria-haspopup="dialog" aria-controls="reel31Dialog">
+              <span class="reel-entry-icon" aria-hidden="true">▶</span> 看 31 秒精选
+            </button>
+          </div>
           <div class="featured-grid" id="featuredGrid"></div>
         </div>
       </div>
@@ -415,6 +419,26 @@
       </figcaption>
     </figure>
   </div>
+
+  <dialog id="reel31Dialog" class="reel-dialog" aria-labelledby="reel31Title">
+    <div class="reel-panel">
+      <div class="reel-top">
+        <div>
+          <p class="reel-kicker">SHOWREEL / 00:31</p>
+          <h2 id="reel31Title">作品精选</h2>
+        </div>
+        <button type="button" class="reel-close" aria-label="关闭作品精选" autofocus>×</button>
+      </div>
+      <video controls playsinline preload="none"
+        poster="assets/images/showreel_31s_cover.jpg"
+        aria-label="陈锦育 31 秒 AIGC 影像作品精选"
+        data-local="assets/videos/chenjinyu_showreel_31s.mp4"
+        data-public="https://chenjinyu-portfolio.oss-cn-shanghai.aliyuncs.com/videos/chenjinyu_showreel_31s.mp4"></video>
+      <p class="reel-alert" role="status" hidden>暂时无法播放。请关闭后重试，也可以先看下方的单部代表作。</p>
+      <p class="reel-caption">绣藏 <span>／</span> 倒退的棕榈叶 <span>／</span> 盐阳叹</p>
+    </div>
+  </dialog>
+  <script src="assets/js/reel31.js" defer></script>
 
   <noscript>
     <p style="text-align:center;padding:20px;color:#6B6B6B;">
