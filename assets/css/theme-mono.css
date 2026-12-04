@@ -75,3 +75,15 @@ img { filter: none; }
 .work-card .cover {
   background: #ececeb !important;
 }
+
+/* 《绣藏》公开 PV 画面：概念到镜头 */
+.xiuzang-evidence{margin:1.25rem 0;padding:1rem 0;border-block:1px solid currentColor}
+.xiuzang-evidence h5{font:inherit;font-size:1.12rem;font-weight:700;margin:.3rem 0 .45rem}
+.xiuzang-evidence .xiuzang-evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.xiuzang-evidence .xiuzang-evidence-frame{margin:0;min-width:0;cursor:default;overflow:hidden}
+.xiuzang-evidence .xiuzang-evidence-frame img{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover}
+.xiuzang-evidence figcaption{padding:.65rem .7rem;line-height:1.5;text-align:left}
+.xiuzang-evidence figcaption p{margin:.22rem 0 0;font-size:.86rem}
+@media(max-width:600px){.xiuzang-evidence .xiuzang-evidence-grid{grid-template-columns:minmax(0,1fr)}}
+.xiuzang-exploration{background:rgba(125,125,125,.08);padding:.7rem .9rem;margin:.85rem 0;border-radius:8px}.xiuzang-exploration h6{font:inherit;font-weight:700;margin:0 0 .35rem}.xiuzang-exploration ul{margin:0;padding-inline-start:1.25em}.xiuzang-exploration li{margin:.2rem 0;line-height:1.55}
+.xiuzang-process summary{font-weight:700;cursor:pointer}.xiuzang-process-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin-top:.65rem}.xiuzang-process-grid section{padding:.65rem;background:rgba(125,125,125,.07);border-radius:6px}.xiuzang-process-grid section p{margin:.4rem 0;line-height:1.55}.xiuzang-process-grid section a{text-decoration:underline;text-underline-offset:.16em;font-size:.86rem}@media(max-width:600px){.xiuzang-process-grid{grid-template-columns:minmax(0,1fr)}}

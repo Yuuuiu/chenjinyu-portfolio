@@ -899,14 +899,12 @@
       idea: '从 191 页《道藏三千：非遗证道录》世界观出发，将道家符箓与非遗纹样转译为可落地生产的 AI 漫剧角色、场景与 PV 镜头叙事。',
       steps: [
         { title: '世界观与剧本', text: '先搭建完整非遗证道体系与角色设定，再输出完整剧本文本，确保长线叙事逻辑自洽。' },
-        { title: '概念与 PV 分镜', text: '完成两版概念设计定调视觉基调，逐镜绘制神兽与灾厄战线 PV 分镜原画，锚定构图与运镜。' },
+        { title: '概念与 PV 分镜', text: '完成两版概念设计定调视觉基调，用 PV 分镜明确构图与运镜。' },
         { title: 'AI 生成与成片交付', text: '结合即梦等 AIGC 工具完成画面与动态生成，配合后期剪辑与主视觉海报延展，团队协作完成西湖新风 AI 漫剧创作大赛提交。' }
       ],
       images: [
         'images/process/concept_xiuzang_1.jpg',
         'images/process/concept_xiuzang_2.jpg',
-        'images/process/xiuzang_frame_beast_1.jpg',
-        'images/process/xiuzang_frame_catastrophe_1.jpg',
         'images/gallery/poster_xiuzang_2.jpg',
         'images/gallery/poster_xiuzang_3.jpg'
       ],
@@ -1799,6 +1797,32 @@
     }).join('');
   }
 
+  function renderXiuzangEvidence() {
+    var examples = [
+      { img: 'assets/images/bulk/xiuzang_pv_02.jpg', label: '01 · 羽翼同行', text: '银蓝衣装与偏暖的披肩在紫色羽翼前形成对比；两个人物仍能从高速运动的背景里被认出来。' },
+      { img: 'assets/images/bulk/xiuzang_pv_04.jpg', label: '02 · 近景对峙', text: '近景把重点从奇观转回人物。灰蓝衣袖和深色对手形成对比，观众能先读到挡手动作，再看清两人的距离。' }
+    ];
+    return '<section class="xiuzang-evidence" aria-labelledby="xiuzangEvidenceTitle">' +
+      '<p class="case-kicker">DESIGN TO SCREEN · 概念到镜头</p>' +
+      '<h5 id="xiuzangEvidenceTitle">从角色设定到 PV 镜头</h5>' +
+      '<p class="case-idea">前期设定先明确衣料、配色和人物轮廓；到了分镜，再用景别、光线和动作改变观众先看到什么。下面两张是已发布的 PV 静帧，不是三视图或内部设定原稿。</p>' +
+      '<div class="xiuzang-exploration"><h6>前期探索 · 角色方法</h6>' +
+      '<ul><li><b>先用特写定脸：</b>把眼型、脸型和辨识细节放在一张近脸图里，作为后续镜头的参照。</li>' +
+      '<li><b>再用正侧背检查轮廓：</b>对照衣摆、披肩和道具位置，换角度时也能核对造型。</li>' +
+      '<li><b>单独试材质：</b>概念阶段并行探索靛蓝蜡染、布料纹理与瓷裂质感。这里记录的是尝试，不表示每一项都进入了成片。</li></ul></div>' +
+      '<details class="xiuzang-exploration xiuzang-process"><summary>创作过程档案｜设定、分镜、提示词</summary>' +
+      '<div class="xiuzang-process-grid">' +
+      '<section><h6>01 · 世界观设定</h6><p>「四域匠界」以非遗技艺区分世界的不同地域。重点不只是造型：把匠人的技艺、材料和付出代价写成规则，再让这些规则影响角色与场景。</p><a href="' + fileUrl('docs/daozang_worldbuilding.pdf') + '" target="_blank" rel="noopener">查看已公开的完整设定集 ↗</a></section>' +
+      '<section><h6>02 · PV 分镜计划</h6><p>剧情推进稿的计划约为 3 分 15 秒、85–90 镜。远景先交代位置，中景交代动作，特写接情绪或反应。这个数字是前期计划，不是最终成片的镜头数。</p><a href="https://chenjinyu-portfolio.oss-cn-shanghai.aliyuncs.com/docs/xiuzang_pv_storyboard.pdf" target="_blank" rel="noopener">查看已公开的分镜原稿（约 75 MB）↗</a></section>' +
+      '<section><h6>03 · 分集探索</h6><p>分镜副本把 PV、第一集到第三集及角色拆开整理。这里展示制作准备，不把分集草案当作已交付的正片。</p></section>' +
+      '<section><h6>04 · 提示词模板</h6><p><b>固定：</b>面部识别点、服装轮廓、正侧背视角、材质与颜色。</p><p><b>变化：</b>场景、景别、动作、机位和光线。先用参考图校准角色，再改镜头变量，避免每次生成都换一张脸。</p></section>' +
+      '</div></details>' +
+      '<div class="case-photos xiuzang-evidence-grid">' + examples.map(function (e) {
+        return '<figure class="case-photo xiuzang-evidence-frame"><img src="' + e.img + '" alt="《绣藏》PV静帧：' + e.label + '" width="640" height="360" loading="lazy" decoding="async">' +
+          '<figcaption><b>' + e.label + '</b><p>' + e.text + '</p></figcaption></figure>';
+      }).join('') + '</div></section>';
+  }
+
   function renderProjectNotes(id) {
     var note = PROJECT_NOTES[id];
     if (!note) { return ''; }
@@ -1816,6 +1840,7 @@
     return '<section class="project-note" aria-label="案例拆解">' +
       '<p class="case-kicker">CASE STUDY · 工作流与案例拆解</p>' +
       '<h4 class="case-focus">' + note.focus + '</h4><p class="case-idea">' + note.idea + '</p>' +
+      (id === 'ai_xiuzhang' ? renderXiuzangEvidence() : '') +
       '<ol class="case-steps">' + note.steps.map(function (step, i) {
         return '<li><span class="case-step-num">0' + (i + 1) + '</span><h5>' + step.title + '</h5><p>' + step.text + '</p></li>';
       }).join('') + '</ol>' +
