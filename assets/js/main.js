@@ -1861,6 +1861,25 @@
       '</section>';
   }
 
+  function renderShangeBoards() {
+    var base = IMG_BASE + 'images/gallery/shange-boards-20261205/';
+    var boards = [
+      { file: 'experience.jpg', title: '01 · 空间体验与声光反馈', text: '从靠近、进入到离开，标出观众的动线以及声音输入、处理和灯光输出。' },
+      { file: 'structure.jpg', title: '02 · 五层结构与体验时间轴', text: '用剖解图对照场地、内骨骼、空间形态、声光反馈和叙事五层。' }
+    ];
+    return '<section class="xiuzang-evidence" aria-label="《山歌回音壁》展板">' +
+      '<p class="case-kicker">DESIGN BOARDS · 空间装置展板</p>' +
+      '<h5>从观众动线到装置结构</h5>' +
+      '<p class="case-idea">以下为方案展板，点图可另开高清原图。</p>' +
+      boards.map(function (board) {
+        var url = base + board.file;
+        return '<figure class="case-photo xiuzang-evidence-frame">' +
+          '<a href="' + url + '" target="_blank" rel="noopener" aria-label="查看原图：' + board.title + '">' +
+          '<img src="' + url + '" alt="' + board.title + '" width="2048" height="1143" loading="lazy" decoding="async"></a>' +
+          '<figcaption><b>' + board.title + '</b><p>' + board.text + '</p></figcaption></figure>';
+      }).join('') + '</section>';
+  }
+
   function renderProjectNotes(id) {
     var note = PROJECT_NOTES[id];
     if (!note) { return ''; }
@@ -1878,7 +1897,7 @@
     return '<section class="project-note" aria-label="案例拆解">' +
       '<p class="case-kicker">CASE STUDY · 工作流与案例拆解</p>' +
       '<h4 class="case-focus">' + note.focus + '</h4><p class="case-idea">' + note.idea + '</p>' +
-      (id === 'ai_xiuzhang' ? renderXiuzangEvidence() : (id === 'ai_cannes' ? renderPalmEvidence() : '')) +
+      (id === 'itd_shange' ? renderShangeBoards() : (id === 'ai_xiuzhang' ? renderXiuzangEvidence() : (id === 'ai_cannes' ? renderPalmEvidence() : ''))) +
       '<ol class="case-steps">' + note.steps.map(function (step, i) {
         return '<li><span class="case-step-num">0' + (i + 1) + '</span><h5>' + step.title + '</h5><p>' + step.text + '</p></li>';
       }).join('') + '</ol>' +
