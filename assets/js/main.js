@@ -20,10 +20,12 @@
     return FILE_BASE + encodeURI(p);
   }
 
+  function migratedAssetUrl(p) { return LOCAL_PREVIEW ? p : IMG_BASE + 'portfolio-v2-public-0054928/' + p; }
+
   function imgUrl(p) {
-    if (p === 'images/gallery/portfolio-sanyuesan-v4-mobile.jpg' || p === 'images/gallery/portfolio-merch-v4-mobile.jpg') return p;
+    if (p === 'images/gallery/portfolio-sanyuesan-v4-mobile.jpg' || p === 'images/gallery/portfolio-merch-v4-mobile.jpg') return migratedAssetUrl(p);
     if (!p) { return p; }
-    if (p.indexOf('images/gallery/course-selected/') === 0) { return p; }
+    if (p.indexOf('images/gallery/course-selected/') === 0) { return migratedAssetUrl(p); }
     if (p.indexOf('assets/') === 0) {
       return LOCAL_PREVIEW ? p : (IMG_BASE + 'images/' + p.split('/').pop());
     }
@@ -1430,7 +1432,7 @@
 
     var codeHtml = CODES.map(function (c) {
       return '' +
-        '<a class="code-card" href="' + c.file + '" download="' + c.name + '">' +
+        '<a class="code-card" href="' + migratedAssetUrl(c.file) + '" download="' + c.name + '">' +
           '<div class="doc-top">' +
             '<span class="doc-tag code-lang">' + c.lang + '</span>' +
             '<span class="doc-arrow" aria-hidden="true">↓</span>' +
@@ -2311,7 +2313,7 @@
     extras.innerHTML = '<summary>更多影像 <span>1 部</span></summary>' +
       '<div class="ai-extra-content"><h3>《余韵》香水概念广告</h3>' +
       '<video controls playsinline preload="none" aria-label="《余韵》15 秒香水概念广告" ' +
-      'poster="assets/images/afterglow_refined_cover.jpg" src="assets/videos/afterglow_refined.mp4"></video></div>';
+      'poster="' + migratedAssetUrl('assets/images/afterglow_refined_cover.jpg') + '" src="' + migratedAssetUrl('assets/videos/afterglow_refined.mp4') + '"></video></div>';
     byId('grid-ai').insertAdjacentElement('afterend', extras);
     extras.addEventListener('toggle', function () {
       if (!extras.open) extras.querySelector('video').pause();
