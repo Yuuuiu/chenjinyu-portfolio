@@ -23,6 +23,7 @@
   function migratedAssetUrl(p) { return LOCAL_PREVIEW ? p : IMG_BASE + 'portfolio-v2-public-0054928/' + p; }
 
   function imgUrl(p) {
+    if (p && p.indexOf('images/film-notes/') === 0) { return LOCAL_PREVIEW ? p : IMG_BASE + 'film-20261214-f7429ab0/' + p; }
     if (p === 'images/gallery/portfolio-sanyuesan-v4-mobile.jpg' || p === 'images/gallery/portfolio-merch-v4-mobile.jpg') return migratedAssetUrl(p);
     if (!p) { return p; }
     if (p.indexOf('images/gallery/course-selected/') === 0) { return migratedAssetUrl(p); }
@@ -51,10 +52,10 @@
     {
       id: 'ai',
       num: '壹',
-      name: 'AI 影像 · AIGC 全流程',
+      name: 'AI 影像 · 六部短片',
       en: 'AI VIDEO & AIGC',
-      tagline: 'AI 漫剧 · 角色一致性 · 分镜生成 · 全流程成片',
-      desc: '以即梦 / Midjourney 等 AIGC 工具完成从世界观设定、分镜脚本到视频生成的完整创作管线'
+      tagline: '漫剧预告 · 热梗喜剧 · 亲情故事 · 神话改编',
+      desc: '从故事和人物出发，看片中怎样用镜头交代选择。'
     },
     {
       id: 'interactive',
@@ -110,84 +111,48 @@
   ];
 
   var WORKS = [
-    /* ---- 壹 · AI 影像（主创 · 全程参与 · 团队协作） ---- */
+    /* ---- 壹 · AI 影像，顺序同时用于作品网格和播放器 ---- */
     {
-      id: 'ai_xiuzhang', dir: 'ai',
-      duration: '2:56',
-      title: '《绣藏》',
-      year: '2026', tags: ['AI漫剧', '全流程管线', '非遗国风'],
-      role: '主创 · 全程参与（概念 / 分镜 / AI 生成 / 剪辑）',
-      team: '团队协作',
-      tools: ['即梦', 'Midjourney', 'After Effects', '剪辑合成'],
-      result: '', scale: '', teamSize: '',
-      desc: '「道藏三千：非遗证道录」AI 漫剧参赛作品：以道家符箓与非遗纹样构建世界观，主创推进设定集、剧本、概念设计与 PV 分镜全流程。',
-      credit: '',
-      highlight: '西湖新风 AI 漫剧创作大赛 · 全流程含设定集与 PV 分镜'
+      id: 'ai_xiuzhang', dir: 'ai', title: '《绣藏》', duration: '2:56',
+      year: '2026', tags: ['AI 漫剧预告片', '非遗奇幻'], poster: 'images/film-notes/xiuzhang-49.jpg',
+      role: '剧本、分镜、美术资产制作、视频生成与剪辑', team: '团队主创', tools: ['即梦', 'Midjourney', 'After Effects'],
+      desc: '失忆少年墨尘靠日记寻找孪生哥哥。养大他的染婆为他挡住追兵，却忘了那首哄他入睡的歌。',
+      highlight: '小时候她托住他，长大后他握住她'
     },
     {
-      id: 'ai_yangyangtang', dir: 'ai',
-      duration: '1:04',
-      title: '《盐阳叹》',
-      year: '2026', tags: ['AI影像诗', '水墨流体', '文化题材'],
-      role: '主创 · 全程参与（概念 / 分镜 / AI 生成 / 剪辑）',
-      team: '团队协作',
-      tools: ['即梦', 'AIGC 视频生成', '后期调色剪辑'],
-      result: '', scale: '', teamSize: '',
-      desc: '水墨与流体抽象的 AI 影像诗：金色流线、蓝雾与星屑在画面中聚散，以「盐阳」古意为题呈现东方意象的情绪流动。',
-      credit: '',
-      highlight: '中国好创意大赛 · 应用组国家级二等奖'
+      id: 'ai_doubao', dir: 'ai', title: '《小奶与小美》', duration: '2:20',
+      year: '2026', tags: ['AI 喜剧短片', '热梗改编'], poster: 'images/film-notes/doubao-20.jpg',
+      role: '参与影像制作与剪辑', team: '团队协作', tools: ['即梦', 'AI 数字人', '剪辑合成'],
+      desc: '一张踩旗照让奶龙和袋鼠两大部落约战。决斗正酣，现场记者豆包接到一通电话，双方竟然都停了手。',
+      highlight: '铃声一响，让决斗双方等记者接完电话'
     },
     {
-      id: 'ai_cannes', dir: 'ai',
-      duration: '3:55',
-      title: '《倒退的棕榈叶》',
-      year: '2026', tags: ['AI剧情短片', '电影感', '情绪叙事'],
-      role: '主创 · 全程参与（概念 / 分镜 / AI 生成 / 剪辑）',
-      team: '团队协作',
-      tools: ['即梦', 'Midjourney', '剪辑调色'],
-      result: '', scale: '', teamSize: '',
-      desc: '真实感 AI 剧情短片：疲惫的设计师驾车、伏案绘图，与白发角色的往事在镜头间交织，探讨创作与时间。',
-      credit: '',
-      highlight: '电影感真实系 AI 剧情短片 · 含主视觉海报系列'
+      id: 'ai_yegou', dir: 'ai', title: '《野生狗奶》', duration: '4:07',
+      year: '2026', tags: ['AI 动作喜剧短片', '群像追逐'], poster: 'images/film-notes/yegou-6.jpg',
+      role: '参与影像制作与剪辑', team: '团队协作', tools: ['即梦', '视频生成', '剪辑配音'],
+      desc: '各路高手为一盒“野生狗奶”打到筋疲力尽。最早溜走的少年却在这时折返，他要靠这盒奶救回自己的首领。',
+      highlight: '同一盒奶，前半段是笑点，后半段是人情'
     },
     {
-      id: 'ai_dasheng', dir: 'ai',
-      duration: '1:36',
-      title: '《灾厄战线》',
-      year: '2026', tags: ['AI概念片', '暗黑科幻', '即梦'],
-      role: '主创 · 全程参与（概念 / 分镜 / AI 生成 / 剪辑）',
-      team: '团队协作',
-      tools: ['即梦', 'AIGC 视频生成', '剪辑合成'],
-      result: '', scale: '', teamSize: '',
-      desc: '暗黑科幻 AI 概念短片：废墟战场上女性战士与巨兽对峙，「灾厄降临」世界观的大场面动态探索。',
-      credit: '',
-      highlight: '暗黑科幻大场面 · 概念预告片视觉探索'
+      id: 'ai_cannes', dir: 'ai', title: '《倒退的棕榈叶》', duration: '3:55',
+      year: '2026', tags: ['英文 AI 剧情短片', '奇幻亲情'], poster: 'images/film-notes/cannes-206.jpg',
+      role: '全程参与，重点做影像生成与后期制作', team: '团队协作', tools: ['即梦', 'Midjourney', '剪辑调色'],
+      desc: '导演江澜答应带女儿小雨去戛纳看海。车祸后，他走进自己的电影，时间能倒退，约好的海滩却怎么也到不了。',
+      highlight: '用两次承诺和一只玩具熊，讲一次迟到的陪伴'
     },
     {
-      id: 'ai_doubao', dir: 'ai',
-      duration: '2:20',
-      title: '《小奶与小美》',
-      year: '2026', tags: ['AI数字人', '口播叙事', '废土科幻'],
-      role: '主创 · 全程参与（概念 / 分镜 / AI 生成 / 剪辑）',
-      team: '团队协作',
-      tools: ['即梦', 'AI 数字人', '剪辑合成'],
-      result: '', scale: '', teamSize: '',
-      desc: 'AI 废土科幻短片：橙色沙海中的异星生物与巨型光柱，数字人角色串联起荒芜世界里的日常对话。',
-      credit: '',
-      highlight: 'AI 数字人口播 × 废土科幻场景融合'
+      id: 'ai_dasheng', dir: 'ai', title: '《灾厄战线》', duration: '1:36',
+      year: '2026', tags: ['AI 奇幻概念短片', '群像预告'], poster: 'images/film-notes/dasheng-5.jpg',
+      role: '参与影像制作与剪辑', team: '团队协作', tools: ['即梦', '视频生成', '剪辑合成'],
+      desc: '人们只看见海啸和山火，清障者却能看见灾害背后以恐惧为食的巨兽。他们必须联手，挡住逼近城市的下一场灾厄。',
+      highlight: '从一只眼睛拉到整颗星球，让危险越变越大'
     },
     {
-      id: 'ai_yegou', dir: 'ai',
-      title: '《野生狗奶》',
-      year: '2026', tags: ['AI喜剧短片', '多角色动作', '剧本改编'],
-      duration: '4:07',
-      role: '主创 · 全程参与（概念 / 分镜 / AI 生成 / 剪辑）',
-      team: '团队协作',
-      tools: ['即梦', 'AIGC 视频生成', '剪辑配音'],
-      result: '', scale: '', teamSize: '',
-      desc: '动作喜剧 AI 短片：废墟中五人争夺一箱「野生狗奶」，古装角色与现代包装碰撞出穿越式笑点（150 秒剧本改编）。',
-      credit: '',
-      highlight: '多角色快节奏动作喜剧 · 150 秒剧本改编'
+      id: 'ai_yangyangtang', dir: 'ai', title: '《盐阳叹》', duration: '1:04',
+      year: '2026', tags: ['AI 神话短片', '长阳廪君传说'], poster: 'images/film-notes/yangyangtang-37.jpg',
+      role: '参与视觉叙事、影像生成、剪辑与调色', team: '团队主创', tools: ['即梦', '视频生成', '剪辑调色'],
+      desc: '巴人首领廪君要带族人继续前行，盐水女神却想留他共度余生。为了让天光重现，他向所爱之人射出了那一箭。',
+      highlight: '一箭只占一瞬，送别却有十几秒'
     },
     /* ---- 贰 · 交互装置 ---- */
     {
@@ -646,26 +611,26 @@
 
   /* ==================== 数据（伍 · 创作过程 / 工作流） ==================== */
   var PROCESS_STEPS = [
-    { num: '01', name: '概念与叙事', desc: '以文化主题组织世界观、视觉方向与创作立意' },
-    { num: '02', name: '分镜与定妆', desc: '将叙事拆为镜头与角色三视图，锚定画风一致性' },
-    { num: '03', name: 'AIGC 生成', desc: '即梦 / MJ 提示词迭代产出高精画面与动态镜头' },
-    { num: '04', name: '实时交互', desc: '交互作品通过 TD / Processing 建立输入与视觉反馈' },
-    { num: '05', name: '剪辑与脚本', desc: '完成剪辑合成与 ffmpeg 脚本批处理，延展海报与展板' }
+    { num: '01', name: '故事与定调', desc: '写清谁想做什么、被什么拦住、最后怎样选择。' },
+    { num: '02', name: '美术资产制作', desc: '找服饰和道具依据，对照角色近景、正侧背和场景比例。' },
+    { num: '03', name: '分镜初稿与生成', desc: '设计景别、视线和动作，按段落出一整版看节奏。' },
+    { num: '04', name: '补镜与后期制作', desc: '对照前后镜头，补动作、视线或反应，再处理声音和节奏。' },
+    { num: '05', name: '交互作品', desc: '在 TouchDesigner 或 Processing 中把动作和声音变成实时反馈。' }
   ];
 
   /* 创作过程图片组（按项目聚类加前缀，AI 强相关分组置顶） */
   var PROCESS_GALLERY = [
     {
       slug: 'concept',
-      group: '绣藏 · 概念与分镜', en: 'XIUZANG CONCEPT & PV', portrait: false,
-      intro: '《绣藏》概念设计文档与 PV 成片静帧，展示角色、场景与镜头的最终呈现。',
+      group: '绣藏 · 角色与镜头', en: 'XIUZANG CONCEPT & PV', portrait: false,
+      intro: '对照染婆两次握手的镜头，再看蓝色布纹怎样从服饰延伸到战斗场景。',
       items: [
-        { src: 'images/process/concept_xiuzang_1.jpg', title: '《绣藏》概念设计 · 第一页', desc: 'AI 漫剧参赛作品的概念设计文档（世界观 / 角色 / 视觉基调）' },
-        { src: 'images/process/concept_xiuzang_2.jpg', title: '《绣藏》概念设计 · 第二页', desc: 'AI 漫剧参赛作品的概念设计文档（场景 / 镜头 / 风格参考）' },
-        { src: 'assets/images/bulk/xiuzang_pv_01.jpg', title: '《绣藏》PV 静帧 · 白泽飞兽', desc: '《绣藏》PV 成片静帧 · 角色与场景构图' },
-        { src: 'assets/images/bulk/xiuzang_pv_02.jpg', title: '《绣藏》PV 静帧 · 羽翼同行', desc: '《绣藏》PV 成片静帧 · 角色与场景构图' },
-        { src: 'assets/images/bulk/xiuzang_pv_03.jpg', title: '《绣藏》PV 静帧 · 蓝色涡流', desc: '《绣藏》PV 成片静帧 · 角色与场景构图' },
-        { src: 'assets/images/bulk/xiuzang_pv_04.jpg', title: '《绣藏》PV 静帧 · 对峙', desc: '《绣藏》PV 成片静帧 · 角色与场景构图' }
+        { src: 'images/film-notes/xiuzhang-44.jpg', title: '《绣藏》染婆 · 项圈与垂珠', desc: '深色衣料衬出银色项圈和红珠，紧接着切到孩子的手。' },
+        { src: 'images/film-notes/xiuzhang-70.jpg', title: '《绣藏》握手 · 这次换他照顾她', desc: '这次墨尘扶着她。过去照料他的人，已经记不清歌唱到哪一句。' },
+        { src: 'assets/images/bulk/xiuzang_pv_01.jpg', title: '《绣藏》PV 静帧 · 乘兽飞行', desc: '《绣藏》PV 成片静帧 · 角色与场景构图' },
+        { src: 'assets/images/bulk/xiuzang_pv_02.jpg', title: '《绣藏》影像素材 · 羽翼同行', desc: '角色与场景构图参考，紫色羽翼衬托两人的轮廓。' },
+        { src: 'assets/images/bulk/xiuzang_pv_03.jpg', title: '《绣藏》PV 静帧 · 染婆护人', desc: '布浪在桥上卷起，把墨染域的手艺变成保护人的力量。' },
+        { src: 'assets/images/bulk/xiuzang_pv_04.jpg', title: '《绣藏》影像素材 · 对峙', desc: '蓝灰色宽袖和深色硬甲把两人区分开来。' }
       ]
     },
     {
@@ -777,19 +742,19 @@
     {
       href: fileUrl('docs/daozang_worldbuilding.pdf'), meta: '191 页 · 2.0 MB', tag: '世界观设定',
       title: '《道藏三千：非遗证道录》完整设定集',
-      desc: '《绣藏》世界观完整设定：非遗证道宇宙的体系、角色与力量逻辑。',
+      desc: '蜡染会消耗记忆，刺绣牵动情感。四域匠人拿什么换来文明的延续？',
       foot: '《绣藏》AI 漫剧 · 世界观文档'
     },
     {
-      href: 'https://chenjinyu-portfolio.oss-cn-shanghai.aliyuncs.com/docs/xiuzang_pv_storyboard.pdf', meta: '分镜原稿 · 71 MB', tag: '分镜脚本',
+      href: fileUrl('docs/xiuzang_pv_storyboard.pdf'), meta: '分镜原稿 · 71 MB', tag: '分镜脚本',
       title: '《绣藏》PV 分镜',
-      desc: 'AI 漫剧 PV 的镜头级分镜：画面、运镜与节奏设计。',
+      desc: '预告片前期分镜。对照人物的动作和反应，查看哪些镜头推动了故事。',
       foot: '《绣藏》AI 漫剧 · 分镜'
     },
     {
       href: fileUrl('docs/xiuzang_script.pdf'), meta: '剧本 · 0.4 MB', tag: '剧本',
-      title: '《绣藏》剧本',
-      desc: '非遗题材 AI 漫剧完整剧本。',
+      title: '《绣藏》预告片剧本',
+      desc: '3 分 15 秒预告片剧本稿，包含染婆、幽鸩和苏璃的故事。成片经过取舍，时长 2 分 56 秒。',
       foot: '《绣藏》AI 漫剧 · 剧本'
     },
     {
@@ -890,14 +855,14 @@
     {
       href: '#work-ai_xiuzhang',
       title: '《绣藏》',
-      sub: 'AI 漫剧 · 全流程管线',
-      award: '西湖新风 AI 漫剧大赛 · 含设定集与分镜拆解'
+      sub: 'AI 漫剧预告片 · 2:56',
+      award: '一个会遗忘的少年，和他没听完的摇篮曲。'
     },
     {
       href: '#work-ai_yangyangtang',
       title: '《盐阳叹》',
-      sub: 'AI 影像诗 · 东方流体视觉',
-      award: '中国好创意大赛 · 应用组国家级二等奖'
+      sub: 'AI 神话短片 · 1:04',
+      award: '廪君为族人开路，代价是失去所爱。'
     },
     {
       href: '#work-itd_shange',
@@ -910,51 +875,118 @@
   /* 项目说明只关联已能确认归属的材料；通用生成练习保留在过程区。 */
   var PROJECT_NOTES = {
     ai_xiuzhang: {
-      focus: '世界观设定 / 角色与分镜管线 / AI 漫剧全流程',
-      idea: '从 191 页《道藏三千：非遗证道录》世界观出发，将道家符箓与非遗纹样转译为可落地生产的 AI 漫剧角色、场景与 PV 镜头叙事。',
+      focus: '忘了一个人的名字，还记得怎么爱他吗？',
+      idea: '旧文明崩塌后，幸存者靠四门手艺修行。为了让文明渡过下一场浩劫，永恒阁向匠人收取代价。刺绣消耗感情，烧窑耗尽创作的热情，木雕折损寿命。墨尘在墨染域长大。这里的匠人每施展一次蜡染，往事还在，当时的感受却会淡去。',
       steps: [
-        { title: '世界观与剧本', text: '先搭建完整非遗证道体系与角色设定，再输出完整剧本文本，确保长线叙事逻辑自洽。' },
-        { title: '概念与 PV 分镜', text: '完成两版概念设计定调视觉基调，用 PV 分镜明确构图与运镜。' },
-        { title: 'AI 生成与成片交付', text: '结合即梦等 AIGC 工具完成画面与动态生成，配合后期剪辑与主视觉海报延展，团队协作完成西湖新风 AI 漫剧创作大赛提交。' }
+        { at: 44, frame: 'images/film-notes/xiuzhang-46.56.jpg', title: '先看谁握着谁', text: '染婆俯下身，先是她的掌心贴着孩子的脸，再是两只手托住一只小手。切到端碗喝汤，墨尘已经长大，她还坐在他身边。' },
+        { at: 61, frame: 'images/film-notes/xiuzhang-61.jpg', title: '让追逐停下来', text: '染婆掀起蓝色布浪挡住追兵。镜头从整座桥收回到两个人身上。刚刚撑起一片布海的人，现在连站都站不住了。' },
+        { at: 70, frame: 'images/film-notes/xiuzhang-70.jpg', title: '把那双手再拍一次', text: '这次换墨尘握住她。她问“唱到哪儿啦”，画面还停在两个人的脸上。这里多等几秒，观众和墨尘一样，都在等她把下一句唱出来。' }
       ],
-      images: [
-        'images/process/concept_xiuzang_1.jpg',
-        'images/process/concept_xiuzang_2.jpg',
-        'images/gallery/poster_xiuzang_2.jpg',
-        'images/gallery/poster_xiuzang_3.jpg'
+      after: '这段告别最让人难过的地方，是她已经想不起下一句，却还记得要哄这个孩子。',
+      more: '角色调研与改编取舍',
+      notes: [
+        ['染坊里穿什么', '设定集第 152 页写了墨染域的日常。染坊劳作讲究耐脏，衣料常用靛蓝、深紫和鸦青。故事里，逸散的记忆还会在袖口和前襟留下色渍。一个人做了多久的染匠，看看旧衣服就知道。', 'images/film-notes/xiuzhang-49.jpg', '墨尘的蓝白袖纹与染婆的深色上衣'],
+        ['从布纹到布浪', '对照贵州丹寨的苗族蜡染，蜡刀蘸蜂蜡画纹，入靛染色，去蜡后露出浅色花纹。成片把蓝白纹留在墨尘袖边。染婆护人时，同样的蓝沿桥面铺成布浪，让这门手艺从日常衣着走进了动作戏。'],
+        ['染婆的轮廓', '原稿里她穿深色短褐，围裙上沾满洗不掉的染料。成片用了层叠的银色项圈和额前的红珠。远景能凭轮廓认人，近景透过珠帘还能看清眼神。银项圈可以和贵州剑河的苗族银饰对照，各地形制有别。片中整套衣装为架空设计。', 'images/film-notes/xiuzhang-44.jpg', '染婆的额前红珠和层叠项圈'],
+        ['从分镜到成片', '墨尘的情形更特殊，他连亲人是谁都记不住。日记能提醒他去找哥哥幽鸩，却记不下相处的感觉。剧本里染婆说“手比脑子记得牢”。预告片用两次握手讲这句话。等染婆的手垂下，画面又闪回幼年的墨尘，随后才切到他和蒙面人的对峙。']
       ],
+      refs: [['设定集 · 染婆小传第 74 页', 'docs/daozang_worldbuilding.pdf#page=74'], ['设定集 · 服饰第 152 页', 'docs/daozang_worldbuilding.pdf#page=152'], ['中国非遗网 · 丹寨蜡染', 'https://www.ihchina.cn/art/detail/id/24436.html'], ['中国非遗网 · 苗族银饰锻制技艺', 'https://www.ihchina.cn/Article/Index/detail?id=9874']],
+      images: ['images/gallery/poster_xiuzang_2.jpg', 'images/gallery/poster_xiuzang_1.jpg', 'images/gallery/poster_xiuzang_3.jpg'],
       docs: [
-        { href: fileUrl('docs/daozang_worldbuilding.pdf'), label: '完整世界观设定（191 页）', kind: 'PDF' },
-        { href: fileUrl('docs/xiuzang_script.pdf'), label: '完整剧本', kind: 'PDF' },
-        { href: 'https://chenjinyu-portfolio.oss-cn-shanghai.aliyuncs.com/docs/xiuzang_pv_storyboard.pdf', label: 'PV 分镜原稿', kind: 'PDF' }
+        { href: fileUrl('docs/daozang_worldbuilding.pdf'), label: '四域设定集 · 191 页', kind: 'PDF' },
+        { href: fileUrl('docs/xiuzang_script.pdf'), label: '预告片剧本 · 14 页', kind: 'PDF' },
+        { href: fileUrl('docs/xiuzang_pv_storyboard.pdf'), label: '分镜原稿 · 30 页 / 约 75 MB', kind: 'PDF' }
       ]
     },
-    ai_yangyangtang: {
-      focus: 'AI 影像诗 / 东方美学视觉转译 / 国家级二等奖',
-      idea: '围绕「盐阳」东方古意展开非写实 AI 影像探索，用金色流线、蓝雾与星屑的聚散构建诗意情绪流动。海报为 AI 视觉延展（练习），非原画/实拍。',
+    ai_doubao: {
+      focus: '一场决斗，为什么得等记者接完电话？',
+      idea: '熟悉的热梗能吸引人点进来。想让人继续看，就得给这场架定一条荒唐的规矩。决斗按直播的节奏走，得等记者喊继续，连屏幕外的人都能打进来约下一场。',
       steps: [
-        { title: '东方意象提炼', text: '将传统水墨留白与抽象流体光影结合，避免常见 AI 画面的堆砌感，建立高辨识度色调。' },
-        { title: '动态质感与连贯控制', text: '通过多轮提示词约束光影方向与粒子密度，保证镜头切换时流体形态自然过渡。' },
-        { title: '音画剪辑与获奖成果', text: '配合配乐呼吸感完成节奏剪辑与调色，获中国好创意大赛应用组国家级二等奖。' }
+        { at: 12, frame: 'images/film-notes/doubao-12.jpg', title: '先把新闻播正经', text: '频道台标、滚动信息和现场连线都很像新闻。记者一本正经地介绍双方，镜头一转，列队等候的却是一群表情包式的角色。' },
+        { at: 29, frame: 'images/film-notes/doubao-29.jpg', title: '让一张照片挑起争端', text: '把踩旗照插进两个人的对峙。观众一眼就懂火气从哪来，接下来的叫阵和大场面越当真，事情就越好笑。' },
+        { at: 104, frame: 'images/film-notes/doubao-104.jpg', title: '让铃声赢一次', text: '动作和重拍一起停下。镜头从对手的脸切到来电，再回到两个人站着等记者讲完。多留这一会儿，观众才看出连决斗都要给电话让路。' }
       ],
-      images: [
-        'assets/images/gen_ai_yangyangtang_1.jpg'
+      after: '开头，记者一本正经地说现场风有点大。结尾，她刚说要切回现场，自己就被掀飞了。开场那句轻描淡写的提醒，成了最后一个笑点。',
+      more: '热梗怎样写进剧本',
+      notes: [
+        ['先给梗分配角色', '把熟悉的形象分成交战双方，给记者一份具体的工作。即便没见过原梗，也能看懂她急着把新闻播完。'],
+        ['喜剧的停顿怎么留', '接电话时保留双方同框的镜头。只拍手机和记者，观众可能以为战斗还在画外继续。让人看见对手也在等，笑点才成立。']
       ],
+      refs: [],
+      images: [],
+      docs: []
+    },
+    ai_yegou: {
+      focus: '等大家抢累了，才告诉观众他为什么非要赢',
+      idea: '开场把网络热梗当成武侠故事里的绝世宝物。谁拿到这盒奶，谁就成了所有人的目标。用一件每个人都想要的东西，把群像、追逐和最后的反转串在一起。',
+      steps: [
+        { at: 2, frame: 'images/film-notes/yegou-2.jpg', title: '先给宝物一个特写', text: '庄重的旁白配发光的包装，下一拍就有人伸手来抢。先让观众看清争的是一盒奶，才知道这场大战有多夸张。' },
+        { at: 50, frame: 'images/film-notes/yegou-50.jpg', title: '换人时先看反应', text: '追逐突然切成一格格瞪大的眼睛，再亮出拿着奶的新对手。多人混战里，每次回到蓝白包装，观众都能重新找到该追的人。' },
+        { at: 218, frame: 'images/film-notes/yegou-218.jpg', title: '把缘由留到回程', text: '少年脱身后，插入首领护住他、陪他吃东西的片段，再接他把奶送到病弱的首领面前。刚才还显得投机的举动，多了一层报恩的意思。' }
+      ],
+      after: '观众先笑所有人都把一盒奶当命，再发现至少有一个人真的等着它救命。等这层感情落下，结尾才又把玩笑接回来。',
+      more: '多人动作戏的剪辑取舍',
+      notes: [
+        ['先让人跟得上', '在废墟、山崖和大殿之间换场，始终让包装的去向清楚。可以省掉一段追跑，不能省掉东西落到谁手里的那一下。'],
+        ['为什么不先讲身世', '若开场就说首领病了，观众从第一秒就在替少年着急。把旧事压到后面，才有机会先把他当成一个耍滑头的人，再改一次判断。']
+      ],
+      refs: [],
+      images: ['assets/images/gen_ai_yegou_1.jpg'],
       docs: []
     },
     ai_cannes: {
-      focus: '电影感 AI 剧情短片 / 角色情绪叙事 / 系列主视觉',
-      idea: '聚焦创作者与时间的关系，用写实电影光影表现设计师伏案与回忆交织的细腻情绪。',
+      focus: '时间可以倒退，错过的生日能重来吗？',
+      idea: '在这家影院里，每看一部电影，时间就倒退一年。戛纳对江澜意味着走上红毯，对小雨只是一次爸爸答应过的旅行。把父女放在台阶两端，江澜往哪个方向走，就等于他在两种愿望之间做出了选择。',
       steps: [
-        { title: '情绪剧本与镜头设计', text: '以驾车、夜灯、伏案绘图等生活化场景串联回忆线，强调电影景深与低饱和氛围。' },
-        { title: '真实感角色与场景生成', text: '迭代人物神态与环境光影，兼顾主角色与白发回忆角色在不同景别下的一致性。' },
-        { title: '成片剪辑与海报延展', text: '完成短片剪辑调色，并同步输出主海报、人物海报与场景海报三联视觉方案。' }
+        { at: 65, frame: 'images/film-notes/cannes-65.jpg', title: '先听爸爸答应', text: '车里刚许下看海的承诺，画面就回到上次生日。爸爸那次也答应了。话音刚落，他已经坐回电脑前，小雨独自吹灭了蜡烛。再切回车里，她正兴奋地跟小熊报喜。' },
+        { at: 158, frame: 'images/film-notes/cannes-158.jpg', title: '让他往下走', text: '影节宫的台阶原本通向荣誉。现在女儿站在最下面。先看两端的距离，再看父女的脸，江澜朝她奔去时，选择已经说清了。' },
+        { at: 190, frame: 'images/film-notes/cannes-190.jpg', title: '病床之后才给海', text: '女儿握住父亲的手，病房叠进海浪。夕阳下两人短暂并肩，父亲渐渐消散。海边留着的，还是车里陪小雨听承诺的那只熊。' }
       ],
-      images: [
-        'images/gallery/poster_bear_2.jpg',
-        'images/gallery/poster_bear_3.jpg',
-        'images/gallery/poster_bear_5.jpg'
+      after: '小雨相信爸爸的那几秒最让人不安。观众已经看过她独自过生日，却只能看着她再相信一次。',
+      more: '声音、道具与两条时间线',
+      notes: [
+        ['让现实先被听见', '约 2 分 25 秒，走廊里已经穿进规律的滴声，病房却要更晚才出现。等监护仪入画，之前的声音才有了出处。'],
+        ['同一件道具，两种位置', '车里小熊坐在孩子身边，替她听好消息。结尾长大的女儿把它放在沙滩上，镜头没有跟她一起走。观众被留在了当年的约定旁边。']
       ],
+      refs: [],
+      images: ['images/gallery/poster_bear_2.jpg', 'images/gallery/poster_bear_3.jpg', 'images/gallery/poster_bear_5.jpg'],
+      docs: []
+    },
+    ai_dasheng: {
+      focus: '同一场海啸，普通人和清障者看见了什么？',
+      idea: '灾害让人害怕，人的恐惧又喂养了巨兽。能看见它们的清障者要付出寿命才换得到力量。先让观众明白出手有代价，再看这群人为什么要站出来。',
+      steps: [
+        { at: 5, frame: 'images/film-notes/dasheng-5.jpg', title: '让人小到几乎看不见', text: '先让竖瞳占满银幕，再露出眼睛前的几个人影。观众用人的身高一比，才知道刚才那片火光只是一只眼睛。' },
+        { at: 25, frame: 'images/film-notes/dasheng-25.jpg', title: '把海啸缩进掌心', text: '从海上的巨浪切到掌心的水旋，再看角色迎上浪头。水的形态把两个景别连在一起，也交代了她能做什么。' },
+        { at: 89, frame: 'images/film-notes/dasheng-89.jpg', title: '再把尺度拉远', text: '几个人的力量汇到同一点，看上去像是最后一击。镜头却继续拉远，直到从太空看见巨大的旋涡。胜负还没定，危险已经越过城市。' }
+      ],
+      after: '片名在中段就出现了。前半段让人看懂世界的规则，后半段让先前分散的人站到一起，片尾留下的是这支队伍还要面对什么。',
+      more: '概念预告怎样介绍一支队伍',
+      notes: [
+        ['用动作分辨角色', '水旋、火光和电流先各自出现，再放进同一场战斗。等画面快起来，观众可以循着颜色和运动方向找回刚才的人。'],
+        ['保留的悬念', '预告片交代了寿命要被消耗，却没有给每个角色补一段身世。有限的时间留给敌我关系和最后一次尺度变化。']
+      ],
+      refs: [],
+      images: ['assets/images/dasheng_cover_1.jpg', 'assets/images/dasheng_cover_2.jpg', 'assets/images/gen_ai_dasheng_1.jpg'],
+      docs: []
+    },
+    ai_yangyangtang: {
+      focus: '族人有了去路，廪君失去了谁？',
+      idea: '取材于湖北长阳的廪君传说。巴务相通过掷剑、浮舟两场考验，被五姓推为首领，称为廪君。到了盐阳，盐水女神想留他共居。廪君不肯，女神化作飞虫，和虫群一起遮住了太阳。传说写到女神死后天光重现，短片接着追问，拉弓的那个人此后怎样面对这条江？',
+      steps: [
+        { at: 19, frame: 'images/film-notes/yangyangtang-19.jpg', title: '剑与舟先说清身份', text: '剑从光里显形，随后切到浪中的小舟。两件东西对应推举首领的两场考验。先让观众知道他是怎么当上首领的，再看女神挽留他，就明白这一船人也在等他做决定。' },
+        { at: 45, frame: 'images/film-notes/yangyangtang-45.jpg', title: '把那一箭剪得很短', text: '蓝色水光转红，岩壁上闪过拉弓的剪影，随即又切回冷色水光里的人影。动作只占一瞬，歌声响起来时，观众已经在看一场告别。' },
+        { at: 53, frame: 'images/film-notes/yangyangtang-53.jpg', title: '让歌声唱过结局', text: '蓝色光点从江面升起，散成一群蝶。画面已经不见人影，歌声还在。让蝶群慢慢飞远，给观众留一个问题。船能继续走了，廪君还会不会回头？' }
+      ],
+      after: '“叹”留在天亮以后。对族人来说，船终于可以继续往前走。对廪君来说，江上少了一个希望他留下来的人。',
+      more: '从《巴务相》到《盐阳叹》',
+      notes: [
+        ['前期调研', '画布把长阳的廪君与盐水女神雕像、传说展牌和清江地貌放在一起。剑与船交代他怎样成为首领，盐阳这一段则把他的身份变成一道难题。', 'images/film-notes/yangyangtang-28.jpg', '清江传说中的舟与浪'],
+        ['山歌交互初稿', '早期《巴务相》设想让观众喊号子、做划船动作，帮务相过滩，后来再看他的泪化成蝶。初稿让观众亲手推举英雄，短片用剑与舟压缩这段经历，把篇幅留给选择之后。'],
+        ['改编的落点', '古籍写的是盐神化虫蔽日、身死而天明。把廪君的眼泪和蝶群连在一起，是脚本对失去爱人的想象。成片让这层意思落在弓影之后的歌声和蓝蝶上。', 'images/film-notes/yangyangtang-61.jpg', '歌声里的蓝蝶群']
+      ],
+      refs: [['湖北省文旅厅 · 廪君传说名录', 'https://wlt.hubei.gov.cn/bsfw/bmcxfw/fwzwhyc/dbxxm/dbxxmsj/201911/t20191121_1363880.shtml'], ['《后汉书》卷八十六 · 巴郡南郡蛮', 'https://www.hanyuguoxue.com/book/houhanshu/2-84']],
+      images: ['assets/images/gen_ai_yangyangtang_1.jpg'],
       docs: []
     },
     itd_ironfire: {
@@ -993,45 +1025,6 @@
         { title: '成果', text: '获中国好创意大赛学术组国家级二等奖。' }
       ],
       images: [],
-      docs: []
-    },
-    ai_dasheng: {
-      focus: '暗黑科幻概念片 / 废墟战场大场面 / 即梦动态探索',
-      idea: '围绕「灾厄降临」世界观，探索女性战士与巨兽对峙的高反差暗黑科幻视觉与大场面镜头张力。横幅海报为 AI 视觉延展（练习），非原画/实拍。',
-      steps: [
-        { title: '世界观与氛围定调', text: '确立低饱和废墟质感与巨物压迫感，统一光影方向、烟尘层次与角色装备细节。' },
-        { title: '关键镜头与动态生成', text: '借助即梦等工具迭代关键帧与图生视频，控制人物动作幅度与巨兽压迫镜头的稳定性。' },
-        { title: '节奏剪辑与音效强化', text: '团队协作完成短片剪辑、色调统一与氛围音效合成，形成高冲击力的概念预告短片。' }
-      ],
-      images: [
-        'assets/images/dasheng_cover_1.jpg',
-        'assets/images/dasheng_cover_2.jpg',
-        'assets/images/gen_ai_dasheng_1.jpg'
-      ],
-      docs: []
-    },
-    ai_doubao: {
-      focus: 'AI 数字人口播 / 废土科幻场景 / 角色叙事融合',
-      idea: '把数字人口播与橙色沙海、巨型光柱的废土科幻场景结合，用日常对话反衬荒芜世界的陌生感。',
-      steps: [
-        { title: '角色与对话设计', text: '设定两位角色的口播互动节奏与性格反差，让废土背景下的对话保持轻松与记忆点。' },
-        { title: '数字人与场景协同', text: '结合即梦与 AI 数字人工具生成角色口型与异星场景，兼顾人物表现力与画面氛围统一。' },
-        { title: '后期合成与成片输出', text: '团队协作完成剪辑衔接、字幕排版与整体调色，输出完整 AI 数字人剧情短片。' }
-      ],
-      images: [],
-      docs: []
-    },
-    ai_yegou: {
-      focus: '150 秒剧本改编 / 多角色动作喜剧 / 快节奏剪辑',
-      idea: '基于 150 秒喜剧剧本，在废墟场景中围绕「野生狗奶」展开五人争夺，用古装角色与现代包装制造穿越反差笑点。海报为 AI 视觉延展（练习），非原画/实拍。',
-      steps: [
-        { title: '剧本拆解与分镜节奏', text: '将 150 秒剧本拆解为紧凑的冲突段落，规划五位角色的出场顺序与喜剧包袱节点。' },
-        { title: '多角色生成与反差控制', text: '通过即梦等工具生成古装人物与现代包装的混搭画面，保持多角色同场时的视觉辨识度。' },
-        { title: '动作剪辑与配音合成', text: '团队协作完成快节奏卡点剪辑与配音音效配合，强化动作喜剧的观看流畅度。' }
-      ],
-      images: [
-        'assets/images/gen_ai_yegou_1.jpg'
-      ],
       docs: []
     },
     itd_honghua: {
@@ -1194,7 +1187,7 @@
           '<article class="work-card reveal" role="button" tabindex="0"' +
             ' id="work-' + w.id + '" data-id="' + w.id + '"' +
             (w.videoFile ? ' data-video="' + w.videoFile + '"' : '') +
-            ' aria-label="播放 ' + w.title + '">' +
+            ' aria-label="播放 ' + w.title + (w.dir === 'ai' ? '，' + w.tags[0] + '，' + w.desc : '') + '">' +
             '<div class="cover">' +
               '<img class="work-poster" src="' + imgUrl(w.poster || ('images/posters/' + w.id + '.jpg')) + '"' +
                 ' alt="' + w.title + ' 封面" width="640" height="360" loading="lazy" decoding="async">' +
@@ -1205,7 +1198,7 @@
                 '</div>' +
               '</div>' +
               (hasRichAssets ? '<span class="case-badge">含拆解与材料</span>' : (hasCase ? '<span class="case-badge case-badge-lite">含案例拆解</span>' : '')) +
-              '<span class="year-chip">' + w.year + '</span>' +
+              '<span class="year-chip">' + (w.dir === 'ai' ? w.duration : w.year) + '</span>' +
             '</div>' +
             '<div class="work-body">' +
               '<h3 class="work-title">' + w.title + '</h3>' +
@@ -1391,7 +1384,7 @@
         '<div class="docs-grid">' + renderDocCards(PROCESS_DOCS) + '</div>' +
       '</div>';
 
-    var projectHtml = '<div class="process-projects reveal">' + ['ai_xiuzhang', 'ai_cannes', 'itd_ironfire'].map(function (id) {
+    var projectHtml = '<div class="process-projects reveal">' + ['ai_xiuzhang', 'ai_cannes', 'ai_yangyangtang', 'itd_ironfire'].map(function (id) {
       var work = findWork(id);
       if (!work || !PROJECT_NOTES[id]) { return ''; }
       return '<button class="process-project" type="button" data-open-work="' + id + '">' +
@@ -1807,7 +1800,7 @@
     if (work.tools && work.tools.length) { rows.push({ k: '核心工具', v: work.tools.join(' · ') }); }
     if (work.duration) { rows.push({ k: '作品时长', v: work.duration }); }
     if (work.result) { rows.push({ k: '成果与数据', v: work.result }); }
-    if (work.scale) { rows.push({ k: '项目场景', v: work.scale }); }
+    if (work.scale) { rows.push({ k: work.kindLabel || '项目场景', v: work.scale }); }
     if (work.teamSize) { rows.push({ k: '团队规模', v: work.teamSize }); }
     if (!rows.length) {
       modalFacts.innerHTML = '';
@@ -1820,46 +1813,57 @@
     }).join('');
   }
 
-  function renderXiuzangEvidence() {
-    var examples = [
-      { img: 'assets/images/bulk/xiuzang_pv_02.jpg', label: '01 · 羽翼同行', text: '银蓝衣装与偏暖的披肩在紫色羽翼前形成对比；两个人物仍能从高速运动的背景里被认出来。' },
-      { img: 'assets/images/bulk/xiuzang_pv_04.jpg', label: '02 · 近景对峙', text: '近景把重点从奇观转回人物。灰蓝衣袖和深色对手形成对比，观众能先读到挡手动作，再看清两人的距离。' }
-    ];
-    return '<section class="xiuzang-evidence" aria-labelledby="xiuzangEvidenceTitle">' +
-      '<p class="case-kicker">DESIGN TO SCREEN · 概念到镜头</p>' +
-      '<h5 id="xiuzangEvidenceTitle">从角色设定到 PV 镜头</h5>' +
-      '<p class="case-idea">前期设定先明确衣料、配色和人物轮廓；到了分镜，再用景别、光线和动作改变观众先看到什么。下面两张是已发布的 PV 静帧，不是三视图或内部设定原稿。</p>' +
-      '<div class="xiuzang-exploration"><h6>前期探索 · 角色方法</h6>' +
-      '<ul><li><b>先用特写定脸：</b>把眼型、脸型和辨识细节放在一张近脸图里，作为后续镜头的参照。</li>' +
-      '<li><b>再用正侧背检查轮廓：</b>对照衣摆、披肩和道具位置，换角度时也能核对造型。</li>' +
-      '<li><b>单独试材质：</b>概念阶段并行探索靛蓝蜡染、布料纹理与瓷裂质感。这里记录的是尝试，不表示每一项都进入了成片。</li></ul></div>' +
-      '<details class="xiuzang-exploration xiuzang-process"><summary>创作过程档案｜设定、分镜、提示词</summary>' +
-      '<div class="xiuzang-process-grid">' +
-      '<section><h6>01 · 世界观设定</h6><p>「四域匠界」以非遗技艺区分世界的不同地域。重点不只是造型：把匠人的技艺、材料和付出代价写成规则，再让这些规则影响角色与场景。</p><a href="' + fileUrl('docs/daozang_worldbuilding.pdf') + '" target="_blank" rel="noopener">查看已公开的完整设定集 ↗</a></section>' +
-      '<section><h6>02 · PV 分镜计划</h6><p>剧情推进稿的计划约为 3 分 15 秒、85–90 镜。远景先交代位置，中景交代动作，特写接情绪或反应。这个数字是前期计划，不是最终成片的镜头数。</p><a href="https://chenjinyu-portfolio.oss-cn-shanghai.aliyuncs.com/docs/xiuzang_pv_storyboard.pdf" target="_blank" rel="noopener">查看已公开的分镜原稿（约 75 MB）↗</a></section>' +
-      '<section><h6>03 · 分集探索</h6><p>分镜副本把 PV、第一集到第三集及角色拆开整理。这里展示制作准备，不把分集草案当作已交付的正片。</p></section>' +
-      '<section><h6>04 · 提示词模板</h6><p><b>固定：</b>面部识别点、服装轮廓、正侧背视角、材质与颜色。</p><p><b>变化：</b>场景、景别、动作、机位和光线。先用参考图校准角色，再改镜头变量，避免每次生成都换一张脸。</p></section>' +
-      '</div></details>' +
-      '<div class="case-photos xiuzang-evidence-grid">' + examples.map(function (e) {
-        return '<figure class="case-photo xiuzang-evidence-frame"><img src="' + e.img + '" alt="《绣藏》PV静帧：' + e.label + '" width="640" height="360" loading="lazy" decoding="async">' +
-          '<figcaption><b>' + e.label + '</b><p>' + e.text + '</p></figcaption></figure>';
-      }).join('') + '</div></section>';
+  function filmReading(note) {
+    var refs = (note.refs || []).map(function (ref) {
+      return '<a href="' + fileUrl(ref[1]) + '" target="_blank" rel="noopener noreferrer">' + ref[0] + ' ↗</a>';
+    }).join('');
+    var shots = note.steps.map(function (step) {
+      var time = ('0' + Math.floor(step.at / 60)).slice(-2) + ':' + ('0' + step.at % 60).slice(-2);
+      return '<li><button class="film-shot" type="button" data-shot="' + step.at + '" aria-label="从 ' + time + ' 播放，' + step.title + '">' +
+        '<span class="film-shot-frame"><img width="840" height="472" loading="lazy" src="' + imgUrl(step.frame) + '" alt="">' +
+        '<span class="film-clock">▶ ' + time + '</span></span><strong>' + step.title + '</strong></button>' +
+        '<p>' + step.text + '</p></li>';
+    }).join('');
+    return '<div class="film-reading">' +
+      '<h5 class="shot-label">剪辑笔记<span>点画面，从对应时刻播放</span></h5>' +
+      '<ol class="film-sequence">' + shots + '</ol>' +
+      '<p class="film-after">' + note.after + '</p>' +
+      '<details class="film-research"' + (refs ? ' open' : '') + '><summary>' + note.more + '</summary>' +
+      note.notes.map(function (part) {
+        var still = part[2] ? '<img loading="lazy" width="840" height="472" src="' + imgUrl(part[2]) + '" alt="' + part[3] + '">' : '';
+        return '<div><h6>' + part[0] + '</h6>' + still + '<p>' + part[1] + '</p></div>';
+      }).join('') +
+      (refs ? '<nav aria-label="调研资料">' + refs + '</nav>' : '') +
+      '</details></div>';
   }
 
-  function renderPalmEvidence() {
-    return '<section class="xiuzang-evidence" aria-labelledby="palmEvidenceTitle">' +
-      '<p class="case-kicker">SCRIPT TO SCREEN · 从剧本到分镜</p>' +
-      '<h5 id="palmEvidenceTitle">把一个没兑现的约定，拆成一条镜头线</h5>' +
-      '<p class="case-idea">前期剧本从父亲没兑现的海滩之约出发，用现实、记忆和幻境来回切换。这里摘的是制作思路，不是成片的逐镜复刻。</p>' +
-      '<details class="xiuzang-exploration xiuzang-process"><summary>创作过程档案｜剧本、分镜、道具</summary>' +
-      '<div class="xiuzang-process-grid">' +
-      '<section><h6>01 · 先交代这个约定</h6><p>从车里的对话切入，先让观众知道父亲答应了什么。这样后面即使切到幻境，观众也知道他放不下的是谁、是哪件事。</p></section>' +
-      '<section><h6>02 · 用重复场景连接现实和幻境</h6><p>分镜稿把台阶当成反复出现的空间，让声音先跨过场景，再改变画面，让观众先感到不对劲，再意识到这是记忆。</p></section>' +
-      '<section><h6>03 · 给记忆一个能看见的东西</h6><p>前期把录像带、玩具熊分别列进道具表。这些可以反复出现的物件，比增加解释台词更适合提醒观众前后两幕有关联。</p></section>' +
-      '</div></details>' +
-      '' +
-      '</section>';
+  function playShot(at) {
+    if (!currentVideoUrl || !modalVideo) { return; }
+    byId('modalContent').scrollTop = 0;
+    modalVideo.focus({ preventScroll: true });
+    // Before metadata arrives, assigning currentTime sets the media start position.
+    modalVideo.currentTime = at;
+    var playback = modalVideo.play();
+    if (playback) {
+      playback.catch(function (err) {
+        if (err.name !== 'AbortError' && err.name !== 'NotAllowedError') { showVideoError(); }
+      });
+    }
   }
+
+  byId('modalCase').addEventListener('click', function (event) {
+    var shot = event.target.closest('[data-shot]');
+    if (shot) { playShot(Number(shot.dataset.shot)); }
+  });
+  byId('filmNotesButton').addEventListener('click', function () {
+    modalVideo.pause();
+    var target = byId('modalCase').querySelector('.case-focus');
+    if (!target) { return; }
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    var panel = byId('modalContent');
+    panel.scrollTop += target.getBoundingClientRect().top - panel.getBoundingClientRect().top - 42;
+  });
 
   function renderShangeBoards() {
     var base = IMG_BASE + 'images/gallery/shange-boards-20261205/';
@@ -1880,6 +1884,7 @@
       }).join('') + '</section>';
   }
 
+
   function renderProjectNotes(id) {
     var note = PROJECT_NOTES[id];
     if (!note) { return ''; }
@@ -1895,12 +1900,12 @@
         '<span>' + item.title + ' ＋</span></button>';
     }).join('');
     return '<section class="project-note" aria-label="案例拆解">' +
-      '<p class="case-kicker">CASE STUDY · 工作流与案例拆解</p>' +
+      '<p class="case-kicker">' + (note.notes ? 'STORY &amp; EDITING · 故事与剪辑' : 'CASE STUDY · 工作流与案例拆解') + '</p>' +
       '<h4 class="case-focus">' + note.focus + '</h4><p class="case-idea">' + note.idea + '</p>' +
-      (id === 'itd_shange' ? renderShangeBoards() : (id === 'ai_xiuzhang' ? renderXiuzangEvidence() : (id === 'ai_cannes' ? renderPalmEvidence() : ''))) +
-      '<ol class="case-steps">' + note.steps.map(function (step, i) {
+      (id === 'itd_shange' ? renderShangeBoards() : '') +
+      (note.notes ? filmReading(note) : '<ol class="case-steps">' + note.steps.map(function (step, i) {
         return '<li><span class="case-step-num">0' + (i + 1) + '</span><h5>' + step.title + '</h5><p>' + step.text + '</p></li>';
-      }).join('') + '</ol>' +
+      }).join('') + '</ol>') +
       (photos ? '<div class="case-photos">' + photos + '</div>' : '') +
       (note.docs.length ? '<div class="case-links">' + note.docs.map(function (doc) {
         return '<a href="' + doc.href + '" ' + (doc.download ? 'download' : 'target="_blank" rel="noopener"') + '>' +
@@ -1989,7 +1994,8 @@
     } else {
       if (wrap) { wrap.classList.remove('bili-mode'); }
       if (bili) { bili.classList.remove('active'); bili.innerHTML = ''; }
-      currentVideoUrl = VIDEO_BASE + (work.videoFile || (work.id + '.mp4'));
+      var base = LOCAL_PREVIEW && work.dir === 'ai' ? 'videos/' : VIDEO_BASE;
+      currentVideoUrl = base + (work.videoFile || (work.id + '.mp4'));
       modalVideo.pause();
       modalVideo.setAttribute('preload', 'none');
       modalVideo.setAttribute('poster', imgUrl(work.poster || ('images/posters/' + work.id + '.jpg')));
@@ -1998,9 +2004,11 @@
     }
 
     if (modalIndexEl) { modalIndexEl.textContent = (idx + 1) + ' / ' + WORKS.length; }
+    modal.classList.toggle('film-mode', work.dir === 'ai');
     modalTitle.textContent = work.title;
-    modalSub.innerHTML = '<b>' + work.year + '</b>' + (work.credit || work.highlight || '');
-    renderProjectFacts(work);
+    modalSub.textContent = work.dir === 'ai' ? [work.tags[0], work.duration, work.team, work.role].join(' · ') : '';
+    if (work.dir !== 'ai') { modalSub.innerHTML = '<b>' + work.year + '</b>' + (work.credit || work.highlight || ''); }
+    renderProjectFacts(work.dir === 'ai' ? {tools:work.tools, scale:work.tags[1], kindLabel:'创作方向', duration:work.duration} : work);
     byId('modalDescription').textContent = work.desc;
     byId('modalTags').innerHTML = work.tags.map(function (tag) { return '<li>' + tag + '</li>'; }).join('');
     byId('modalCase').innerHTML = renderProjectNotes(id);
@@ -2032,7 +2040,7 @@
     if (bili) { bili.innerHTML = ''; bili.classList.remove('active'); }
     var wrap = byId('modalVideoWrap');
     if (wrap) { wrap.classList.remove('bili-mode'); }
-    modal.classList.remove('showreel-mode');
+    modal.classList.remove('showreel-mode', 'film-mode');
     modalVideo.autoplay = false;
     modalVideo.setAttribute('preload', 'none');
     if (lastFocus && typeof lastFocus.focus === 'function') { lastFocus.focus(); }
@@ -2106,7 +2114,7 @@
     var panel = lightbox && lightbox.classList.contains('open') ? lightbox :
       (modal && modal.classList.contains('open') ? modal : null);
     if (!panel) { return; }
-    var controls = Array.prototype.filter.call(panel.querySelectorAll('button, a[href], video[controls], [tabindex="0"]'), function (el) {
+    var controls = Array.prototype.filter.call(panel.querySelectorAll('button, summary, a[href], video[controls], [tabindex="0"]'), function (el) {
       return el.getClientRects().length && !el.disabled && !el.hidden;
     });
     var first = controls[0], last = controls[controls.length - 1];
