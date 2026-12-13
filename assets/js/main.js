@@ -114,45 +114,45 @@
     /* ---- 壹 · AI 影像，顺序同时用于作品网格和播放器 ---- */
     {
       id: 'ai_xiuzhang', dir: 'ai', title: '《绣藏》', duration: '2:56',
-      year: '2026', tags: ['AI 漫剧预告片', '非遗奇幻'], poster: 'images/film-notes/xiuzhang-49.jpg',
+      year: '2026', tags: ['AI 漫剧预告片', '非遗奇幻'], poster: 'images/posters/ai_xiuzhang.jpg',
       role: '剧本、分镜、美术资产制作、视频生成与剪辑', team: '团队主创', tools: ['即梦', 'Midjourney', 'After Effects'],
       desc: '失忆少年墨尘靠日记寻找孪生哥哥。养大他的染婆为他挡住追兵，却忘了那首哄他入睡的歌。',
       highlight: '小时候她托住他，长大后他握住她'
     },
     {
+      id: 'ai_yangyangtang', dir: 'ai', title: '《盐阳叹》', duration: '1:04',
+      year: '2026', tags: ['AI 神话短片', '长阳廪君传说'], poster: 'images/posters/ai_yangyangtang.jpg',
+      role: '参与视觉叙事、影像生成、剪辑与调色', team: '团队主创', tools: ['即梦', '视频生成', '剪辑调色'],
+      desc: '巴人首领廪君要带族人继续前行，盐水女神却想留他共度余生。为了让天光重现，他向所爱之人射出了那一箭。',
+      highlight: '一箭只占一瞬，送别却有十几秒'
+    },
+    {
       id: 'ai_doubao', dir: 'ai', title: '《小奶与小美》', duration: '2:20',
-      year: '2026', tags: ['AI 喜剧短片', '热梗改编'], poster: 'images/film-notes/doubao-20.jpg',
+      year: '2026', tags: ['AI 喜剧短片', '热梗改编'], poster: 'images/posters/ai_doubao.jpg',
       role: '参与影像制作与剪辑', team: '团队协作', tools: ['即梦', 'AI 数字人', '剪辑合成'],
       desc: '一张踩旗照让奶龙和袋鼠两大部落约战。决斗正酣，现场记者豆包接到一通电话，双方竟然都停了手。',
       highlight: '铃声一响，让决斗双方等记者接完电话'
     },
     {
       id: 'ai_yegou', dir: 'ai', title: '《野生狗奶》', duration: '4:07',
-      year: '2026', tags: ['AI 动作喜剧短片', '群像追逐'], poster: 'images/film-notes/yegou-6.jpg',
+      year: '2026', tags: ['AI 动作喜剧短片', '群像追逐'], poster: 'images/posters/ai_yegou.jpg',
       role: '参与影像制作与剪辑', team: '团队协作', tools: ['即梦', '视频生成', '剪辑配音'],
       desc: '各路高手为一盒“野生狗奶”打到筋疲力尽。最早溜走的少年却在这时折返，他要靠这盒奶救回自己的首领。',
       highlight: '同一盒奶，前半段是笑点，后半段是人情'
     },
     {
-      id: 'ai_cannes', dir: 'ai', title: '《倒退的棕榈叶》', duration: '3:55',
-      year: '2026', tags: ['英文 AI 剧情短片', '奇幻亲情'], poster: 'images/film-notes/cannes-206.jpg',
-      role: '全程参与，重点做影像生成与后期制作', team: '团队协作', tools: ['即梦', 'Midjourney', '剪辑调色'],
-      desc: '导演江澜答应带女儿小雨去戛纳看海。车祸后，他走进自己的电影，时间能倒退，约好的海滩却怎么也到不了。',
-      highlight: '用两次承诺和一只玩具熊，讲一次迟到的陪伴'
-    },
-    {
       id: 'ai_dasheng', dir: 'ai', title: '《灾厄战线》', duration: '1:36',
-      year: '2026', tags: ['AI 奇幻概念短片', '群像预告'], poster: 'images/film-notes/dasheng-5.jpg',
+      year: '2026', tags: ['AI 奇幻概念短片', '群像预告'], poster: 'images/posters/ai_dasheng.jpg',
       role: '参与影像制作与剪辑', team: '团队协作', tools: ['即梦', '视频生成', '剪辑合成'],
       desc: '人们只看见海啸和山火，清障者却能看见灾害背后以恐惧为食的巨兽。他们必须联手，挡住逼近城市的下一场灾厄。',
       highlight: '从一只眼睛拉到整颗星球，让危险越变越大'
     },
     {
-      id: 'ai_yangyangtang', dir: 'ai', title: '《盐阳叹》', duration: '1:04',
-      year: '2026', tags: ['AI 神话短片', '长阳廪君传说'], poster: 'images/film-notes/yangyangtang-37.jpg',
-      role: '参与视觉叙事、影像生成、剪辑与调色', team: '团队主创', tools: ['即梦', '视频生成', '剪辑调色'],
-      desc: '巴人首领廪君要带族人继续前行，盐水女神却想留他共度余生。为了让天光重现，他向所爱之人射出了那一箭。',
-      highlight: '一箭只占一瞬，送别却有十几秒'
+      id: 'ai_cannes', dir: 'ai', title: '《倒退的棕榈叶》', duration: '3:55',
+      year: '2026', tags: ['英文 AI 剧情短片', '奇幻亲情'], poster: 'images/posters/ai_cannes.jpg',
+      role: '全程参与，重点做影像生成与后期制作', team: '团队协作', tools: ['即梦', 'Midjourney', '剪辑调色'],
+      desc: '导演江澜答应带女儿小雨去戛纳看海。车祸后，他走进自己的电影，时间能倒退，约好的海滩却怎么也到不了。',
+      highlight: '用两次承诺和一只玩具熊，讲一次迟到的陪伴'
     },
     /* ---- 贰 · 交互装置 ---- */
     {
@@ -875,14 +875,16 @@
   /* 项目说明只关联已能确认归属的材料；通用生成练习保留在过程区。 */
   var PROJECT_NOTES = {
     ai_xiuzhang: {
+      world: '四域匠人靠手艺修行。染匠每用一次蜡染，就会淡忘一段往事里的感情。',
+      setting: '旧文明崩塌后，幸存者靠四门手艺重建家园。刺绣消耗感情，烧窑耗去创作的热忱，木雕折损寿命。墨尘生活的墨染域以蜡染为生，染匠还记得发生了什么，却会失去当时的感受。永恒阁把这些代价收集起来，想让文明熬过下一场灾难。文明也许能留下，亲人之间的感情却在一点点消失。',
       focus: '忘了一个人的名字，还记得怎么爱他吗？',
-      idea: '旧文明崩塌后，幸存者靠四门手艺修行。为了让文明渡过下一场浩劫，永恒阁向匠人收取代价。刺绣消耗感情，烧窑耗尽创作的热情，木雕折损寿命。墨尘在墨染域长大。这里的匠人每施展一次蜡染，往事还在，当时的感受却会淡去。',
+      idea: '当时我看到的非遗短剧很少，想认真做一部。最先想清楚的是，蜡染在这个故事里能救谁，又会让谁失去什么。染婆用它护住墨尘，代价却是忘记了哄他睡觉的歌。我想把这段感情留在两个人的手上。',
       steps: [
         { at: 44, frame: 'images/film-notes/xiuzhang-46.56.jpg', title: '先看谁握着谁', text: '染婆俯下身，先是她的掌心贴着孩子的脸，再是两只手托住一只小手。切到端碗喝汤，墨尘已经长大，她还坐在他身边。' },
         { at: 61, frame: 'images/film-notes/xiuzhang-61.jpg', title: '让追逐停下来', text: '染婆掀起蓝色布浪挡住追兵。镜头从整座桥收回到两个人身上。刚刚撑起一片布海的人，现在连站都站不住了。' },
         { at: 70, frame: 'images/film-notes/xiuzhang-70.jpg', title: '把那双手再拍一次', text: '这次换墨尘握住她。她问“唱到哪儿啦”，画面还停在两个人的脸上。这里多等几秒，观众和墨尘一样，都在等她把下一句唱出来。' }
       ],
-      after: '这段告别最让人难过的地方，是她已经想不起下一句，却还记得要哄这个孩子。',
+      after: '染婆忘了下一句，手却还记得怎么哄孩子。墨尘也记不住许多事，但这一次，他知道该握住她。',
       more: '角色调研与改编取舍',
       notes: [
         ['染坊里穿什么', '设定集第 152 页写了墨染域的日常。染坊劳作讲究耐脏，衣料常用靛蓝、深紫和鸦青。故事里，逸散的记忆还会在袖口和前襟留下色渍。一个人做了多久的染匠，看看旧衣服就知道。', 'images/film-notes/xiuzhang-49.jpg', '墨尘的蓝白袖纹与染婆的深色上衣'],
@@ -898,9 +900,32 @@
         { href: fileUrl('docs/xiuzang_pv_storyboard.pdf'), label: '分镜原稿 · 30 页 / 约 75 MB', kind: 'PDF' }
       ]
     },
+    ai_yangyangtang: {
+      world: '在清江流域的传说里，五姓共推的首领要带族人迁徙，盐水女神却能以虫群遮住天日。',
+      setting: '取材于湖北长阳的廪君传说。五姓以掷剑、浮舟选出首领，巴务相两次胜出，从此被尊为廪君。他率族人沿江迁徙，到了盐阳，盐水女神想留他共居。他不肯留下，女神化虫，虫群遮蔽日光。天不亮，船就走不了。短片把传说中的阻拦改写成了两个人的诀别。',
+      focus: '族人有了去路，廪君失去了谁？',
+      idea: '早期《巴务相》讲一个人怎样成为首领。《盐阳叹》只用剑和舟留下这段来历，把时间给了他成为首领之后最难做的一次选择。族人等着天亮，他却知道，天亮意味着再也见不到她。',
+      steps: [
+        { at: 19, frame: 'images/film-notes/yangyangtang-19.jpg', title: '剑与舟先说清身份', text: '剑从光里显形，随后切到浪中的小舟。两件东西对应推举首领的两场考验。先让观众知道他是怎么当上首领的，再看女神挽留他，就明白这一船人也在等他做决定。' },
+        { at: 45, frame: 'images/film-notes/yangyangtang-45.jpg', title: '把那一箭剪得很短', text: '蓝色水光转红，岩壁上闪过拉弓的剪影，随即又切回冷色水光里的人影。动作只占一瞬，歌声响起来时，观众已经在看一场告别。' },
+        { at: 53, frame: 'images/film-notes/yangyangtang-53.jpg', title: '让歌声唱过结局', text: '蓝色光点从江面升起，散成一群蝶。画面已经不见人影，歌声还在。让蝶群慢慢飞远，给观众留一个问题。船能继续走了，廪君还会不会回头？' }
+      ],
+      after: '“叹”留在天亮以后。对族人来说，船终于可以继续往前走。对廪君来说，江上少了一个希望他留下来的人。',
+      more: '从《巴务相》到《盐阳叹》',
+      notes: [
+        ['前期调研', '画布把长阳的廪君与盐水女神雕像、传说展牌和清江地貌放在一起。剑与船交代他怎样成为首领，盐阳这一段则把他的身份变成一道难题。', 'images/film-notes/yangyangtang-28.jpg', '清江传说中的舟与浪'],
+        ['山歌交互初稿', '早期《巴务相》设想让观众喊号子、做划船动作，帮务相过滩，后来再看他的泪化成蝶。初稿让观众亲手推举英雄，短片用剑与舟压缩这段经历，把篇幅留给选择之后。'],
+        ['改编的落点', '古籍写的是盐神化虫蔽日、身死而天明。把廪君的眼泪和蝶群连在一起，是脚本对失去爱人的想象。成片让这层意思落在弓影之后的歌声和蓝蝶上。', 'images/film-notes/yangyangtang-61.jpg', '歌声里的蓝蝶群']
+      ],
+      refs: [['湖北省文旅厅 · 廪君传说名录', 'https://wlt.hubei.gov.cn/bsfw/bmcxfw/fwzwhyc/dbxxm/dbxxmsj/201911/t20191121_1363880.shtml'], ['《后汉书》卷八十六 · 巴郡南郡蛮', 'https://www.hanyuguoxue.com/book/houhanshu/2-84']],
+      images: ['assets/images/gen_ai_yangyangtang_1.jpg'],
+      docs: []
+    },
     ai_doubao: {
+      world: '部落决斗是一场全网直播。记者掌握开场和暂停，连挑战者也能打进热线约战。',
+      setting: '热梗里的角色各自组成部落，旗帜代表整个部落的脸面。奶龙频道把两边的冲突做成现场直播。记者豆包既要报道，又要主持对决。她的手机一响，连刚才打得不可开交的双方都得等她。',
       focus: '一场决斗，为什么得等记者接完电话？',
-      idea: '熟悉的热梗能吸引人点进来。想让人继续看，就得给这场架定一条荒唐的规矩。决斗按直播的节奏走，得等记者喊继续，连屏幕外的人都能打进来约下一场。',
+      idea: '选这组热梗，起点很直接，想借大家熟悉的角色吸引点击。可观众认出角色只需要一秒。我把记者放到冲突中间，让一个日常的接电话动作改变整场决斗的节奏。',
       steps: [
         { at: 12, frame: 'images/film-notes/doubao-12.jpg', title: '先把新闻播正经', text: '频道台标、滚动信息和现场连线都很像新闻。记者一本正经地介绍双方，镜头一转，列队等候的却是一群表情包式的角色。' },
         { at: 29, frame: 'images/film-notes/doubao-29.jpg', title: '让一张照片挑起争端', text: '把踩旗照插进两个人的对峙。观众一眼就懂火气从哪来，接下来的叫阵和大场面越当真，事情就越好笑。' },
@@ -917,8 +942,10 @@
       docs: []
     },
     ai_yegou: {
+      world: '这个江湖把一盒普通包装的奶奉为至宝。谁抢到它，谁就会被所有人追赶。',
+      setting: '来自不同阵营的高手都在追逐一盒“野生狗奶”。包装一换手，刚才的追兵就可能变成被追的人。对别人来说，夺到它意味着赢。只有那个早早离场的少年知道，自己还有一个人要救。',
       focus: '等大家抢累了，才告诉观众他为什么非要赢',
-      idea: '开场把网络热梗当成武侠故事里的绝世宝物。谁拿到这盒奶，谁就成了所有人的目标。用一件每个人都想要的东西，把群像、追逐和最后的反转串在一起。',
+      idea: '我想借热梗吸引人点开，再试一试，一个很荒唐的东西能不能撑起四分钟的故事。前面让观众跟着包装跑，等大家觉得少年只是个投机者，才给他一段和首领相处的回忆。',
       steps: [
         { at: 2, frame: 'images/film-notes/yegou-2.jpg', title: '先给宝物一个特写', text: '庄重的旁白配发光的包装，下一拍就有人伸手来抢。先让观众看清争的是一盒奶，才知道这场大战有多夸张。' },
         { at: 50, frame: 'images/film-notes/yegou-50.jpg', title: '换人时先看反应', text: '追逐突然切成一格格瞪大的眼睛，再亮出拿着奶的新对手。多人混战里，每次回到蓝白包装，观众都能重新找到该追的人。' },
@@ -934,27 +961,11 @@
       images: ['assets/images/gen_ai_yegou_1.jpg'],
       docs: []
     },
-    ai_cannes: {
-      focus: '时间可以倒退，错过的生日能重来吗？',
-      idea: '在这家影院里，每看一部电影，时间就倒退一年。戛纳对江澜意味着走上红毯，对小雨只是一次爸爸答应过的旅行。把父女放在台阶两端，江澜往哪个方向走，就等于他在两种愿望之间做出了选择。',
-      steps: [
-        { at: 65, frame: 'images/film-notes/cannes-65.jpg', title: '先听爸爸答应', text: '车里刚许下看海的承诺，画面就回到上次生日。爸爸那次也答应了。话音刚落，他已经坐回电脑前，小雨独自吹灭了蜡烛。再切回车里，她正兴奋地跟小熊报喜。' },
-        { at: 158, frame: 'images/film-notes/cannes-158.jpg', title: '让他往下走', text: '影节宫的台阶原本通向荣誉。现在女儿站在最下面。先看两端的距离，再看父女的脸，江澜朝她奔去时，选择已经说清了。' },
-        { at: 190, frame: 'images/film-notes/cannes-190.jpg', title: '病床之后才给海', text: '女儿握住父亲的手，病房叠进海浪。夕阳下两人短暂并肩，父亲渐渐消散。海边留着的，还是车里陪小雨听承诺的那只熊。' }
-      ],
-      after: '小雨相信爸爸的那几秒最让人不安。观众已经看过她独自过生日，却只能看着她再相信一次。',
-      more: '声音、道具与两条时间线',
-      notes: [
-        ['让现实先被听见', '约 2 分 25 秒，走廊里已经穿进规律的滴声，病房却要更晚才出现。等监护仪入画，之前的声音才有了出处。'],
-        ['同一件道具，两种位置', '车里小熊坐在孩子身边，替她听好消息。结尾长大的女儿把它放在沙滩上，镜头没有跟她一起走。观众被留在了当年的约定旁边。']
-      ],
-      refs: [],
-      images: ['images/gallery/poster_bear_2.jpg', 'images/gallery/poster_bear_3.jpg', 'images/gallery/poster_bear_5.jpg'],
-      docs: []
-    },
     ai_dasheng: {
+      world: '巨兽以恐惧为食，灾害越大，它们越强。清障者用自己的寿命换取阻止它们的力量。',
+      setting: '同一座城市里，普通人看到的是海啸、山火和倒塌的楼房，清障者能看见藏在灾害背后的巨兽。人越恐惧，怪物越强，下一次灾害就越猛烈。能打断这个循环的人，每次动用力量都要付出寿命。',
       focus: '同一场海啸，普通人和清障者看见了什么？',
-      idea: '灾害让人害怕，人的恐惧又喂养了巨兽。能看见它们的清障者要付出寿命才换得到力量。先让观众明白出手有代价，再看这群人为什么要站出来。',
+      idea: '先让人看到一只眼睛能有多大，再看角色怎样把海啸收进掌心。力量的尺度来回改变，普通人眼中的天灾，才变成了一场有人能出手、也有人会付出代价的战斗。',
       steps: [
         { at: 5, frame: 'images/film-notes/dasheng-5.jpg', title: '让人小到几乎看不见', text: '先让竖瞳占满银幕，再露出眼睛前的几个人影。观众用人的身高一比，才知道刚才那片火光只是一只眼睛。' },
         { at: 25, frame: 'images/film-notes/dasheng-25.jpg', title: '把海啸缩进掌心', text: '从海上的巨浪切到掌心的水旋，再看角色迎上浪头。水的形态把两个景别连在一起，也交代了她能做什么。' },
@@ -970,23 +981,24 @@
       images: ['assets/images/dasheng_cover_1.jpg', 'assets/images/dasheng_cover_2.jpg', 'assets/images/gen_ai_dasheng_1.jpg'],
       docs: []
     },
-    ai_yangyangtang: {
-      focus: '族人有了去路，廪君失去了谁？',
-      idea: '取材于湖北长阳的廪君传说。巴务相通过掷剑、浮舟两场考验，被五姓推为首领，称为廪君。到了盐阳，盐水女神想留他共居。廪君不肯，女神化作飞虫，和虫群一起遮住了太阳。传说写到女神死后天光重现，短片接着追问，拉弓的那个人此后怎样面对这条江？',
+    ai_cannes: {
+      world: '这家影院每放一部电影，时间就倒退一年。江澜能重看过去，却未必能改变它。',
+      setting: '车祸把江澜带进一座能倒转时间的影院。每看一部电影，他就回到一年前。放映厅外是电影节的红毯，银幕里却藏着一次次失约。现实中的病房不受影院支配，监护仪的滴声会穿进他的幻境。',
+      focus: '时间可以倒退，错过的生日能重来吗？',
+      idea: '同一个戛纳，江澜想到的是走上红毯，小雨想到的是和爸爸一起去海边。把父女放在台阶两端，江澜往哪边走，观众就能看出这一次他选了什么。',
       steps: [
-        { at: 19, frame: 'images/film-notes/yangyangtang-19.jpg', title: '剑与舟先说清身份', text: '剑从光里显形，随后切到浪中的小舟。两件东西对应推举首领的两场考验。先让观众知道他是怎么当上首领的，再看女神挽留他，就明白这一船人也在等他做决定。' },
-        { at: 45, frame: 'images/film-notes/yangyangtang-45.jpg', title: '把那一箭剪得很短', text: '蓝色水光转红，岩壁上闪过拉弓的剪影，随即又切回冷色水光里的人影。动作只占一瞬，歌声响起来时，观众已经在看一场告别。' },
-        { at: 53, frame: 'images/film-notes/yangyangtang-53.jpg', title: '让歌声唱过结局', text: '蓝色光点从江面升起，散成一群蝶。画面已经不见人影，歌声还在。让蝶群慢慢飞远，给观众留一个问题。船能继续走了，廪君还会不会回头？' }
+        { at: 65, frame: 'images/film-notes/cannes-65.jpg', title: '先听爸爸答应', text: '车里刚许下看海的承诺，画面就回到上次生日。爸爸那次也答应了。话音刚落，他已经坐回电脑前，小雨独自吹灭了蜡烛。再切回车里，她正兴奋地跟小熊报喜。' },
+        { at: 158, frame: 'images/film-notes/cannes-158.jpg', title: '让他往下走', text: '影节宫的台阶原本通向荣誉。现在女儿站在最下面。先看两端的距离，再看父女的脸，江澜朝她奔去时，选择已经说清了。' },
+        { at: 190, frame: 'images/film-notes/cannes-190.jpg', title: '病床之后才给海', text: '女儿握住父亲的手，病房叠进海浪。夕阳下两人短暂并肩，父亲渐渐消散。海边留着的，还是车里陪小雨听承诺的那只熊。' }
       ],
-      after: '“叹”留在天亮以后。对族人来说，船终于可以继续往前走。对廪君来说，江上少了一个希望他留下来的人。',
-      more: '从《巴务相》到《盐阳叹》',
+      after: '小雨相信爸爸的那几秒最让人不安。观众已经看过她独自过生日，却只能看着她再相信一次。',
+      more: '声音、道具与两条时间线',
       notes: [
-        ['前期调研', '画布把长阳的廪君与盐水女神雕像、传说展牌和清江地貌放在一起。剑与船交代他怎样成为首领，盐阳这一段则把他的身份变成一道难题。', 'images/film-notes/yangyangtang-28.jpg', '清江传说中的舟与浪'],
-        ['山歌交互初稿', '早期《巴务相》设想让观众喊号子、做划船动作，帮务相过滩，后来再看他的泪化成蝶。初稿让观众亲手推举英雄，短片用剑与舟压缩这段经历，把篇幅留给选择之后。'],
-        ['改编的落点', '古籍写的是盐神化虫蔽日、身死而天明。把廪君的眼泪和蝶群连在一起，是脚本对失去爱人的想象。成片让这层意思落在弓影之后的歌声和蓝蝶上。', 'images/film-notes/yangyangtang-61.jpg', '歌声里的蓝蝶群']
+        ['让现实先被听见', '约 2 分 25 秒，走廊里已经穿进规律的滴声，病房却要更晚才出现。等监护仪入画，之前的声音才有了出处。'],
+        ['同一件道具，两种位置', '车里小熊坐在孩子身边，替她听好消息。结尾长大的女儿把它放在沙滩上，镜头没有跟她一起走。观众被留在了当年的约定旁边。']
       ],
-      refs: [['湖北省文旅厅 · 廪君传说名录', 'https://wlt.hubei.gov.cn/bsfw/bmcxfw/fwzwhyc/dbxxm/dbxxmsj/201911/t20191121_1363880.shtml'], ['《后汉书》卷八十六 · 巴郡南郡蛮', 'https://www.hanyuguoxue.com/book/houhanshu/2-84']],
-      images: ['assets/images/gen_ai_yangyangtang_1.jpg'],
+      refs: [],
+      images: ['images/gallery/poster_bear_2.jpg', 'images/gallery/poster_bear_3.jpg', 'images/gallery/poster_bear_5.jpg'],
       docs: []
     },
     itd_ironfire: {
@@ -1205,7 +1217,8 @@
               '<ul class="tags">' +
                 w.tags.map(function (t) { return '<li>' + t + '</li>'; }).join('') +
               '</ul>' +
-              '<p class="work-desc">' + w.desc + '</p>' +
+              (w.dir === 'ai' ? '<div class="film-summary"><p><b>一句话故事</b>' + w.desc + '</p><p><b>世界观</b>' + PROJECT_NOTES[w.id].world + '</p></div>' :
+                '<p class="work-desc">' + w.desc + '</p>') +
               (w.highlight ? '<p class="work-award">' + w.highlight + '</p>' : '') +
               (w.credit ? '<p class="work-credit">' + w.credit + '</p>' : '') +
             '</div>' +
@@ -1901,6 +1914,7 @@
     }).join('');
     return '<section class="project-note" aria-label="案例拆解">' +
       '<p class="case-kicker">' + (note.notes ? 'STORY &amp; EDITING · 故事与剪辑' : 'CASE STUDY · 工作流与案例拆解') + '</p>' +
+      (note.setting ? '<section class="film-world"><h4>世界观</h4><p>' + note.setting + '</p></section>' : '') +
       '<h4 class="case-focus">' + note.focus + '</h4><p class="case-idea">' + note.idea + '</p>' +
       (id === 'itd_shange' ? renderShangeBoards() : '') +
       (note.notes ? filmReading(note) : '<ol class="case-steps">' + note.steps.map(function (step, i) {
@@ -2010,6 +2024,11 @@
     if (work.dir !== 'ai') { modalSub.innerHTML = '<b>' + work.year + '</b>' + (work.credit || work.highlight || ''); }
     renderProjectFacts(work.dir === 'ai' ? {tools:work.tools, scale:work.tags[1], kindLabel:'创作方向', duration:work.duration} : work);
     byId('modalDescription').textContent = work.desc;
+    if (work.dir === 'ai') {
+      var storyLabel = document.createElement('strong');
+      storyLabel.textContent = '一句话故事';
+      byId('modalDescription').prepend(storyLabel);
+    }
     byId('modalTags').innerHTML = work.tags.map(function (tag) { return '<li>' + tag + '</li>'; }).join('');
     byId('modalCase').innerHTML = renderProjectNotes(id);
 

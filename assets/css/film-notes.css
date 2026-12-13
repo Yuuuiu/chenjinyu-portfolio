@@ -78,3 +78,14 @@
   .film-shot img {transition:transform .25s}
   .film-shot:hover img {transform:scale(1.025)}
 }
+
+#grid-ai .film-summary{margin:11px 0 14px;line-height:1.73;font-size:13.5px;color:var(--ink-2);text-wrap:pretty}
+#grid-ai .film-summary p+p{margin-top:8px}
+#grid-ai .film-summary b,.film-mode .modal-description strong{font-size:.91em;color:var(--ink);font-weight:650;margin-right:.8em;white-space:nowrap}
+.film-world{margin:4px 0 18px;max-width:55em}
+.film-world h4{font-size:17px;font-weight:650;line-height:1.5;margin:0 0 6px}
+.film-world p{font-size:14px;line-height:1.9;color:var(--ink-2);text-wrap:pretty}
+#grid-ai img.work-poster,.film-mode video{object-fit:contain}
+#grid-ai .cover{background:#111}
+#grid-ai .work-card:hover .work-poster{transform:none}
+@media(max-width:740px){#grid-ai .film-summary{font-size:14px}}
