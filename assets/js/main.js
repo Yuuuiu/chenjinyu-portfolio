@@ -22,7 +22,7 @@
 
   function migratedAssetUrl(p) { return LOCAL_PREVIEW ? p : IMG_BASE + 'portfolio-v2-public-0054928/' + p; }
 
-  function imgUrl(p) {
+  function imgUrlBase(p) {
     if (p && p.indexOf('images/film-notes/') === 0) { return LOCAL_PREVIEW ? p : IMG_BASE + 'film-20261214-f7429ab0/' + p; }
     if (p === 'images/gallery/portfolio-sanyuesan-v4-mobile.jpg' || p === 'images/gallery/portfolio-merch-v4-mobile.jpg') return migratedAssetUrl(p);
     if (!p) { return p; }
@@ -33,6 +33,17 @@
     if (p.indexOf('http') === 0) { return p; }
     if (LOCAL_PREVIEW) { return p; }
     return IMG_BASE + p.replace(/^\.?\//, '');
+  }
+
+  function imgUrl(p, width) {
+    var url = imgUrlBase(p);
+    if (!url || LOCAL_PREVIEW) { return url; }
+    if (url.indexOf('x-oss-process=') >= 0) { return url; }
+    var clean = url.split('?')[0];
+    if (!/\.(jpe?g|png|webp)$/i.test(clean)) { return url; }
+    if (width === 0) { return url; }
+    var w = width || 1200;
+    return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'x-oss-process=image/resize,w_' + w + '/format,webp/quality,q_80';
   }
 
   /* 内联 SVG 占位图（图片加载失败时兜底，避免破图） */
@@ -1720,7 +1731,7 @@
     var entry = photoFlat[lbIndex];
     if (!entry) { return; }
     lightboxImg.dataset.fallbackDone = '';
-    lightboxImg.src = imgUrl(entry.item.src);
+    lightboxImg.src = imgUrl(entry.item.src, 0);
     lightboxImg.alt = entry.item.title + ' · ' + entry.group;
     lightboxTitle.textContent = entry.item.title;
     lightboxDesc.textContent = entry.item.desc + '　·　' + entry.group;
