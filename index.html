@@ -2844,6 +2844,8 @@ img { filter: none; }
 .case-materials-dialog .case-canvas-grid figure+figure{width:min(100%,270px)}
 @media(max-width:650px){.case-assets-fold{margin:12px 0 18px}.case-assets-fold summary{color:#f1c989;padding:10px 0}.case-assets-fold .case-original-grid{margin-top:10px}.case-materials-dialog .case-original-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
+<link rel="stylesheet" href="assets/css/preview-only.css?v=1">
+<script src="assets/js/preview-only.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#home">跳到主要内容</a>
@@ -3159,7 +3161,7 @@ img { filter: none; }
       </div>
       <div class="modal-content" id="modalContent">
         <div class="modal-video-wrap" id="modalVideoWrap">
-          <video id="modalVideo" controls playsinline preload="none" poster=""></video>
+          <video id="modalVideo" controls controlslist="nodownload" playsinline preload="none" poster=""></video>
           <div class="modal-bili" id="modalBili"></div>
           <div class="modal-video-error" id="modalVideoError" hidden>
             <p>网络较慢，视频暂未加载成功</p>
@@ -3219,7 +3221,7 @@ img { filter: none; }
     </p>
   </noscript>
 
-  <script src="assets/js/main.js?v=clan-scenes-20261217" defer></script>
+  <script src="assets/js/main.js?v=preview-only-20261217" defer></script>
   <script src="assets/js/vibe.js?v=portfolio-v2-20261204" defer></script>
   <script src="assets/js/protect.js" defer></script>
   <script src="assets/js/visit-stats.js" defer></script>

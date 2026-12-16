@@ -885,7 +885,7 @@
     {
       title: '《铁火生花》触碰交互工程（参赛源文件）',
       path: '参赛提交包 · TD 工程文件（.toe 源文件）',
-      note: '.toe 工程体积较大未直接托管；如需源文件请联系本人。',
+      note: '仅展示工程结构与项目说明。',
       groups: [
         { name: '图像粒子跟随鼠标交互', items: ['主工程文件', '版本迭代文件'] },
         { name: '图片转湍流粒子效果', items: ['主工程文件', '版本迭代文件'] },
@@ -896,7 +896,7 @@
     {
       title: '沉浸式交互空间 · 课程练习工程',
       path: '大三（下）· 数字媒体技术4 · 课程作业',
-      note: 'TouchDesigner 交互空间练习工程，按需提供源文件。',
+      note: 'TouchDesigner 交互空间练习工程，仅展示说明。',
       groups: []
     }
   ];
@@ -1489,16 +1489,16 @@
 
     var codeHtml = CODES.map(function (c) {
       return '' +
-        '<a class="code-card" href="' + migratedAssetUrl(c.file) + '" download="' + c.name + '">' +
+        '<article class="code-card">' +
           '<div class="doc-top">' +
             '<span class="doc-tag code-lang">' + c.lang + '</span>' +
-            '<span class="doc-arrow" aria-hidden="true">↓</span>' +
+            '<span class="doc-arrow" aria-hidden="true">·</span>' +
           '</div>' +
           '<p class="code-file">' + c.name + '</p>' +
           '<h3 class="doc-title">' + c.title + '</h3>' +
           '<p class="doc-desc">' + c.desc + '</p>' +
-          '<p class="doc-foot"><span class="doc-open">下载源文件</span></p>' +
-        '</a>';
+          '<p class="doc-foot"><span class="doc-open">仅展示项目说明</span></p>' +
+        '</article>';
     }).join('');
 
     var tdHtml = TD_PROJECTS.map(function (t) {
@@ -1524,7 +1524,7 @@
     wrap.innerHTML =
       '<div class="process-block">' +
         '<div class="process-block-head">' +
-          '<span class="pb-name">源码与自动化脚本 · 可下载</span>' +
+          '<span class="pb-name">自动化脚本 · 项目说明</span>' +
           '<span class="pb-en">SOURCE CODE &amp; SCRIPTS</span>' +
         '</div>' +
         '<div class="code-grid reveal">' + codeHtml + '</div>' +
@@ -1771,7 +1771,7 @@
     var entry = photoFlat[lbIndex];
     if (!entry) { return; }
     lightboxImg.dataset.fallbackDone = '';
-    lightboxImg.src = imgUrl(entry.item.src, 0);
+    lightboxImg.src = imgUrl(entry.item.src, 1440);
     lightboxImg.alt = entry.item.title + ' · ' + entry.group;
     lightboxTitle.textContent = entry.item.title;
     lightboxDesc.textContent = entry.item.desc + '　·　' + entry.group;
@@ -1939,12 +1939,12 @@
     return '<section class="xiuzang-evidence" aria-label="《山歌回音壁》展板">' +
       '<p class="case-kicker">DESIGN BOARDS · 空间装置展板</p>' +
       '<h5>从观众动线到装置结构</h5>' +
-      '<p class="case-idea">以下为方案展板，点图可另开高清原图。</p>' +
+      '<p class="case-idea">以下为方案展板，点图可在本站放大查看。</p>' +
       boards.map(function (board) {
         var url = base + board.file;
         return '<figure class="case-photo xiuzang-evidence-frame">' +
-          '<a href="' + url + '" target="_blank" rel="noopener" aria-label="查看原图：' + board.title + '">' +
-          '<img src="' + url + '" alt="' + board.title + '" width="2048" height="1143" loading="lazy" decoding="async"></a>' +
+          '<button type="button" data-portfolio-image class="asset-preview-button" aria-label="放大预览：' + board.title + '">' +
+          '<img src="' + url + '" alt="' + board.title + '" width="2048" height="1143" loading="lazy" decoding="async"></button>' +
           '<figcaption><b>' + board.title + '</b><p>' + board.text + '</p></figcaption></figure>';
       }).join('') + '</section>';
   }
@@ -1981,10 +1981,10 @@
         var grid = el('div', '', target, 'xiuzang-evidence-grid' + (layout ? ' ' + layout : ''));
         cards.forEach(function (item) {
           var figure = el('figure', '', grid);
-          var a = el('a', '', figure);
-          a.href = raw ? item[0] : imgUrl(item[0], 0);
-          a.target = '_blank'; a.rel = 'noopener';
-          a.setAttribute('aria-label', '打开大图：' + item[1]);
+          var a = el('button', '', figure, 'asset-preview-button');
+          a.type = 'button';
+          a.setAttribute('data-portfolio-image', '');
+          a.setAttribute('aria-label', '放大预览：' + item[1]);
           var img = el('img', '', a);
           img.src = raw ? item[0] : imgUrl(item[0], 700);
           img.alt = item[1]; img.loading = 'lazy'; img.decoding = 'async';
@@ -2087,11 +2087,11 @@
       var grid = dialog.querySelector('.xiuzang-evidence-grid');
       files.forEach(function (item) {
         var figure = document.createElement('figure');
-        var anchor = document.createElement('a');
-        anchor.href = item.src;
-        anchor.target = '_blank';
-        anchor.rel = 'noopener';
-        anchor.setAttribute('aria-label', '查看原图：' + item.title);
+        var anchor = document.createElement('button');
+        anchor.type = 'button';
+        anchor.className = 'asset-preview-button';
+        anchor.setAttribute('data-portfolio-image', '');
+        anchor.setAttribute('aria-label', '放大预览：' + item.title);
         var img = document.createElement('img');
         img.src = item.src;
         img.alt = item.title;
@@ -2119,7 +2119,7 @@
       return '<div class="case-links"><a href="' + viewerHref(fileUrl(path)) + '"><span>' + label + '</span><small>在线阅读 ↗</small></a></div>';
     }
     function shot(file, caption) {
-      return '<figure><a href="' + root + file + '" target="_blank" rel="noopener" aria-label="查看大图：' + caption + '"><img src="' + root + file + '" alt="' + caption + '" loading="lazy" decoding="async"></a><figcaption>' + caption + '</figcaption></figure>';
+      return '<figure><button type="button" data-portfolio-image class="asset-preview-button" aria-label="放大预览：' + caption + '"><img src="' + root + file + '" alt="' + caption + '" loading="lazy" decoding="async"></button><figcaption>' + caption + '</figcaption></figure>';
     }
     function group(title, intro, files, links, expanded) {
       return '<details' + (expanded ? ' open' : '') + '><summary>' + title + '</summary><p>' + intro + '</p>' + (links || '') +
@@ -2137,7 +2137,7 @@
       '<div class="case-links"><button class="xiuzang-open-characters" type="button" data-xiuzang-characters aria-haspopup="dialog">' +
         '<span>人物资产 · 19 张三视图</span><small>查看整套 ↗</small></button></div>' +
       '<dialog class="xiuzang-characters" id="xiuzangCharacters" aria-labelledby="xiuzangCharactersTitle">' +
-        '<header><div><h4 id="xiuzangCharactersTitle">《绣藏》人物资产</h4><p>19 张定妆与三视图，含同一角色的不同版本。点图可看原图。</p></div>' +
+        '<header><div><h4 id="xiuzangCharactersTitle">《绣藏》人物资产</h4><p>19 张定妆与三视图，含同一角色的不同版本。点图可在本站放大查看。</p></div>' +
         '<form method="dialog"><button type="submit" autofocus>关闭</button></form></header>' +
         '<div class="xiuzang-evidence-grid"></div></dialog>' +
       group('02 / 分集开发：分镜与角色', '按原表标记展示分集资料。预告片剧本不作为第 1–3 集剧本；目前这里只展示已核对的分集分镜截图。', [
@@ -2159,6 +2159,7 @@
   function renderProjectNotes(id) {
     var note = PROJECT_NOTES[id];
     if (!note) { return ''; }
+    var readableDocs = note.docs.filter(function (doc) { return !doc.download; });
     var photos = note.images.map(function (src) {
       var index = -1;
       for (var i = 0; i < photoFlat.length; i++) {
@@ -2180,9 +2181,9 @@
       }).join('') + '</ol>') +
       (id === 'ai_xiuzhang' ? renderXiuzangProcess() : caseMaterialsMarkup(id)) +
       (photos ? '<div class="case-photos">' + photos + '</div>' : '') +
-      (note.docs.length ? '<div class="case-links">' + note.docs.map(function (doc) {
-        return '<a href="' + (doc.download ? doc.href : viewerHref(doc.href)) + '" ' + (doc.download ? 'download' : 'target="_blank" rel="noopener"') + '>' +
-          '<span>' + doc.label + '</span><small>' + doc.kind + (doc.download ? ' ↓' : ' ↗') + '</small></a>';
+      (readableDocs.length ? '<div class="case-links">' + readableDocs.map(function (doc) {
+        return '<a href="' + viewerHref(doc.href) + '" target="_blank" rel="noopener">' +
+          '<span>' + doc.label + '</span><small>' + doc.kind + ' ↗</small></a>';
       }).join('') + '</div>' : '') + '</section>';
   }
 
