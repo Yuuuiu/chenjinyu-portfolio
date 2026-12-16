@@ -1977,8 +1977,8 @@
         if (parent) { parent.appendChild(node); }
         return node;
       }
-      function pictures(cards, target, raw) {
-        var grid = el('div', '', target, 'xiuzang-evidence-grid');
+      function pictures(cards, target, raw, layout) {
+        var grid = el('div', '', target, 'xiuzang-evidence-grid' + (layout ? ' ' + layout : ''));
         cards.forEach(function (item) {
           var figure = el('figure', '', grid);
           var a = el('a', '', figure);
@@ -2006,21 +2006,22 @@
         var data = CASE_MATERIALS[id], note = PROJECT_NOTES[id];
         byId('caseMaterialsTitle').textContent = data.title + ' · 制作资料';
         el('p', data.role, body);
-        el('h5', '故事与世界观设定', body);
-        el('p', note.setting, body);
-        el('p', note.idea, body);
         if (data.script) {
           var scriptRow = el('div', '', body, 'case-links');
           var scriptLink = el('a', data.scriptLabel || '打开归档剧本 · 网页阅读', scriptRow);
           scriptLink.href = data.script;
+          scriptLink.classList.add('case-script-link');
         }
+        el('h5', '故事与世界观设定', body);
+        el('p', note.setting, body);
+        el('p', note.idea, body);
         if (data.assetOriginals) {
           el('h5', '角色资产 · 原图', body);
-          pictures(data.assetOriginals, body, true);
+          pictures(data.assetOriginals, body, true, 'case-original-grid');
         }
         if (data.canvas) {
           el('h5', '制作流程 · 画布与生成节点', body);
-          pictures(data.canvas, body, true);
+          pictures(data.canvas, body, true, 'case-canvas-grid');
         }
         el('h5', '资产对照 · 成片中可见的角色、场景与道具', body);
         el('p', '下列是从成片提取的画面，用来辨认资产在镜头里的实际用法；不是未找到的三视图、场景原图或生成截图。', body);
