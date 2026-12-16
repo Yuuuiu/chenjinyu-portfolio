@@ -46,6 +46,16 @@
     return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'x-oss-process=image/resize,w_' + w + '/format,webp/quality,q_80';
   }
 
+  /* 文档链接 → 站内 PDF 预览页（OSS 默认域名强制下载，PDF.js 用 fetch 读） */
+  function viewerHref(href) {
+    if (!href) { return href; }
+    var p = href, page = '', m = p.match(/#page=(\d+)/);
+    if (m) { page = '&page=' + m[1]; p = p.split('#')[0]; }
+    if (p.indexOf(IMG_BASE) === 0) { p = p.slice(IMG_BASE.length); }
+    if (/^https?:/i.test(p)) { return href; }
+    return 'doc-viewer.html?file=' + encodeURIComponent(p) + page;
+  }
+
   /* 内联 SVG 占位图（图片加载失败时兜底，避免破图） */
   function fallbackSvg(label) {
     var safe = String(label || '作品画面').replace(/[<>&"']/g, '').slice(0, 22);
@@ -757,7 +767,7 @@
       foot: '《绣藏》AI 漫剧 · 世界观文档'
     },
     {
-      href: fileUrl('docs/xiuzang_pv_storyboard.pdf'), meta: '分镜原稿 · 71 MB', tag: '分镜脚本',
+      href: fileUrl('docs/xiuzang_pv_storyboard.pdf'), meta: '分镜原稿 · 30 页 · 2.6 MB', tag: '分镜脚本',
       title: '《绣藏》PV 分镜',
       desc: '预告片前期分镜。对照人物的动作和反应，查看哪些镜头推动了故事。',
       foot: '《绣藏》AI 漫剧 · 分镜'
@@ -805,9 +815,9 @@
       foot: '大四专题 · 第三组（陈锦育等）'
     },
     {
-      href: fileUrl('docs/yumeng_studio_ip_plan.pptx'), meta: '下载 PPTX · 8.5 MB', tag: '品牌提案',
+      href: fileUrl('docs/yumeng_studio_ip_plan.pdf'), meta: 'PDF · 10 页', tag: '品牌提案',
       title: '《宇梦造物》工作室 IP 全案提案',
-      desc: '工作室品牌定位、VI 基础系统、IP 吉祥物与商业短片视觉方向的全案提案（PPTX）。',
+      desc: '工作室品牌定位、VI 基础系统、IP 吉祥物与商业短片视觉方向的全案提案（PDF）。',
       foot: '工作室项目 · 自研提案'
     },
     {
@@ -908,7 +918,7 @@
       docs: [
         { href: fileUrl('docs/daozang_worldbuilding.pdf'), label: '四域设定集 · 191 页', kind: 'PDF' },
         { href: fileUrl('docs/xiuzang_script.pdf'), label: '预告片剧本 · 14 页', kind: 'PDF' },
-        { href: fileUrl('docs/xiuzang_pv_storyboard.pdf'), label: '分镜原稿 · 30 页 / 约 75 MB', kind: 'PDF' }
+        { href: fileUrl('docs/xiuzang_pv_storyboard.pdf'), label: '分镜原稿 · 30 页', kind: 'PDF' }
       ]
     },
     ai_yangyangtang: {
@@ -1422,7 +1432,7 @@
   function renderDocCards(docs) {
     return docs.map(function (d) {
       return '' +
-        '<a class="doc-card" href="' + d.href + '" target="_blank" rel="noopener">' +
+        '<a class="doc-card" href="' + viewerHref(d.href) + '" target="_blank" rel="noopener">' +
           '<div class="doc-top">' +
             '<span class="doc-tag">' + d.tag + '</span>' +
             '<span class="doc-arrow" aria-hidden="true">↗</span>' +
@@ -1839,7 +1849,7 @@
 
   function filmReading(note) {
     var refs = (note.refs || []).map(function (ref) {
-      return '<a href="' + fileUrl(ref[1]) + '" target="_blank" rel="noopener noreferrer">' + ref[0] + ' ↗</a>';
+      return '<a href="' + viewerHref(fileUrl(ref[1])) + '" target="_blank" rel="noopener noreferrer">' + ref[0] + ' ↗</a>';
     }).join('');
     var shots = note.steps.map(function (step) {
       var time = ('0' + Math.floor(step.at / 60)).slice(-2) + ':' + ('0' + step.at % 60).slice(-2);
@@ -1933,7 +1943,7 @@
       }).join('') + '</ol>') +
       (photos ? '<div class="case-photos">' + photos + '</div>' : '') +
       (note.docs.length ? '<div class="case-links">' + note.docs.map(function (doc) {
-        return '<a href="' + doc.href + '" ' + (doc.download ? 'download' : 'target="_blank" rel="noopener"') + '>' +
+        return '<a href="' + (doc.download ? doc.href : viewerHref(doc.href)) + '" ' + (doc.download ? 'download' : 'target="_blank" rel="noopener"') + '>' +
           '<span>' + doc.label + '</span><small>' + doc.kind + (doc.download ? ' ↓' : ' ↗') + '</small></a>';
       }).join('') + '</div>' : '') + '</section>';
   }

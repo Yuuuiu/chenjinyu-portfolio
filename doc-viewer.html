@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>文档预览 · 陈锦育作品集</title>
+<style>
+  :root { --paper:#f7f7f5; --ink:#111; --gray:#6b6b6b; --line:#e2e2e0; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { height:100%; }
+  body { min-height:100%; }
+  body { background:#ececeb; color:var(--ink); font-family:"PingFang SC","Microsoft YaHei",Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+  .bar { position:sticky; top:0; z-index:10; background:var(--paper); border-bottom:1px solid var(--ink); display:flex; align-items:center; gap:10px; padding:10px 16px; flex-wrap:nowrap; }
+  .bar .back, .bar .dl { font-size:12px; color:var(--ink); text-decoration:none; border:1px solid var(--ink); padding:5px 10px; white-space:nowrap; }
+  .bar .back:hover, .bar .dl:hover { background:var(--ink); color:var(--paper); }
+  .bar .name { flex:1; min-width:0; font-size:13px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .nav { display:flex; align-items:center; gap:6px; font-size:12px; white-space:nowrap; }
+  .nav button { border:1px solid var(--line); background:#fff; cursor:pointer; font-size:13px; width:28px; height:28px; line-height:1; }
+  .nav button:hover { border-color:var(--ink); }
+  .nav input { width:46px; height:28px; border:1px solid var(--line); text-align:center; font-size:12px; background:#fff; }
+  .nav .total { color:var(--gray); }
+  .stage { padding:22px 12px 60px; display:flex; flex-direction:column; align-items:center; gap:18px; }
+  .pages { width:100%; max-width:920px; display:flex; flex-direction:column; align-items:center; gap:18px; }
+  .sheet { width:100%; background:#fff; box-shadow:0 1px 8px rgba(0,0,0,.12); }
+  .sheet canvas { display:block; width:100%; height:auto; }
+  .sheet .ph { display:flex; align-items:center; justify-content:center; min-height:70vh; color:var(--gray); font-size:12px; }
+  .msg { padding:40px 18px; text-align:center; font-size:14px; color:#333; }
+  .msg a { color:#111; }
+  @media (max-width:640px) {
+    .bar { padding:8px 10px; gap:6px; flex-wrap:wrap; }
+    .bar .name { flex-basis:100%; order:-1; }
+    .stage { padding:12px 6px 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a class="back" href="./">← 作品集</a>
+  <span class="name" id="docName">加载中…</span>
+  <div class="nav">
+    <button id="prevPage" type="button" aria-label="上一页">‹</button>
+    <input id="pageNum" type="number" min="1" value="1" aria-label="页码">
+    <span class="total">/ <span id="pageTotal">–</span></span>
+    <button id="nextPage" type="button" aria-label="下一页">›</button>
+    <button id="zoomOut" type="button" aria-label="缩小">−</button>
+    <button id="zoomIn" type="button" aria-label="放大">+</button>
+  </div>
+  <a class="dl" id="dlLink" href="#" target="_blank" rel="noopener">下载原文件</a>
+</div>
+<div class="stage">
+  <div class="pages" id="pages"></div>
+  <div class="msg" id="msg" hidden></div>
+</div>
+<script src="assets/vendor/pdfjs/pdf.min.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var file = params.get('file') || '';
+  var startPage = parseInt(params.get('page') || '1', 10) || 1;
+  var LOCAL = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var OSS = 'https://chenjinyu-portfolio.oss-cn-shanghai.aliyuncs.com/';
+  var url = !file ? '' : (/^https?:/i.test(file) ? file : (LOCAL ? file : OSS + encodeURI(file)));
+  var pagesEl = document.getElementById('pages');
+  var msgEl = document.getElementById('msg');
+  var nameEl = document.getElementById('docName');
+  var totalEl = document.getElementById('pageTotal');
+  var numEl = document.getElementById('pageNum');
+  var dlEl = document.getElementById('dlLink');
+  var pages = [], rendered = {}, pdfDoc = null, zoom = 1, curPage = startPage;
+
+  function fail(text) {
+    msgEl.hidden = false;
+    msgEl.innerHTML = text;
+    nameEl.textContent = '无法预览';
+  }
+  if (!url) { fail('缺少文档参数。<br><a href="./">返回作品集</a>'); return; }
+  if (!window.pdfjsLib) { fail('预览组件加载失败。<br><a href="' + url + '" target="_blank" rel="noopener">点此直接打开文件</a>'); return; }
+
+  var decoded = decodeURIComponent(file.split('/').pop());
+  nameEl.textContent = decoded.replace(/\.pdf$/i, '');
+  dlEl.href = url;
+  document.title = decoded + ' · 陈锦育作品集';
+
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/vendor/pdfjs/pdf.worker.min.js';
+
+  var loadingTask = pdfjsLib.getDocument({
+    url: url,
+    cMapUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/',
+    cMapPacked: true
+  });
+  loadingTask.promise.then(function (doc) {
+    pdfDoc = doc;
+    totalEl.textContent = String(doc.numPages);
+    numEl.max = String(doc.numPages);
+    for (var i = 1; i <= doc.numPages; i++) {
+      var sheet = document.createElement('div');
+      sheet.className = 'sheet';
+      sheet.dataset.page = String(i);
+      sheet.innerHTML = '<div class="ph">第 ' + i + ' 页 · 加载中</div>';
+      pagesEl.appendChild(sheet);
+      pages.push(sheet);
+    }
+    startObserve();
+    goToPage(startPage, true);
+  }).catch(function (err) {
+    console.error(err);
+    fail('文档加载失败，可能网络较慢。请重试或<br><a href="' + url + '" target="_blank" rel="noopener">直接打开 PDF 文件</a>');
+  });
+
+  function renderPage(n) {
+    if (!pdfDoc || rendered[n]) { return; }
+    rendered[n] = 'loading';
+    var sheet = pages[n - 1];
+    pdfDoc.getPage(n).then(function (page) {
+      var baseViewport = page.getViewport({ scale: 1 });
+      var fitWidth = Math.min(920, pagesEl.clientWidth || 920);
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      var scale = (fitWidth / baseViewport.width) * dpr;
+      var viewport = page.getViewport({ scale: scale });
+      var canvas = document.createElement('canvas');
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      canvas.style.width = '100%';
+      canvas.style.height = 'auto';
+      var ctx = canvas.getContext('2d');
+      page.render({ canvasContext: ctx, viewport: viewport }).promise.then(function () {
+        sheet.innerHTML = '';
+        sheet.appendChild(canvas);
+        rendered[n] = true;
+      });
+    }).catch(function () {
+      rendered[n] = '';
+    });
+  }
+
+  var io = null;
+  function startObserve() {
+    if (!('IntersectionObserver' in window)) {
+      for (var i = 1; i <= pages.length; i++) { renderPage(i); }
+      return;
+    }
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          var n = parseInt(e.target.dataset.page, 10);
+          renderPage(n);
+        }
+      });
+    }, { rootMargin: '700px 0px' });
+    pages.forEach(function (s) { io.observe(s); });
+  }
+
+  function goToPage(n, syncInput) {
+    if (!pages.length) { return; }
+    n = Math.max(1, Math.min(pages.length, n || 1));
+    curPage = n;
+    if (syncInput) { numEl.value = n; }
+    renderPage(n);
+    pages[n - 1].scrollIntoView({ block: 'start' });
+  }
+
+  document.getElementById('prevPage').addEventListener('click', function () { goToPage(curPage - 1, true); });
+  document.getElementById('nextPage').addEventListener('click', function () { goToPage(curPage + 1, true); });
+  numEl.addEventListener('change', function () { goToPage(parseInt(numEl.value, 10) || 1, true); });
+  document.getElementById('zoomIn').addEventListener('click', function () {
+    zoom = Math.min(2.2, zoom + 0.15);
+    pagesEl.style.maxWidth = Math.round(920 * zoom) + 'px';
+  });
+  document.getElementById('zoomOut').addEventListener('click', function () {
+    zoom = Math.max(0.6, zoom - 0.15);
+    pagesEl.style.maxWidth = Math.round(920 * zoom) + 'px';
+  });
+
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking || !pages.length) { return; }
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var mid = window.innerHeight / 2;
+      var best = 1, bestDist = Infinity;
+      for (var i = 0; i < pages.length; i++) {
+        var r = pages[i].getBoundingClientRect();
+        if (r.bottom < 0) { continue; }
+        if (r.top > window.innerHeight) { break; }
+        var dist = Math.abs(r.top - 90);
+        if (dist < bestDist) { bestDist = dist; best = i + 1; }
+      }
+      if (best !== curPage) {
+        curPage = best;
+        numEl.value = best;
+      }
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
