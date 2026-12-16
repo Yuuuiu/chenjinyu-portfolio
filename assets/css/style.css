@@ -851,9 +851,9 @@ body.modal-open { overflow: hidden; }
 .case-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #F0EFEB; }
 .case-photo span { display: block; font-size: 11px; margin-top: 8px; }
 .case-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-.case-links a { display: inline-flex; align-items: center; gap: 16px; border: 1px solid var(--line); padding: 10px 14px; background: var(--white); font-size: 12px; }
-.case-links a:hover { border-color: var(--ink); }
-.case-links small { font-size: 10px; color: var(--accent); }
+.case-links a { box-sizing: border-box; display: inline-flex; align-items: center; gap: 12px; max-width: 100%; min-height: 44px; border: 1px solid #a98b65; border-radius: 6px; padding: 10px 14px; background: #f6efe4; color: #261a10; font-size: 13px; font-weight: 650; white-space: normal; overflow-wrap: anywhere; }
+.case-links a:hover, .case-links a:focus-visible { background: #ffe0aa; color: #261a10; border-color: #a98b65; text-decoration: underline; }
+.case-links small { font-size: 12px; color: inherit; }
 .process-project:focus-visible, .case-photo:focus-visible, .case-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 /* ---------------- 动画 ---------------- */
