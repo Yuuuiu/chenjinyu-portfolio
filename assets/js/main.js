@@ -1950,6 +1950,45 @@
   }
 
 
+  function openXiuzangCharacters(button) {
+    var dialog = byId('xiuzangCharacters');
+    if (!dialog) { return; }
+    if (!dialog.dataset.ready) {
+      var files = PROCESS_GALLERY.reduce(function (items, group) {
+        if (group.en !== 'CHARACTER CONSISTENCY') { return items; }
+        return items.concat(group.items.filter(function (it) {
+          return /^assets\/images\/xiuzang\/xiuzang_char_\d{2}\.jpg$/.test(it.src);
+        }));
+      }, []);
+      var grid = dialog.querySelector('.xiuzang-evidence-grid');
+      files.forEach(function (item) {
+        var figure = document.createElement('figure');
+        var anchor = document.createElement('a');
+        anchor.href = item.src;
+        anchor.target = '_blank';
+        anchor.rel = 'noopener';
+        anchor.setAttribute('aria-label', '查看原图：' + item.title);
+        var img = document.createElement('img');
+        img.src = item.src;
+        img.alt = item.title;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        var caption = document.createElement('figcaption');
+        caption.textContent = item.title;
+        anchor.appendChild(img);
+        figure.appendChild(anchor);
+        figure.appendChild(caption);
+        grid.appendChild(figure);
+      });
+      dialog.addEventListener('close', function () { if (button.isConnected) { button.focus(); } });
+      dialog.dataset.ready = 'true';
+    }
+    if (!dialog.open) {
+      if (modalVideo) { modalVideo.pause(); }
+      dialog.showModal();
+    }
+  }
+
   function renderXiuzangProcess() {
     var root = 'assets/images/xiuzang/';
     function doc(path, label) {
@@ -1971,16 +2010,19 @@
         ['xiuzang_pv_board_04.jpg', 'PV 分镜原稿 · 第 4 页'],
         ['xiuzang_pv_board_05.jpg', 'PV 分镜原稿 · 第 5 页']
       ], doc('docs/xiuzang_script.pdf', '看 PV 剧本 · 14 页') + doc('docs/xiuzang_pv_storyboard.pdf', '看 PV 完整分镜 · 30 页'), true) +
+      '<div class="case-links"><button class="xiuzang-open-characters" type="button" data-xiuzang-characters aria-haspopup="dialog">' +
+        '<span>人物资产 · 19 张三视图</span><small>查看整套 ↗</small></button></div>' +
+      '<dialog class="xiuzang-characters" id="xiuzangCharacters" aria-labelledby="xiuzangCharactersTitle">' +
+        '<header><div><h4 id="xiuzangCharactersTitle">《绣藏》人物资产</h4><p>19 张定妆与三视图，含同一角色的不同版本。点图可看原图。</p></div>' +
+        '<form method="dialog"><button type="submit" autofocus>关闭</button></form></header>' +
+        '<div class="xiuzang-evidence-grid"></div></dialog>' +
       group('02 / 分集开发：分镜与角色', '按原表标记展示分集资料。预告片剧本不作为第 1–3 集剧本；目前这里只展示已核对的分集分镜截图。', [
         ['xiuzang_story_ep1.jpg', '第 1 集 · 分镜表与草图'],
         ['xiuzang_story_pv2.jpg', '原表标签：PV 预告／第 2 集'],
         ['xiuzang_story_ep3.jpg', '第 3 集 · 分镜表'],
         ['xiuzang_story_chars.jpg', '跨集素材 · 分镜角色表']
       ]) +
-      group('03 / 美术资产：角色、场景与道具', '下面是项目共用的美术资料，不强行归到某一集。场景表、道具表可点开查看大图。', [
-        ['xiuzang_char_01.jpg', '角色 · 染婆三视图'],
-        ['xiuzang_char_02.jpg', '角色 · 墨尘三视图'],
-        ['xiuzang_char_09.jpg', '角色 · 苏璃三视图'],
+      group('03 / 美术资产：场景与道具', '下面是项目共用的美术资料，不强行归到某一集。场景表、道具表可点开查看大图。', [
         ['xiuzang_concept_scenes.jpg', '场景资产表 · 废料场／检测室'],
         ['xiuzang_scene_detection.jpg', '场景资产 · 检测室概念图'],
         ['xiuzang_concept_props.jpg', '道具资产表 · 转运舱／检测器／营养液']
@@ -2190,6 +2232,8 @@
       openPlayer(opener.getAttribute('data-open-work'));
       return;
     }
+    var characters = e.target && e.target.closest ? e.target.closest('[data-xiuzang-characters]') : null;
+    if (characters) { openXiuzangCharacters(characters); return; }
     var photo = e.target && e.target.closest ? e.target.closest('[data-case-photo]') : null;
     if (photo) {
       modalVideo.pause();
@@ -2202,7 +2246,7 @@
 
   /* 键盘：ESC 关闭弹层；←/→ 切换作品；Enter/Space 打开卡片 */
   document.addEventListener('keydown', function (e) {
-    if (e.defaultPrevented || (lightbox && lightbox.classList.contains('open'))) { return; }
+    if (e.defaultPrevented || document.querySelector('.xiuzang-characters[open]') || (lightbox && lightbox.classList.contains('open'))) { return; }
     if (modal && modal.classList.contains('open')) {
       if (e.key === 'Escape') { e.preventDefault(); closePlayer(); return; }
       if (modal.classList.contains('showreel-mode')) { return; }
