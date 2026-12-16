@@ -53,7 +53,7 @@
     if (m) { page = '&page=' + m[1]; p = p.split('#')[0]; }
     if (p.indexOf(IMG_BASE) === 0) { p = p.slice(IMG_BASE.length); }
     if (/^https?:/i.test(p)) { return href; }
-    return 'doc-viewer.html?file=' + encodeURIComponent(p) + page;
+    return 'doc-viewer.html?file=' + encodeURIComponent(p) + page + (currentWorkId ? ('&work=' + encodeURIComponent(currentWorkId)) : '');
   }
 
   /* 内联 SVG 占位图（图片加载失败时兜底，避免破图） */
@@ -652,6 +652,21 @@
         { src: 'assets/images/bulk/xiuzang_pv_02.jpg', title: '《绣藏》影像素材 · 羽翼同行', desc: '角色与场景构图参考，紫色羽翼衬托两人的轮廓。' },
         { src: 'assets/images/bulk/xiuzang_pv_03.jpg', title: '《绣藏》PV 静帧 · 染婆护人', desc: '布浪在桥上卷起，把墨染域的手艺变成保护人的力量。' },
         { src: 'assets/images/bulk/xiuzang_pv_04.jpg', title: '《绣藏》影像素材 · 对峙', desc: '蓝灰色宽袖和深色硬甲把两人区分开来。' }
+,
+        { src: 'assets/images/xiuzang/xiuzang_char_01.jpg', title: '染婆 / 柒婆 · 三视图', desc: '提示词：分屏角色设定图（纯白背景）：左侧脸部与手部特写（眼窝深陷、靛蓝灵焰、树皮般双手、靛蓝灵液），右侧正/侧/背三视图。古代东方织者，靛蓝蜡染记忆的化身，银色鬃发如墨迹，围裙为半透明琥珀玉蜡层叠。山海经美学、写实 CG、UE5 Path Tracing、8K 材质；棚拍柔光、纯白背景。--ar 3:2 --v 6.0 --stylize 300' },
+        { src: 'assets/images/xiuzang/xiuzang_char_02.jpg', title: '墨尘 · 三视图 01', desc: '提示词：年龄：十九岁青年；身形：清瘦、站姿微微前倾，像在倾听什么；面容：清秀，颧骨微高，皮肤因常年染布带淡靛蓝；眼睛：清澈但带一丝恍惚；泪痣：左眼下方一颗明显的泪痣；手部：双手带淡淡靛蓝、指甲缝残染料；服饰：靛蓝粗布衣裳，衣上有一处苏璃绣的「三个小人」；随身：破旧磨损的「心痕日记」' },
+        { src: 'assets/images/xiuzang/xiuzang_char_09.jpg', title: '苏璃 · 三视图', desc: '提示词：年龄：十八岁少女；身形：纤细、站姿端正如瓷器；面容：精致如瓷、五官完美对称，眼神带一丝空洞；服饰：自己绣的衣裳、绣满花；衣角绣着「三个小人」；手部：修长、指尖有细小针眼；特殊：动真情时皮肤微泛石灰色，已有细石斑点' },
+        { src: 'assets/images/xiuzang/xiuzang_char_13.jpg', title: '绣娘 · 三视图', desc: '提示词：分屏角色设定图（纯白背景）：左侧面部特写（23 岁东方绣娘——扁平面部如古画、半垂细长三角凤眼、无高光的琥珀色哑光瞳、平眉骨），右侧正/侧/背三视图。传统刺绣服饰，3D 风格化动漫脸；白色背景。--ar 3:2' },
+        { src: 'assets/images/xiuzang/xiuzang_scene_detection.jpg', title: '《绣藏》场景 · 检测室', desc: '地下圆形检测室：中央检测台，两侧金色圆环装置，冷白顶光与金属管线。提示词：ancient sci-fi ritual detection chamber, circular stone hall with ornate golden rings, floating glowing tablet at center, volumetric top light, dark teal and gold palette, ultra detailed, cinematic, Unreal Engine 5 --ar 16:9' },
+        { src: 'assets/images/xiuzang/xiuzang_scene_cultivation.jpg', title: '《绣藏》场景 · 培养室', desc: '弧顶培养室：成排培养舱泛蓝金光，地面与穹顶布满微光粒子，远处壁面暗影中有巨兽轮廓。提示词：vast cultivation hall with rows of glowing pods, blue-gold bioluminescence, curved ornate ceiling, tiny drifting particles, mysterious scale, cinematic wide shot, eastern fantasy, Unreal Engine 5 --ar 16:9' },
+        { src: 'assets/images/xiuzang/xiuzang_scene_library.jpg', title: '《绣藏》场景 · 藏忆阁', desc: '古木藏书阁：层叠书架与抽屉、地板上的蓝色法阵光纹，窗外暖光。提示词：ancient library of memories, tall wooden shelves full of scrolls and boxes, glowing blue magical circle on floor, warm window light, wood and gold details, cinematic, eastern fantasy, Unreal Engine 5 --ar 16:9' },
+        { src: 'assets/images/xiuzang/xiuzang_scene_hall.jpg', title: '《绣藏》场景 · 圆形机关厅', desc: '圆形石质机关厅：穹顶环形浮雕与齿轮结构，中央悬浮机关与符文光阵。提示词：circular ancient mechanism hall, concentric stone gears and carved rings above, floating core with runic light, dark bronze and blue glow, cinematic, eastern fantasy, Unreal Engine 5 --ar 16:9' },
+        { src: 'assets/images/xiuzang/xiuzang_concept_scenes.jpg', title: '概念设计 · 场景表（飞书）', desc: '场景「废料场 / 检测室」，含提示词与外景列' },
+        { src: 'assets/images/xiuzang/xiuzang_concept_props.jpg', title: '概念设计 · 道具表（飞书）', desc: '道具「转运舱 / 小检测器 / 营养液」' },
+        { src: 'assets/images/xiuzang/xiuzang_story_pv2.jpg', title: '分镜资产 · PV预告 / 第2集（飞书表格）', desc: '《绣藏》分镜副本表格：镜号 / 草图画面 / 景别 / 角度运镜' },
+        { src: 'assets/images/xiuzang/xiuzang_story_ep1.jpg', title: '分镜资产 · 第1集（飞书表格）', desc: '《绣藏》分镜副本：第 1 集分镜表格与草图' },
+        { src: 'assets/images/xiuzang/xiuzang_story_ep3.jpg', title: '分镜资产 · 第3集（飞书表格）', desc: '《绣藏》分镜副本：第 3 集分镜表格' },
+        { src: 'assets/images/xiuzang/xiuzang_story_chars.jpg', title: '分镜资产 · 角色表（飞书表格）', desc: '《绣藏》分镜角色表：纹傀 / 三岁墨尘 / 墨尘 / 路人等角色设定' }
       ]
     },
     {
@@ -659,10 +674,25 @@
       group: 'AI · 角色三视图', en: 'CHARACTER CONSISTENCY', portrait: true,
       intro: 'AI 漫剧前期定妆与换装测试：通过面部特写 + 正侧背三视图锚定同一角色，控制多镜头一致性。',
       items: [
-        { src: 'images/process/charsheet_girl_1.jpg', title: '少女角色三视图 · 无头正面版', desc: 'AI 短剧角色定妆：左侧面部特写 + 正面无头身体 / 侧背全身，保证角色一致性' },
-        { src: 'images/process/charsheet_girl_2.jpg', title: '少女角色三视图 · 经典版', desc: '同一角色的面部特写 + 正 / 侧 / 背三视图（同一张脸、同一服装）' },
-        { src: 'images/process/charsheet_boy_1.jpg', title: '男性角色定妆三视图', desc: '写实国漫风角色定妆：服装与比例三视图，用于短剧分镜前的角色锚定' },
-        { src: 'images/process/charsheet_boy_2.jpg', title: '男性角色换装三视图', desc: '「图一人物 + 图二服装」换装提示词测试：保持人物不变、仅替换服装' }
+        { src: 'assets/images/xiuzang/xiuzang_char_01.jpg', title: '染婆 / 柒婆 · 三视图', desc: '提示词：分屏角色设定图（纯白背景）：左侧脸部与手部特写（眼窝深陷、靛蓝灵焰、树皮般双手、靛蓝灵液），右侧正/侧/背三视图。古代东方织者，靛蓝蜡染记忆的化身，银色鬃发如墨迹，围裙为半透明琥珀玉蜡层叠。山海经美学、写实 CG、UE5 Path Tracing、8K 材质；棚拍柔光、纯白背景。--ar 3:2 --v 6.0 --stylize 300' },
+        { src: 'assets/images/xiuzang/xiuzang_char_02.jpg', title: '墨尘 · 三视图 01', desc: '提示词：年龄：十九岁青年；身形：清瘦、站姿微微前倾，像在倾听什么；面容：清秀，颧骨微高，皮肤因常年染布带淡靛蓝；眼睛：清澈但带一丝恍惚；泪痣：左眼下方一颗明显的泪痣；手部：双手带淡淡靛蓝、指甲缝残染料；服饰：靛蓝粗布衣裳，衣上有一处苏璃绣的「三个小人」；随身：破旧磨损的「心痕日记」' },
+        { src: 'assets/images/xiuzang/xiuzang_char_03.jpg', title: '墨尘 · 三视图 02', desc: '提示词：年龄：十九岁青年；身形：清瘦、站姿微微前倾，像在倾听什么；面容：清秀，颧骨微高，皮肤因常年染布带淡靛蓝；眼睛：清澈但带一丝恍惚；泪痣：左眼下方一颗明显的泪痣；手部：双手带淡淡靛蓝、指甲缝残染料；服饰：靛蓝粗布衣裳，衣上有一处苏璃绣的「三个小人」；随身：破旧磨损的「心痕日记」' },
+        { src: 'assets/images/xiuzang/xiuzang_char_04.jpg', title: '墨尘 · 三视图 03', desc: '提示词：年龄：十九岁青年；身形：清瘦、站姿微微前倾，像在倾听什么；面容：清秀，颧骨微高，皮肤因常年染布带淡靛蓝；眼睛：清澈但带一丝恍惚；泪痣：左眼下方一颗明显的泪痣；手部：双手带淡淡靛蓝、指甲缝残染料；服饰：靛蓝粗布衣裳，衣上有一处苏璃绣的「三个小人」；随身：破旧磨损的「心痕日记」' },
+        { src: 'assets/images/xiuzang/xiuzang_char_05.jpg', title: '幽鸩 · 三视图 01', desc: '提示词：年龄：十九岁青年（外貌与墨尘几乎相同）；身形：与墨尘一致，但站姿笔直如刀，带杀伐之气；面容：与墨尘一模一样，眼神冷漠如冰，偶闪痛苦；泪痣：左眼下方相同位置；服饰：永恒阁执法者暗色长袍，紧束、行动无声；特殊：胸腔有机械运转的细微声；伤口：三处圆形旧伤' },
+        { src: 'assets/images/xiuzang/xiuzang_char_06.jpg', title: '幽鸩 · 三视图 02', desc: '提示词：年龄：十九岁青年（外貌与墨尘几乎相同）；身形：与墨尘一致，但站姿笔直如刀，带杀伐之气；面容：与墨尘一模一样，眼神冷漠如冰，偶闪痛苦；泪痣：左眼下方相同位置；服饰：永恒阁执法者暗色长袍，紧束、行动无声；特殊：胸腔有机械运转的细微声；伤口：三处圆形旧伤' },
+        { src: 'assets/images/xiuzang/xiuzang_char_07.jpg', title: '幽鸩 · 三视图 03', desc: '提示词：年龄：十九岁青年（外貌与墨尘几乎相同）；身形：与墨尘一致，但站姿笔直如刀，带杀伐之气；面容：与墨尘一模一样，眼神冷漠如冰，偶闪痛苦；泪痣：左眼下方相同位置；服饰：永恒阁执法者暗色长袍，紧束、行动无声；特殊：胸腔有机械运转的细微声；伤口：三处圆形旧伤' },
+        { src: 'assets/images/xiuzang/xiuzang_char_08.jpg', title: '幽鸩 · 三视图 04', desc: '提示词：年龄：十九岁青年（外貌与墨尘几乎相同）；身形：与墨尘一致，但站姿笔直如刀，带杀伐之气；面容：与墨尘一模一样，眼神冷漠如冰，偶闪痛苦；泪痣：左眼下方相同位置；服饰：永恒阁执法者暗色长袍，紧束、行动无声；特殊：胸腔有机械运转的细微声；伤口：三处圆形旧伤' },
+        { src: 'assets/images/xiuzang/xiuzang_char_09.jpg', title: '苏璃 · 三视图', desc: '提示词：年龄：十八岁少女；身形：纤细、站姿端正如瓷器；面容：精致如瓷、五官完美对称，眼神带一丝空洞；服饰：自己绣的衣裳、绣满花；衣角绣着「三个小人」；手部：修长、指尖有细小针眼；特殊：动真情时皮肤微泛石灰色，已有细石斑点' },
+        { src: 'assets/images/xiuzang/xiuzang_char_10.jpg', title: '公输烬 · 三视图', desc: '提示词：年龄：外表中年男子，实际八百岁；身形：挺拔、站姿如执炬者；面容：清癯、眉骨高耸，眉宇间带疲惫与愧疚；眼神：时而坚定、时而冷锐、时而痛苦；服饰：素白长袍、无装饰；手部：干净但手指不自觉轻颤；周围：身边永远有一个少女投影' },
+        { src: 'assets/images/xiuzang/xiuzang_char_11.jpg', title: '青葛 · 三视图', desc: '提示词：分屏角色设定图（纯白背景）：左侧面部特写（约三十岁的东方幻想女性「封忆师」——白麻般半透肌肤、颊边淡靛蓝染痕、眼角三道细纹、灰蓝双瞳），右侧正/侧/背三视图。3D 风格化动漫脸、传统中国特征；白色背景、柔光。--ar 3:2' },
+        { src: 'assets/images/xiuzang/xiuzang_char_12.jpg', title: '阿青 · 三视图', desc: '提示词：分屏角色设定图（纯白背景）：左侧面部特写（20 岁东方少年「魂儡」——圆方脸、单眼皮、塌鼻梁、微张嘴唇、左颊浅疤、灰白瞳泛淡靛蓝光），右侧正/侧/背三视图。3D 风格化动漫脸；白色背景。--ar 3:2' },
+        { src: 'assets/images/xiuzang/xiuzang_char_13.jpg', title: '绣娘 · 三视图', desc: '提示词：分屏角色设定图（纯白背景）：左侧面部特写（23 岁东方绣娘——扁平面部如古画、半垂细长三角凤眼、无高光的琥珀色哑光瞳、平眉骨），右侧正/侧/背三视图。传统刺绣服饰，3D 风格化动漫脸；白色背景。--ar 3:2' },
+        { src: 'assets/images/xiuzang/xiuzang_char_14.jpg', title: '阿烜 · 三视图', desc: '《绣藏》角色定妆三视图（飞书概念设定）' },
+        { src: 'assets/images/xiuzang/xiuzang_char_15.jpg', title: '卖花女 · 三视图 01', desc: '《绣藏》角色定妆三视图（飞书概念设定）' },
+        { src: 'assets/images/xiuzang/xiuzang_char_16.jpg', title: '卖花女 · 三视图 02', desc: '《绣藏》角色定妆三视图（飞书概念设定）' },
+        { src: 'assets/images/xiuzang/xiuzang_char_17.jpg', title: '卖花女 · 三视图 03', desc: '《绣藏》角色定妆三视图（飞书概念设定）' },
+        { src: 'assets/images/xiuzang/xiuzang_char_18.jpg', title: '得图谱小孩 · 三视图', desc: '《绣藏》角色定妆三视图（飞书概念设定）' },
+        { src: 'assets/images/xiuzang/xiuzang_char_19.jpg', title: '说书人 · 三视图', desc: '《绣藏》角色定妆三视图（飞书概念设定）' }
       ]
     },
     {
@@ -1824,6 +1854,7 @@
   var modalFacts = byId('modalFacts');
   var lastFocus = null;
   var currentWorkIdx = -1;
+  var currentWorkId = '';
   var currentVideoUrl = '';
 
   function renderProjectFacts(work) {
@@ -2010,6 +2041,7 @@
     var idx = findWorkIndex(id);
     if (idx < 0 || !modal) { return; }
     var work = WORKS[idx];
+    currentWorkId = id;
     var wasOpen = modal.classList.contains('open');
     if (!wasOpen) { lastFocus = document.activeElement; }
     currentWorkIdx = idx;
@@ -2067,6 +2099,7 @@
   }
 
   function closePlayer() {
+    currentWorkId = '';
     if (!modal) { return; }
     currentVideoUrl = '';
     hideVideoError();
@@ -2398,6 +2431,12 @@
   initCopyableMeta();
   initActiveNav();
   initParticles();
+
+  /* 从文档预览返回时，按 ?work= 重新打开对应作品介绍 */
+  try {
+    var __wt = new URLSearchParams(location.search).get('work');
+    if (__wt) { setTimeout(function () { openPlayer(__wt); }, 260); }
+  } catch (e) {}
 
   /* ==================== 分类 Tab 横滑提示（移动端） ==================== */
   (function () {

@@ -61,6 +61,17 @@
   var LOCAL = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   var OSS = 'https://chenjinyu-portfolio.oss-cn-shanghai.aliyuncs.com/';
   var url = !file ? '' : (/^https?:/i.test(file) ? file : (LOCAL ? file : OSS + encodeURI(file)));
+
+  // 返回：从作品介绍页的文档进来 → 回到该作品；否则回到来源页 / 首页
+  var backWork = params.get('work');
+  var backEl = document.querySelector('.bar .back');
+  if (backWork) {
+    backEl.href = './?work=' + encodeURIComponent(backWork);
+    backEl.textContent = '← 返回作品';
+  } else if (document.referrer && document.referrer.indexOf(location.origin) === 0) {
+    backEl.href = document.referrer;
+    backEl.textContent = '← 返回';
+  }
   var pagesEl = document.getElementById('pages');
   var msgEl = document.getElementById('msg');
   var nameEl = document.getElementById('docName');
