@@ -7,3 +7,6 @@
 .portfolio-image-preview>img{display:block;width:100%;max-height:74vh;object-fit:contain;margin:auto}
 .portfolio-image-preview p{margin:8px 0;text-align:center}
 img,video,canvas{-webkit-touch-callout:none}
+
+.asset-preview-button img[hidden]{display:none!important}.asset-retry{display:block;padding:18px 12px;background:#26231f;color:#f1c989;border-radius:6px;font-size:.9rem;text-align:center}
+@media(max-width:650px){.case-materials-dialog[open]{box-sizing:border-box;width:calc(100% - 20px);max-width:none;max-height:86dvh;margin:auto}.portfolio-image-preview{width:calc(100% - 20px);max-height:90dvh}}

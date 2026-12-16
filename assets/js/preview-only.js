@@ -1,6 +1,42 @@
 (function () {
   'use strict';
   var dialog, displayImage, displayCaption, trigger;
+  var assetHost = 'https://chenjinyu-portfolio.oss-cn-shanghai.aliyuncs.com/';
+  function configureAsset(img) {
+    if (img.dataset.portfolioAsset || !img.closest('[data-portfolio-image]')) return;
+    var source = img.getAttribute('src'), path;
+    if (!source || !/^https?:$/.test(location.protocol)) return;
+    try { path = new URL(source, location.href); } catch (_) { return; }
+    if (path.origin !== location.origin) return;
+    var match = path.pathname.match(/\/(assets\/(case-materials|images\/xiuzang)\/.+\.(?:webp|jpe?g|png))$/i);
+    if (!match) return;
+    var mirror = assetHost + (match[2] === 'case-materials' ? '' : 'portfolio-asset-preview-20261217/') + match[1];
+    var sized = mirror + '?x-oss-process=image/resize,w_900/format,jpg/quality,q_86';
+    var sources = [sized, path.href, mirror], attempt = 0;
+    img.dataset.portfolioAsset = '1';
+    img.dataset.portfolioSource = source;
+    img.dataset.previewLarge = mirror + '?x-oss-process=image/resize,w_1600/format,jpg/quality,q_90';
+    img.referrerPolicy = 'no-referrer';
+    img.onerror = function () {
+      if (++attempt < sources.length) { img.src = sources[attempt]; return; }
+      img.hidden = true;
+      var button = img.closest('[data-portfolio-image]');
+      if (!button || button.querySelector('.asset-retry')) return;
+      var retry = document.createElement('span'); retry.className = 'asset-retry';
+      retry.textContent = '图片没加载出来，点这里重试';
+      button.appendChild(retry);
+    };
+    img.src = sized;
+  }
+  function scanAssets(root) {
+    if (root.nodeType !== 1) return;
+    if (root.matches('img')) configureAsset(root);
+    root.querySelectorAll('[data-portfolio-image] img').forEach(configureAsset);
+  }
+  scanAssets(document.body);
+  new MutationObserver(function (records) {
+    records.forEach(function (record) { record.addedNodes.forEach(scanAssets); });
+  }).observe(document.body, {childList: true, subtree: true});
   function ensureDialog() {
     if (dialog) return;
     dialog = document.createElement('dialog');
@@ -11,7 +47,7 @@
     var close = document.createElement('button');
     close.type = 'submit'; close.textContent = '关闭预览'; close.autofocus = true;
     bar.appendChild(close); dialog.appendChild(bar);
-    displayImage = document.createElement('img'); displayImage.draggable = false;
+    displayImage = document.createElement('img'); displayImage.draggable = false; displayImage.referrerPolicy = 'no-referrer';
     dialog.appendChild(displayImage);
     displayCaption = document.createElement('p');
     dialog.appendChild(displayCaption);
@@ -34,7 +70,22 @@
     e.preventDefault();
     ensureDialog();
     trigger = b;
-    displayImage.src = img.currentSrc || img.src;
+    var retry = b.querySelector('.asset-retry');
+    if (retry) {
+      retry.remove();
+      img.hidden = false;
+      img.src = img.dataset.portfolioSource;
+      delete img.dataset.portfolioAsset;
+      configureAsset(img);
+      return;
+    }
+    if (!img.complete || !img.naturalWidth) return;
+    var fallback = img.currentSrc || img.src;
+    displayImage.onerror = function () {
+      displayImage.onerror = null;
+      displayImage.src = fallback;
+    };
+    displayImage.src = img.dataset.previewLarge || fallback;
     displayImage.alt = img.alt || '作品集图片预览';
     displayCaption.textContent = img.alt || '';
     if (!dialog.open) dialog.showModal();
