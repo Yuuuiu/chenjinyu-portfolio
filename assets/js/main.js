@@ -1950,6 +1950,44 @@
   }
 
 
+  function renderXiuzangProcess() {
+    var root = 'assets/images/xiuzang/';
+    function doc(path, label) {
+      return '<div class="case-links"><a href="' + viewerHref(fileUrl(path)) + '"><span>' + label + '</span><small>在线阅读 ↗</small></a></div>';
+    }
+    function shot(file, caption) {
+      return '<figure><a href="' + root + file + '" target="_blank" rel="noopener" aria-label="查看大图：' + caption + '"><img src="' + root + file + '" alt="' + caption + '" loading="lazy" decoding="async"></a><figcaption>' + caption + '</figcaption></figure>';
+    }
+    function group(title, intro, files, links, expanded) {
+      return '<details' + (expanded ? ' open' : '') + '><summary>' + title + '</summary><p>' + intro + '</p>' + (links || '') +
+        '<div class="xiuzang-evidence-grid">' + files.map(function (f) { return shot(f[0], f[1]); }).join('') + '</div></details>';
+    }
+    return '<section class="xiuzang-process" aria-label="绣藏制作过程"><h4>《绣藏》怎么做出来的</h4>' +
+      '<p>这是团队制作的 2:56 预告片。我是主创之一，下方把剧本、分镜与资产按制作阶段摆在一起；分集开发材料不等于已交付的成片。</p>' +
+      group('01 / PV 预告片：剧本与分镜', '可以先看剧本里染婆与墨尘的关系，再对照分镜稿和上面的成片，看看两次握手的位置和叙事作用。', [
+        ['xiuzang_pv_board_01.jpg', 'PV 分镜原稿 · 第 1 页'],
+        ['xiuzang_pv_board_02.jpg', 'PV 分镜原稿 · 第 2 页'],
+        ['xiuzang_pv_board_03.jpg', 'PV 分镜原稿 · 第 3 页'],
+        ['xiuzang_pv_board_04.jpg', 'PV 分镜原稿 · 第 4 页'],
+        ['xiuzang_pv_board_05.jpg', 'PV 分镜原稿 · 第 5 页']
+      ], doc('docs/xiuzang_script.pdf', '看 PV 剧本 · 14 页') + doc('docs/xiuzang_pv_storyboard.pdf', '看 PV 完整分镜 · 30 页'), true) +
+      group('02 / 分集开发：分镜与角色', '按原表标记展示分集资料。预告片剧本不作为第 1–3 集剧本；目前这里只展示已核对的分集分镜截图。', [
+        ['xiuzang_story_ep1.jpg', '第 1 集 · 分镜表与草图'],
+        ['xiuzang_story_pv2.jpg', '原表标签：PV 预告／第 2 集'],
+        ['xiuzang_story_ep3.jpg', '第 3 集 · 分镜表'],
+        ['xiuzang_story_chars.jpg', '跨集素材 · 分镜角色表']
+      ]) +
+      group('03 / 美术资产：角色、场景与道具', '下面是项目共用的美术资料，不强行归到某一集。场景表、道具表可点开查看大图。', [
+        ['xiuzang_char_01.jpg', '角色 · 染婆三视图'],
+        ['xiuzang_char_02.jpg', '角色 · 墨尘三视图'],
+        ['xiuzang_char_09.jpg', '角色 · 苏璃三视图'],
+        ['xiuzang_concept_scenes.jpg', '场景资产表 · 废料场／检测室'],
+        ['xiuzang_scene_detection.jpg', '场景资产 · 检测室概念图'],
+        ['xiuzang_concept_props.jpg', '道具资产表 · 转运舱／检测器／营养液']
+      ]) + '</section>';
+  }
+
+
   function renderProjectNotes(id) {
     var note = PROJECT_NOTES[id];
     if (!note) { return ''; }
@@ -1972,6 +2010,7 @@
       (note.notes ? filmReading(note) : '<ol class="case-steps">' + note.steps.map(function (step, i) {
         return '<li><span class="case-step-num">0' + (i + 1) + '</span><h5>' + step.title + '</h5><p>' + step.text + '</p></li>';
       }).join('') + '</ol>') +
+      (id === 'ai_xiuzhang' ? renderXiuzangProcess() : '') +
       (photos ? '<div class="case-photos">' + photos + '</div>' : '') +
       (note.docs.length ? '<div class="case-links">' + note.docs.map(function (doc) {
         return '<a href="' + (doc.download ? doc.href : viewerHref(doc.href)) + '" ' + (doc.download ? 'download' : 'target="_blank" rel="noopener"') + '>' +
