@@ -2017,6 +2017,12 @@
             shotLink.classList.add('case-script-link');
           }
         }
+        if (id === 'ai_doubao' || id === 'ai_yegou') {
+          var sceneRow = el('div', '', body, 'case-links');
+          var sceneLink = el('a', '查看两部短片的场景参考 · 5 张图', sceneRow);
+          sceneLink.href = 'assets/case-materials/clan-scene-reference.html';
+          sceneLink.classList.add('case-script-link');
+        }
         el('h5', '故事与世界观设定', body);
         el('p', note.setting, body);
         el('p', note.idea, body);
