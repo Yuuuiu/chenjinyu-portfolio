@@ -1950,6 +1950,97 @@
   }
 
 
+  var CASE_MATERIALS = {"ai_yangyangtang":{"title":"《盐阳叹》","role":"参与视觉叙事、视频生成、剪辑与调色。","assets":[["images/film-notes/yangyangtang-19.jpg","道具｜剑：用来交代廪君的选拔"],["images/film-notes/yangyangtang-28.jpg","场景｜清江水域与舟"],["images/film-notes/yangyangtang-61.jpg","视觉意象｜蓝蝶群"]],"process":"从《巴务相》的选首领、过滩压缩到剑与舟；把时间留给盐神阻行与诀别。成片用短弓影带过动作，把尾段留给歌声和蓝蝶。","gap":"尚无可对应到本成片的原始角色三视图、分镜表或生成画布截图。"},"ai_doubao":{"title":"《小奶与小美》","role":"参与执行导演、视频生成与后期。","assets":[["images/film-notes/doubao-12.jpg","角色与版式｜记者豆包、新闻直播包装"],["images/film-notes/doubao-20.jpg","角色表演｜记者镜头与直播画面"],["images/film-notes/doubao-29.jpg","角色与场景｜对峙双方"]],"process":"先用新闻播报建立一本正经的口吻，再用踩旗照交代冲突。来电打断对决，剪辑保留双方等待的反应，笑点落在动作突然停下来。","gap":"未核到这支成片对应的角色原设、分镜原稿或画布截图；不混用其他《奶龙》项目的设计。"},"ai_yegou":{"title":"《野生狗奶》","role":"参与执行导演、视频生成与后期。","assets":[["images/film-notes/yegou-2.jpg","道具｜蓝白包装，追逐中的识别锚点"],["images/film-notes/yegou-6.jpg","角色与道具｜抢夺发生时的持物关系"],["images/film-notes/yegou-218.jpg","角色关系｜少年与首领的回忆"]],"process":"先让观众看清道具，再通过持物人和对手的反应交代每一轮换手。少年折返时补关系回忆，最后才揭开他抢奶是为了救人。","gap":"未核到独立的角色／道具资产原图、原始分镜表或生成画布截图。","evidence":[["assets/case-materials/yegou-upscale.jpg","后期验收：960×544 原片与 1920×1088 上线版对比"]]},"ai_dasheng":{"title":"《灾厄战线》","role":"该页展示概念与成片对照，不把无法核实的个人分工写成独立制作。","assets":[["images/film-notes/dasheng-5.jpg","生物｜巨兽竖瞳与人物尺度"],["images/film-notes/dasheng-25.jpg","能力效果｜掌心水旋"],["images/film-notes/dasheng-89.jpg","能力效果｜力量汇流与灾害尺度"]],"process":"先用巨兽竖瞳和人影建立比例；在巨浪与掌心之间匹配水旋形态，交代能力；最后把联手一击拉远到太空尺度，留下威胁。","gap":"未核到与这支成片一一对应的角色三视图或生成节点；图库里的其他神兽概念不作本片原设使用。","evidence":[["assets/case-materials/dasheng-cover-a.jpg","封面候选 A｜看见人物与巨兽眼睛的尺度差"],["assets/case-materials/dasheng-cover-b.jpg","封面候选 B｜把焦点压在竖瞳上"]]},"ai_cannes":{"title":"《倒退的棕榈叶》","role":"团队项目，参与全流程，主要负责视频生成与后期。","assets":[["images/film-notes/cannes-65.jpg","角色与场景｜江澜、傍晚车内"],["images/film-notes/cannes-158.jpg","场景｜影节宫台阶，承载父女站位"],["images/film-notes/cannes-206.jpg","角色与道具｜长大的小雨、布偶熊"]],"process":"车内承诺和生日闪回穿插，让观众先知道父亲曾经失约；影节宫用台阶距离拍他的选择；病房监护声先进入幻境，最后画面回到海边。","gap":"团队生成画布未公开；下方不提供团队编辑入口，也不把画面复盘当成生成截图。","script":"assets/case-materials/cannes-script.html"}};
+
+  function caseMaterialsMarkup(id) {
+    var isScene = id === 'ai_xiuzhang';
+    if (!isScene && !CASE_MATERIALS[id]) { return ''; }
+    var label = isScene ? '场景资产 · 39 张原附件图' : '制作资料 · 设定、资产与分镜';
+    return '<section class="xiuzang-process case-materials-entry">' +
+      '<div class="case-links"><button class="xiuzang-open-characters" type="button" data-case-materials="' + id + '" aria-haspopup="dialog">' +
+      '<span>' + label + '</span><small>点开查看 ↗</small></button></div>' +
+      '<dialog class="xiuzang-characters case-materials-dialog" id="caseMaterialsDialog" aria-labelledby="caseMaterialsTitle">' +
+      '<header><div><h4 id="caseMaterialsTitle"></h4></div><form method="dialog"><button type="submit" autofocus>关闭</button></form></header>' +
+      '<div class="case-materials-body"></div></dialog></section>';
+  }
+
+  function openCaseMaterials(button) {
+    var id = button.dataset.caseMaterials;
+    var panel = byId('caseMaterialsDialog');
+    if (!panel || panel.open) { return; }
+    var body = panel.querySelector('.case-materials-body');
+    if (!panel.dataset.ready) {
+      function el(tag, content, parent, className) {
+        var node = document.createElement(tag);
+        if (content) { node.textContent = content; }
+        if (className) { node.className = className; }
+        if (parent) { parent.appendChild(node); }
+        return node;
+      }
+      function pictures(cards, target, raw) {
+        var grid = el('div', '', target, 'xiuzang-evidence-grid');
+        cards.forEach(function (item) {
+          var figure = el('figure', '', grid);
+          var a = el('a', '', figure);
+          a.href = raw ? item[0] : imgUrl(item[0], 0);
+          a.target = '_blank'; a.rel = 'noopener';
+          a.setAttribute('aria-label', '打开大图：' + item[1]);
+          var img = el('img', '', a);
+          img.src = raw ? item[0] : imgUrl(item[0], 700);
+          img.alt = item[1]; img.loading = 'lazy'; img.decoding = 'async';
+          el('figcaption', item[1], figure);
+        });
+      }
+      if (id === 'ai_xiuzhang') {
+        byId('caseMaterialsTitle').textContent = '《绣藏》场景资产';
+        el('p', '直接展示飞书场景附件里的原图内容。网页图做了压缩，保留全幅；同一图片的重复附件只显示一次。', body);
+        var sceneData = [{"file":"scene-01.jpg","label":"机关门","type":"场景图"},{"file":"scene-02.jpg","label":"检测室","type":"场景图"},{"file":"scene-03.jpg","label":"机械手细节","type":"场景图"},{"file":"scene-04.jpg","label":"360 全景 04","type":"360 全景"},{"file":"scene-05.jpg","label":"360 全景 05","type":"360 全景"},{"file":"scene-06.jpg","label":"圆形机关空间","type":"场景图"},{"file":"scene-07.jpg","label":"场景图 07","type":"场景图"},{"file":"scene-08.jpg","label":"场景图 08","type":"场景图"},{"file":"scene-09.jpg","label":"藏忆阁 · 书架与地面光纹","type":"场景图"},{"file":"scene-10.jpg","label":"藏忆阁 · 侧光","type":"场景图"},{"file":"scene-11.jpg","label":"藏忆阁 · 藏品陈列","type":"场景图"},{"file":"scene-12.jpg","label":"场景图 12","type":"场景图"},{"file":"scene-13.jpg","label":"360 全景 13","type":"360 全景"},{"file":"scene-14.jpg","label":"360 全景 14","type":"360 全景"},{"file":"scene-15.jpg","label":"转运舱 · 造型方案","type":"道具参考"},{"file":"scene-16.jpg","label":"转运舱 · 设定稿","type":"道具参考"},{"file":"scene-17.jpg","label":"场景图 17","type":"场景图"},{"file":"scene-18.jpg","label":"场景图 18","type":"场景图"},{"file":"scene-19.jpg","label":"场景图 19","type":"场景图"},{"file":"scene-20.jpg","label":"场景图 20","type":"场景图"},{"file":"scene-21.jpg","label":"场景图 21","type":"场景图"},{"file":"scene-22.jpg","label":"场景图 22","type":"场景图"},{"file":"scene-23.jpg","label":"场景图 23","type":"场景图"},{"file":"scene-24.jpg","label":"培养室","type":"场景图"},{"file":"scene-25.jpg","label":"培养室 · 同组场景","type":"场景图"},{"file":"scene-26.jpg","label":"360 全景 26","type":"360 全景"},{"file":"scene-27.jpg","label":"360 全景 27","type":"360 全景"},{"file":"scene-28.jpg","label":"360 全景 28","type":"360 全景"},{"file":"scene-29.jpg","label":"360 全景 29","type":"360 全景"},{"file":"scene-30.jpg","label":"360 全景 30","type":"360 全景"},{"file":"scene-31.jpg","label":"360 全景 31","type":"360 全景"},{"file":"scene-32.jpg","label":"场景图 32","type":"场景图"},{"file":"scene-33.jpg","label":"360 全景 33","type":"360 全景"},{"file":"scene-34.jpg","label":"360 全景 34","type":"360 全景"},{"file":"scene-35.jpg","label":"360 全景 35","type":"360 全景"},{"file":"scene-36.jpg","label":"场景图 36","type":"场景图"},{"file":"scene-37.jpg","label":"场景图 37","type":"场景图"},{"file":"scene-38.jpg","label":"环形空间 · 红光版本","type":"场景图"},{"file":"scene-39.jpg","label":"环形空间 · 全景","type":"360 全景"}];
+        ['场景图', '360 全景', '道具参考'].forEach(function (type) {
+          var list = sceneData.filter(function (item) { return item.type === type; });
+          el('h5', type + ' · ' + list.length + ' 张', body);
+          pictures(list.map(function (item) {
+            return ['assets/images/xiuzang/scenes/' + item.file, item.label];
+          }), body, true);
+        });
+      } else {
+        var data = CASE_MATERIALS[id], note = PROJECT_NOTES[id];
+        byId('caseMaterialsTitle').textContent = data.title + ' · 制作资料';
+        el('p', data.role, body);
+        el('h5', '故事与世界观设定', body);
+        el('p', note.setting, body);
+        el('p', note.idea, body);
+        if (data.script) {
+          var scriptRow = el('div', '', body, 'case-links');
+          var scriptLink = el('a', '打开归档剧本 · 网页阅读', scriptRow);
+          scriptLink.href = data.script;
+        }
+        el('h5', '资产对照 · 成片中可见的角色、场景与道具', body);
+        el('p', '下列是从成片提取的画面，用来辨认资产在镜头里的实际用法；不是未找到的三视图、场景原图或生成截图。', body);
+        pictures(data.assets, body, false);
+        el('h5', '镜头拆解 · 按现有成片整理', body);
+        el('p', data.process, body);
+        var steps = el('ol', '', body, 'case-materials-steps');
+        note.steps.forEach(function (step) {
+          var m = Math.floor(step.at / 60), s = String(step.at % 60).padStart(2, '0');
+          var row = el('li', '', steps);
+          el('strong', m + ':' + s + '  ' + step.title, row);
+          el('p', step.text, row);
+        });
+        if (data.evidence) {
+          el('h5', '后期制作留档', body);
+          pictures(data.evidence, body, true);
+        }
+        el('p', data.gap, body, 'case-materials-source-note');
+      }
+      panel.addEventListener('close', function () { if (button.isConnected) { button.focus(); } });
+      panel.dataset.ready = 'yes';
+    }
+    if (modalVideo) { modalVideo.pause(); }
+    panel.showModal();
+  }
+
+
+
   function openXiuzangCharacters(button) {
     var dialog = byId('xiuzangCharacters');
     if (!dialog) { return; }
@@ -2022,10 +2113,12 @@
         ['xiuzang_story_ep3.jpg', '第 3 集 · 分镜表'],
         ['xiuzang_story_chars.jpg', '跨集素材 · 分镜角色表']
       ]) +
-      group('03 / 美术资产：场景与道具', '下面是项目共用的美术资料，不强行归到某一集。场景表、道具表可点开查看大图。', [
-        ['xiuzang_concept_scenes.jpg', '场景资产表 · 废料场／检测室'],
-        ['xiuzang_scene_detection.jpg', '场景资产 · 检测室概念图'],
-        ['xiuzang_concept_props.jpg', '道具资产表 · 转运舱／检测器／营养液']
+      caseMaterialsMarkup('ai_xiuzhang') +
+      group('03 / 道具资产 · 4 张原图', '同一项目共用的道具资产，点击图片查看大图。', [
+        ['props/transfer-01.jpg', '转运舱 · 方案一'],
+        ['props/transfer-02.jpg', '转运舱 · 方案二'],
+        ['props/detector.jpg', '小型检测器'],
+        ['props/nutrition.jpg', '营养液']
       ]) + '</section>';
   }
 
@@ -2052,7 +2145,7 @@
       (note.notes ? filmReading(note) : '<ol class="case-steps">' + note.steps.map(function (step, i) {
         return '<li><span class="case-step-num">0' + (i + 1) + '</span><h5>' + step.title + '</h5><p>' + step.text + '</p></li>';
       }).join('') + '</ol>') +
-      (id === 'ai_xiuzhang' ? renderXiuzangProcess() : '') +
+      (id === 'ai_xiuzhang' ? renderXiuzangProcess() : caseMaterialsMarkup(id)) +
       (photos ? '<div class="case-photos">' + photos + '</div>' : '') +
       (note.docs.length ? '<div class="case-links">' + note.docs.map(function (doc) {
         return '<a href="' + (doc.download ? doc.href : viewerHref(doc.href)) + '" ' + (doc.download ? 'download' : 'target="_blank" rel="noopener"') + '>' +
@@ -2232,6 +2325,8 @@
       openPlayer(opener.getAttribute('data-open-work'));
       return;
     }
+    var materials = e.target && e.target.closest ? e.target.closest('[data-case-materials]') : null;
+    if (materials) { openCaseMaterials(materials); return; }
     var characters = e.target && e.target.closest ? e.target.closest('[data-xiuzang-characters]') : null;
     if (characters) { openXiuzangCharacters(characters); return; }
     var photo = e.target && e.target.closest ? e.target.closest('[data-case-photo]') : null;
