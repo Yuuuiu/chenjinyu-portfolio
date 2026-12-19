@@ -6336,6 +6336,10 @@ function orbit(n){
  if(i!==lastIndex){lastIndex=i;cap.textContent='0'+(i+1)+'　/　'+slides[i].dataset.name;
  slides.forEach((a,k)=>{a.tabIndex=i===k?0:-1;a.classList.toggle('front',i===k);a.setAttribute('aria-hidden',i!==k)})}
 }
+// On a moving 3D face down/up can straddle nested elements. Chrome then dispatches the click on their common ancestor.
+timeline.addEventListener('click',e=>{
+ if(e.target===timeline&&!timeline.inert)timeline.querySelector('.slide.front')?.click();
+});
 function shift(k){offset+=k;next=performance.now()+6500;restore=true}
 cycle.onclick=()=>shift(1);back.onclick=()=>shift(-1);
 home.addEventListener('keydown',e=>{if(!label.hidden&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();shift(e.key==='ArrowLeft'?-1:1);if(timeline.contains(e.target))cycle.focus({preventScroll:true})}});
