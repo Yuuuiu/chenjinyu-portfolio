@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+<rect width="48" height="48" rx="12" fill="#080e0c"/>
+<g stroke="#ccffae" stroke-width="2" fill="none" stroke-linecap="round">
+<path id="ridge" d="M5 21C12 21 12 12 16 12S21 18 24 18S28 7 32 7S38 21 43 21"/>
+<use href="#ridge" y="6"/><use href="#ridge" y="12"/><use href="#ridge" y="18"/>
+</g></svg>
