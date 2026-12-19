@@ -6,13 +6,14 @@
   const close = dialog.querySelector('.reel-close');
   const video = dialog.querySelector('video');
   const alert = dialog.querySelector('.reel-alert');
-  const preview = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-  const src = preview ? 'assets/videos/chenjinyu_showreel_31s.mp4' : video.dataset.public;
+  const src = video.dataset.public;
+  const setQuality = attachQuality(video, () => { alert.hidden = true; });
   opener.addEventListener('click', () => {
     if (dialog.open) return;
     alert.hidden = true;
     dialog.showModal();
-    video.src = src;
+    video.poster = video.dataset.poster;
+    setQuality(src);
     const start = video.play();
     if (start) start.catch(() => { /* Native Play remains available. */ });
   });
@@ -24,6 +25,7 @@
     if (dialog.open && video.hasAttribute('src')) alert.hidden = false;
   });
   dialog.addEventListener('close', () => {
+    setQuality();
     video.pause();
     video.removeAttribute('src');
     video.load();

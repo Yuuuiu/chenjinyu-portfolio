@@ -11,7 +11,7 @@ $('#indexKey').onclick=()=>{menu.showModal();preview(links.findIndex(a=>a.classL
 $('#shut').onclick=()=>menu.close();
 menu.onclick=e=>{if(e.clientX>menu.offsetWidth||e.target.closest('a'))menu.close()};
 const pics=['works/portrait-echo-bw.png','posters/ai_xiuzhang.jpg','posters/itd_shange_v2.jpg','posters/film_hucheng.jpg','gallery/ip_jiangcang_v2.jpg','film-notes/xiuzhang-44.jpg','film-notes/yangyangtang-53.jpg','posters/itd_xinmai.jpg','works/portrait-echo-bw.png'];
-function preview(i){proof.src='images/'+(pics[i]||pics[0]);if(!reduced)proof.animate([{opacity:.2,transform:'perspective(760px) rotateY(-31deg) translateX(6%) scale(.84)'},{opacity:1,transform:'none'}],{duration:510,easing:'cubic-bezier(.2,.7,.1,1)'})}
+function preview(i){proof.src=(!pics[i] || pics[i]===pics[0])?photo.src:'images/'+pics[i];if(!reduced)proof.animate([{opacity:.2,transform:'perspective(760px) rotateY(-31deg) translateX(6%) scale(.84)'},{opacity:1,transform:'none'}],{duration:510,easing:'cubic-bezier(.2,.7,.1,1)'})}
 links.forEach((a,i)=>{
  a.onpointerenter=a.onfocus=()=>preview(i);
  const r=document.createElement('a');r.href=a.hash;r.innerHTML='<span>'+a.textContent+'</span>';r.setAttribute('aria-label',a.textContent);$('#ruler').appendChild(r);
@@ -28,10 +28,19 @@ lines.forEach((a,i)=>{a.onpointerenter=a.onfocus=()=>{hoverLine=i;move()};a.onpo
 addEventListener('scroll',move,{passive:true});move();
 const ink=$('#ink'),focusKey=$('#focusKey'),exposure=$('#exposure');
 let raw=false,draw=!reduced;
-focusKey.onclick=()=>{raw=!raw;home.classList.toggle('raw',raw);focusKey.textContent=raw?'返回粒子　－':'查看原照　＋';focusKey.setAttribute('aria-pressed',raw)};
+focusKey.onclick=()=>{raw=!raw;home.classList.toggle('raw',raw);
+ if(raw && !exposure.querySelector('.source-photo')) {
+   const full=new Image();
+   full.alt=''; full.className='source-photo';full.hidden=true;
+   full.onload=()=>{full.hidden=false;};
+   full.src='images/works/portrait-echo-bw.png';
+   exposure.appendChild(full);
+ }focusKey.textContent=raw?'返回粒子　－':'查看原照　＋';focusKey.setAttribute('aria-pressed',raw)};
 ink.onclick=()=>{draw=!draw;ink.innerHTML='<span></span>画笔'+(draw?'开':'关');ink.setAttribute('aria-pressed',draw);trail=[];paint(performance.now())};
 let W,H,F,D,PX,PY,ratio,rx=0,ry=0,cloud;
-const dots=$('#dots'),tide=$('#tide'),brush=$('#brush'),rings=$('#rings'),photo=new Image();
+const dots=$('#dots'),tide=$('#tide'),brush=$('#brush'),rings=$('#rings'),photo=$('#exposure img');
+const lightMode=matchMedia('(max-width:700px), (pointer:coarse)').matches;
+let staticFace=false;
 function fit(c,w,h,d=1){c.width=Math.round(w*d);c.height=Math.round(h*d);const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return g}
 function field(){
  const n=F<600?660:900,m=Math.round(n*1402/1122),tmp=document.createElement('canvas'),g=fit(tmp,n,m);
@@ -53,11 +62,11 @@ function field(){
 let a,b,c,d,trail=[],mx=-900,my=-900,last=-1e4,active=false,pressed=false,gridX=.5,gridY=.5;
 function resize(){
  W=home.clientWidth;H=home.clientHeight;F=exposure.clientWidth;D=exposure.clientHeight;const q=exposure.getBoundingClientRect();PX=q.left;PY=q.top-home.getBoundingClientRect().top;
- ratio=Math.min(devicePixelRatio,1.65);
+ ratio=Math.min(devicePixelRatio,lightMode?1.45:1.65);
  a=fit(dots,F,D,ratio);b=fit(tide,W,H,ratio);c=fit(brush,W,H,ratio);d=fit(rings,poem.clientWidth,poem.clientHeight,ratio);
- move();if(photo.naturalWidth&&!cloud)field();frame(performance.now(),true)
+ staticFace=false;move();if(photo.complete&&photo.naturalWidth&&!cloud)field();frame(performance.now(),true)
 }
-photo.onload=resize;photo.src='images/works/portrait-echo-bw.png';
+photo.addEventListener('load',resize,{once:true});
 let resizeId;addEventListener('resize',()=>{clearTimeout(resizeId);resizeId=setTimeout(resize,140)});
 home.addEventListener('pointermove',e=>{
  const n=performance.now(),x=e.clientX,y=e.clientY-home.getBoundingClientRect().top;
@@ -88,9 +97,11 @@ function face(n,t){
  if(!cloud||raw)return;
  const p=active?Math.max(0,Math.min(1,(last+1450-n)/650)):0,u=mx-PX,v=my-PY;
  const enter=reduced?0:Math.max(0,1-(n-t0)/1100)**3;
+ if(!p&&enter<=.002&&staticFace)return;
+ staticFace=!p&&enter<=.002;
  a.clearRect(0,0,F,D);
  if(enter>.002){
- const strips=108;
+ const strips=lightMode?64:108;
  for(let i=0;i<strips;i++){let width=cloud.width/strips,offset=Math.sin(i*73)*enter*F*.41;
  a.drawImage(cloud,i*width,0,width,cloud.height,i*F/strips,offset,F/strips+.5,D)}
  }else a.drawImage(cloud,0,0,F,D);
@@ -120,8 +131,9 @@ function waves(t){
  b.strokeStyle='#eff5ff';b.lineWidth=.7;
  for(let line=0;line<35;line++){
  b.beginPath();b.globalAlpha=(line%7===1?.58:.25)*Math.sin((line+1)/36*Math.PI);
- for(let i=0;i<=205;i++){
- const x=W*((sm?-.2:.21)+i/205*(sm?1.24:.84)),q=(x-cx)/F;
+ const samples=lightMode?108:205;
+ for(let i=0;i<=samples;i++){
+ const x=W*((sm?-.2:.21)+i/samples*(sm?1.24:.84)),q=(x-cx)/F;
  const e=Math.sin(t*.48+q*19+line*.084),f=Math.cos(q*34-t*.26+line*.112);
  const y=(sm?.5:.765)*H+line*H*.006+F*(.051*e+.026*f+.009*Math.cos(78*q+t+line*.21)+.005*Math.cos(139*q-t)+.016*Math.sin(8*q+t)+.055*Math.exp(-q*q*25));
  if(!i)b.moveTo(x,y);else b.lineTo(x,y)
@@ -148,7 +160,7 @@ function frame(n,force){
  if(!force&&n-prev<31)return;
  prev=n;const t=reduced?0:n/1000;
  if(hero){face(n,t);waves(t);if(trail.length)paint(n)}
- if(reading||force)screen(t)
+ if(reading||(force&&reduced))screen(t)
 }
 function tick(n){
  if(!document.hidden&&!menu.open&&!$('#reel31Dialog').open&&$('#playerModal').getAttribute('aria-hidden')!=='false'&&(hero||reading))frame(n,false);

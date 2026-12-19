@@ -1199,7 +1199,7 @@
             (w.videoFile ? ' data-video="' + w.videoFile + '"' : '') +
             ' aria-label="播放 ' + w.title + (w.dir === 'ai' ? '，' + w.tags[0] + '，' + w.desc : '') + '">' +
             '<div class="cover">' +
-              '<img class="work-poster" src="' + imgUrl(w.poster || ('images/posters/' + w.id + '.jpg')) + '"' +
+              '<img class="work-poster" data-cover="' + imgUrl(w.poster || ('images/posters/' + w.id + '.jpg')) + '"' +
                 ' alt="' + w.title + ' 封面" width="640" height="360" loading="lazy" decoding="async">' +
               '<div class="cover-overlay">' +
                 '<div class="play-wrap">' +
@@ -1267,7 +1267,7 @@
                   (it.href ? ' data-href="' + it.href + '"' : '') +
                   ' aria-label="查看 ' + it.title + '">' +
                   '<div class="g-thumb">' +
-                    '<img src="' + imgUrl(it.src) + '" alt="' + it.title + ' · ' + g.group + '" ' + wAttr + ' loading="' + (it.src.endsWith('-v4-mobile.jpg') ? 'eager' : 'lazy') + '" decoding="async">' +
+                    '<img src="' + imgUrl(it.src) + '" alt="' + it.title + ' · ' + g.group + '" ' + wAttr + ' loading="lazy" decoding="async">' +
                     '<span class="g-zoom" aria-hidden="true">' + (it.href ? '↗' : '＋') + '</span>' +
                   '</div>' +
                   '<figcaption>' +
@@ -1802,6 +1802,10 @@
   var lastFocus = null;
   var currentWorkIdx = -1;
   var currentVideoUrl = '';
+  var setQuality = attachQuality(modalVideo, function(url) {
+    currentVideoUrl = url;
+    hideVideoError();
+  });
 
   function renderProjectFacts(work) {
     if (!modalFacts) { return; }
@@ -1942,6 +1946,7 @@
   var SHOWREEL_POSTER = imgUrl('assets/images/showreel_cover.jpg');
 
   function openShowreel() {
+    setQuality();
     if (!modal) { return; }
     var escHint = document.querySelector('.modal-esc-hint');
     if (escHint) { escHint.textContent = 'ESC 关闭'; }
@@ -1996,6 +2001,7 @@
     var bili = byId('modalBili');
 
     if (!LOCAL_PREVIEW && work.bili && wrap && bili) {
+      setQuality();
       currentVideoUrl = '';
       wrap.classList.add('bili-mode');
       bili.classList.add('active');
@@ -2006,12 +2012,12 @@
     } else {
       if (wrap) { wrap.classList.remove('bili-mode'); }
       if (bili) { bili.classList.remove('active'); bili.innerHTML = ''; }
-      var base = LOCAL_PREVIEW ? 'videos/' : VIDEO_BASE;
+      var base = VIDEO_BASE;
       currentVideoUrl = base + (work.videoFile || (work.id + '.mp4'));
       modalVideo.pause();
       modalVideo.setAttribute('preload', 'none');
       modalVideo.setAttribute('poster', imgUrl(work.poster || ('images/posters/' + work.id + '.jpg')));
-      modalVideo.setAttribute('src', currentVideoUrl);
+      setQuality(currentVideoUrl);
       modalVideo.autoplay = false;
     }
 
@@ -2044,6 +2050,7 @@
   }
 
   function closePlayer() {
+    setQuality();
     if (!modal) { return; }
     currentVideoUrl = '';
     hideVideoError();
@@ -2111,6 +2118,7 @@
     if (modal && modal.classList.contains('open')) {
       if (e.key === 'Escape') { e.preventDefault(); closePlayer(); return; }
       if (modal.classList.contains('showreel-mode')) { return; }
+      if (e.target.tagName === 'SELECT') return;
       if (e.key === 'ArrowLeft' && document.activeElement !== modalVideo) { e.preventDefault(); stepPlayer(-1); return; }
       if (e.key === 'ArrowRight' && document.activeElement !== modalVideo) { e.preventDefault(); stepPlayer(1); return; }
       return;
@@ -2131,7 +2139,7 @@
     var panel = lightbox && lightbox.classList.contains('open') ? lightbox :
       (modal && modal.classList.contains('open') ? modal : null);
     if (!panel) { return; }
-    var controls = Array.prototype.filter.call(panel.querySelectorAll('button, summary, a[href], video[controls], [tabindex="0"]'), function (el) {
+    var controls = Array.prototype.filter.call(panel.querySelectorAll('button, select, summary, a[href], video[controls], [tabindex="0"]'), function (el) {
       return el.getClientRects().length && !el.disabled && !el.hidden;
     });
     var first = controls[0], last = controls[controls.length - 1];
@@ -2357,14 +2365,25 @@
     extras.innerHTML = '<summary>更多影像 <span>1 部</span></summary>' +
       '<div class="ai-extra-content"><h3>《余韵》香水概念广告</h3>' +
       '<video controls playsinline preload="none" aria-label="《余韵》15 秒香水概念广告" ' +
-      'poster="assets/images/afterglow_refined_cover.jpg" src="assets/videos/afterglow_refined.mp4"></video></div>';
+      'data-poster="assets/images/afterglow_refined_cover.jpg" src="assets/videos/afterglow_refined.mp4"></video></div>';
     byId('grid-ai').insertAdjacentElement('afterend', extras);
     extras.addEventListener('toggle', function () {
       if (!extras.open) extras.querySelector('video').pause();
+      else extras.querySelector('video').poster = extras.querySelector('video').dataset.poster;
     });
   }
   renderGallery();
   renderProcess();
+  var covers = document.querySelectorAll('img[data-cover]');
+  function fetchCover(i) { i.src = i.dataset.cover; i.removeAttribute('data-cover'); }
+  if ('IntersectionObserver' in window) {
+    var coverObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) { fetchCover(e.target); coverObserver.unobserve(e.target); }
+      });
+    }, { rootMargin: '360px 0px' });
+    covers.forEach(function(i){ coverObserver.observe(i); });
+  } else covers.forEach(fetchCover);
   renderWriting();
   renderCode();
   initReveal();
