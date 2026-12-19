@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-edition="01-speed1" lang="zh-CN">
+<html data-edition="01-cobalt" lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -2719,6 +2719,103 @@ html:has(body.negative){scroll-padding-top:0!important}
 #exposure .source-photo{position:absolute;inset:0;display:none;pointer-events:none}#home.raw #exposure .source-photo:not([hidden]){display:block}
 
 </style>
+<style>
+@font-face{font-family:FilmSong;src:url(data:font/woff2;base64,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) format('woff2');font-weight:600;font-display:swap}
+.negative{--serif:FilmSong,"Songti SC",SimSun,serif;--blue:#2946ff}
+.negative #home h1{width:min(42vw,77svh);margin:3.5vh 0 3.8vh!important;line-height:0!important}
+.signature{display:block;width:100%;height:auto;color:#fafaf8;overflow:visible}
+.signature-cut{fill:#4f80ff;opacity:0;animation:cjyShift 8.94s ease-in-out infinite 1.68s}
+@keyframes cjyShift{0%,14%,100%{transform:translateX(0);opacity:0}3%{transform:translateX(-9px);opacity:.96}10%{transform:translateX(3px);opacity:.55}}
+.negative #home .frame{font:600 clamp(19px,1.94vw,34px)/1.2 var(--serif);letter-spacing:.13em}
+.negative #home .smalltype{font-size:12px;letter-spacing:.22em}
+.negative #home .titles p{letter-spacing:.08em;font-weight:400}
+.negative #home .choices a{transition:color .35s,background .35s,transform .35s}
+.negative #home .choices a:hover{background:var(--blue);color:white;transform:translateY(-2px)}
+.negative #home .choices button i{box-shadow:0 0 0 0 #3458ff60;transition:transform .36s,box-shadow .36s}
+.negative #home .choices button:hover i{box-shadow:0 0 0 7px #3458ff32}
+.negative #leader .leadWord{font-weight:750;letter-spacing:-.095em;font-size:10.4vw;transform:skew(-7deg)}
+.negative #directions{overflow:hidden}
+#directions .seam{position:absolute;bottom:-1px;left:-2%;height:clamp(38px,6vw,95px);width:104%;pointer-events:none;overflow:visible}
+.seam path{fill:#f5f5f2;filter:drop-shadow(0 -1px 1px #9ba6cd) drop-shadow(0 -1.5px 1px #526bfb55)}
+.negative main .section-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end;gap:1rem 4vw;border-top:1px solid #17172238;padding-top:1.2rem}
+.negative main .section-head .head-en{display:flex;align-items:center;gap:1.3em;grid-column:1/-1;padding:0;margin:0;font:500 clamp(11px,.86vw,15px)/1.3 Consolas,monospace!important;letter-spacing:.12em}
+.head-en b{font:italic 500 1.95em/.95 Georgia,serif;color:#111;letter-spacing:-.04em}
+.negative main .section-head h2.head-title{font:600 clamp(41px,5.9vw,96px)/1.3 var(--serif)!important;letter-spacing:-.06em!important}
+.negative main :is(#interactive,#gallery,#writing,#about) .section-head h2.head-title{font-family:var(--sans)!important;font-weight:850!important;transform:skew(-6deg);transform-origin:left bottom}
+.negative main .section-head .head-desc{max-width:30em;margin:0 0 .5em;line-height:1.84;font-size:clamp(14px,1.13vw,18px);color:#4d5059}
+.negative main #grid-ai .work-card .work-title,.negative .film-mode h3.modal-title{font:600 clamp(23px,2.2vw,38px)/1.45 var(--serif)!important;letter-spacing:-.025em}
+.negative main #grid-ai .work-card .work-desc{line-height:1.78}
+.negative .modal-meta{font-family:var(--sans)}
+.negative .film-mode #modalSub{font-size:13px;line-height:1.85;color:#62636b}
+.negative .modal-meta :is(.case-idea,.film-reading p,.modal-description,.case-steps p,.film-world p){font-size:clamp(14px,1.1vw,17px);line-height:1.9;text-wrap:pretty}
+.negative .modal-meta .case-focus{font:700 clamp(21px,2.1vw,32px)/1.47 var(--sans)!important;letter-spacing:-.025em}
+.negative .modal-meta :is(.case-kicker,.shot-label,.film-clock){letter-spacing:.055em}
+.negative .modal-meta .case-kicker{color:#525359}
+.negative .modal-meta .film-clock{font-family:Consolas,monospace;border-radius:30px}
+.negative .modal-meta :is(.film-shot-frame,.case-photo img,.film-research img){border-radius:12px;overflow:hidden}
+.negative :is(.modal-step-btn,.modal-close,#filmNotesButton,.case-links a,.gallery-tab,.lb-btn,.btn-ghost,.btn-primary,.modal-retry-btn,.playback-quality select,.folio-open){border-radius:99px!important;transition:background .26s,color .26s,transform .26s,border-color .26s;cursor:pointer}
+.negative :is(.modal-step-btn,#filmNotesButton,.modal-close){min-height:38px}
+.negative .modal-topbar{gap:8px;padding:10px 15px}
+.negative :is(.modal-step-btn,.modal-close,#filmNotesButton,.case-links a,.gallery-tab,.folio-open,.btn-ghost,.btn-primary):hover{background:#414145!important;color:white!important;border-color:#414145!important;transform:translateY(-2px)}
+.negative :is(button,.case-links a,.choices a):active{transform:scale(.965)!important}
+.negative :is(button,a,select):focus-visible{outline:3px solid #6289ff;outline-offset:3px}
+@media(max-width:760px){
+ .negative #home h1{width:min(77vw,40svh);margin:1.8vh 0 2.15vh!important}
+ .negative #home .smalltype{font-size:11px}
+ .negative #home .titles p{letter-spacing:.015em;font-size:clamp(11px,3.25vw,14px)}
+
+
+ .negative main .section-head{display:block;padding-top:14px}
+ .negative main .section-head .head-en{margin:0 0 12px}
+ .negative main .section-head .head-desc{margin:10px 0 0}
+ .negative .modal-topbar{gap:5px;padding:8px 9px}
+ .negative .modal-nav-group{gap:4px}
+ .negative .modal-topbar .modal-step-btn{font-size:12px;padding:7px 9px}
+ .negative .modal-topbar #filmNotesButton{padding:0 11px}
+ .negative .modal-topbar .modal-close{width:38px;height:38px}
+}
+@media(max-width:375px){.negative .modal-index{display:none}.negative .modal-topbar .modal-step-btn{padding:6px 7px}}
+.negative .folio-open{background:#f4f4f5;color:#0c0d12;font-size:13px;padding:9px 17px;min-height:36px;border:none}
+.negative .folio-open[hidden],.negative .folio:not([open]),.negative .folio-zoom:not([open]){display:none}
+.negative .folio-link{display:flex;align-items:center;text-align:left;justify-content:space-between;gap:14px;padding:16px 20px;width:100%;margin:22px 0 7px;border:none;border-radius:18px;background:#eaeae7;color:#111;cursor:pointer;transition:background .28s}
+.folio-link strong{font:600 21px var(--serif);white-space:nowrap}
+.folio-link span{font:13px/1.9 var(--sans);flex:1;color:#454859}
+.folio-link i{display:grid;place-items:center;border-radius:50%;background:#161618;color:white;width:36px;height:36px;font:20px Arial;transition:transform .35s}
+.folio-link:hover i{transform:rotate(45deg)}.folio-link:hover{background:#dededa}
+.negative dialog:is(.folio,.folio-zoom){box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;width:min(1140px,94vw);height:min(90dvh,1020px);max-width:none;max-height:none;border:0;border-radius:22px;background:#f8f8f5;color:#131419;overscroll-behavior:contain;overflow:hidden;box-shadow:0 20px 100px #0005}
+dialog:is(.folio,.folio-zoom)::backdrop{background:#080911bd}
+dialog.folio[open]{display:flex;flex-direction:column;animation:folioIn .35s var(--ease)}
+@keyframes folioIn{from{opacity:.25;transform:translateY(19px) scale(.99)}}
+.folio header{display:flex;align-items:center;justify-content:space-between;padding:22px 4%;gap:8px;background:#0c0c10;color:#fafafa}
+.folio header small{font:11px monospace;letter-spacing:.16em;color:#bbb}
+.negative .folio header h2{color:inherit;margin:4px 0 0;font:600 clamp(18px,2.35vw,31px)/1.4 var(--serif)!important}
+.folio-pages{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 4% 5%}
+.folio nav{display:flex;flex-wrap:wrap;background:#f8f8f5;padding:14px 0;gap:8px;position:sticky;top:0;z-index:1;border-bottom:1px solid #d9d9dd}
+.negative :is(.folio nav button,.folio-close,.folio-zoom footer button){background:#e8e8e9;color:#15151c;border:0;border-radius:30px;padding:11px 17px;cursor:pointer;transition:.25s;font:14px var(--sans)}
+.folio nav small{margin-left:.7em;font:11px monospace}
+.negative :is(.folio nav button[aria-pressed=true],.folio nav button:hover,.folio-close:hover,.folio-zoom footer button:hover){background:#101012;color:white}
+.negative .folio-close,.negative .folio-zoom footer button{width:44px;min-width:44px;height:44px;display:grid;place-items:center;font:24px/1 Arial;padding:0;background:#ffffff24;color:white}
+.folio-info{margin:18px 0 24px}.folio-info p{font:15px/1.85 var(--sans);color:#404149;max-width:58em;margin:0 0 12px}
+.folio-info div{display:flex;gap:8px 22px;flex-wrap:wrap}
+.folio-info a{color:#202127;text-decoration:none;border-bottom:1px solid #15152655;padding:5px 0;font-size:14px}
+.folio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px}
+.negative .folio-grid button{background:transparent;border:none;text-align:left;cursor:zoom-in;padding:0;color:#111;align-self:start}
+.folio-grid img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#e9e9e8;border-radius:12px;transition:transform .32s}
+.folio-grid button:hover img{transform:translateY(-4px)}.folio-grid button span{display:block;font:14px/1.6 var(--sans);padding-top:9px}
+.negative dialog.folio-zoom{background:#0a0a0d;width:98vw;height:96dvh}
+.folio-zoom img{display:block;width:100%;height:calc(100% - 80px);object-fit:contain}
+.negative .folio-zoom .folio-close{position:absolute;top:10px;right:10px;background:#141414b8}
+.folio-zoom footer{display:flex;align-items:center;justify-content:center;gap:3vw;height:80px;padding:0 10px;color:#fff;font-size:14px;text-align:center}
+@media(max-width:760px){.negative .folio-link{display:grid;grid-template-columns:1fr auto;gap:5px 12px}.folio-link i{grid-area:1/2/3/3}.folio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}.folio nav{position:static;gap:6px}.negative .folio nav button{font-size:13px;padding:10px 12px}.folio-info p{font-size:14px}.folio-grid button span{font-size:12px}.negative .playback-quality:not([hidden]){padding:7px 10px;gap:5px;letter-spacing:0}.negative .playback-quality select{font-size:12px;padding:4px 7px;max-width:39%}.negative .folio-open{padding:8px 12px;font-size:12px;min-height:40px}.folio header{padding:16px 4%}}
+@media(prefers-reduced-motion:reduce){.signature-cut,dialog.folio[open]{animation:none}}
+
+.folio nav button[aria-pressed=true] small{color:#a1b0ff}
+.negative .folio-link{margin:18px 0}
+.negative .film-mode .film-shot:hover .film-clock{background:#262629;color:white}
+.negative .modal-meta :is(.film-world h4,.shot-label,.film-research h6,.case-steps h5){letter-spacing:.035em}
+#tools{transition:opacity .3s}#home.under-mast #tools{opacity:0;pointer-events:none}
+.negative #directions a.lit{color:#fafafa}
+</style>
 </head>
 <body class="negative">
 <a class="skip-link" href="#ai">跳到作品</a>
@@ -2746,7 +2843,20 @@ html:has(body.negative){scroll-padding-top:0!important}
   <canvas id="tide" aria-hidden="true"></canvas>
   <div class="titles">
     <div class="smalltype"><span class="frame">陈锦育</span><span>数字媒体艺术</span></div>
-    <h1 aria-label="陈锦育 Chen Jinyu">CHEN<br>JINYU</h1>
+    <h1 aria-label="陈锦育 Chen Jinyu"><svg class="signature" viewBox="0 0 440 211" fill="currentColor" aria-hidden="true">
+<defs><g id="cjy-glyphs">
+<path d="M109 41H78C76 29 68 23 56 23C40 23 32 33 32 52S41 81 56 81C69 81 76 75 79 62H109Q104 104 55 104C20 104 0 85 0 52C0 20 20 0 55 0Q103 0 109 41Z"/>
+<path d="M114 2H145V39H183V2H214V102H183V63H145V102H114Z"/>
+<path d="M221 2H318L306 25H252V41H305V62H252V79H318L306 102H221Z"/>
+<path d="M323 102V2H361L410 61V2H440V102H405L353 40V102Z"/>
+<path d="M3 166H32C32 181 35 188 48 188C59 188 64 182 64 171V133H26L39 110H95V170Q95 211 48 211Q2 211 3 166Z"/>
+<path d="M102 110H133V209H102Z"/>
+<path d="M140 209V110H175L219 168V110H248V209H214L169 150V209Z"/>
+<path d="M250 110H285L303 146L322 110H356L318 173V209H287V173Z"/>
+<path d="M358 110H385V170Q385 188 399 188Q413 188 413 170V110H440V169Q440 211 399 211Q358 211 358 169Z"/>
+</g><clipPath id="fine-splice"><rect x="0" y="66" width="440" height="9"/><rect x="0" y="144" width="440" height="5"/></clipPath></defs>
+<use href="#cjy-glyphs"/><g clip-path="url(#fine-splice)"><use class="signature-cut" href="#cjy-glyphs"/></g>
+<path d="M3 110H32L19 133H3Z" fill="#3155ff"/></svg></h1>
     <p>AI 漫剧编导　/　影像创作　/　交互装置</p>
     <div class="choices"><a href="#ai">浏览作品 <span>↓</span></a><button id="reel31Open" aria-haspopup="dialog" aria-controls="reel31Dialog"><i aria-hidden="true"></i>精选混剪 <small>00:31</small></button></div>
   </div>
@@ -2754,16 +2864,16 @@ html:has(body.negative){scroll-padding-top:0!important}
   <canvas id="brush" aria-hidden="true"></canvas>
 </section>
 <section id="directions" aria-label="创作方向">
- <canvas id="rings" aria-hidden="true"></canvas>
+ <svg class="seam" aria-hidden="true" viewBox="0 0 1200 88" preserveAspectRatio="none"><path id="blueEdge" d="M0 42Q320 0 640 33T1200 35V90H0Z"/></svg><canvas id="rings" aria-hidden="true"></canvas>
  <div><a href="#ai" class="lit">我用影像讲故事，</a><a href="#interactive">也用交互，</a><a href="#interactive">让观众走进故事。</a></div>
 </section>
 
 <section id="ai" class="section">
       <div class="section-inner">
         <header class="section-head reveal">
-          <p class="head-en">01 — AI VIDEO &amp; AIGC</p>
+          <p class="head-en"><b>01</b> AI VIDEO &amp; AIGC</p>
           <h2 class="head-title">AI 影像</h2>
-          <p class="head-desc">六部短片。点开封面看原片，跟着时间码读剪辑笔记。</p>
+          <p class="head-desc">六部完整短片。播放器下方可以翻看制作档案，点剪辑笔记里的画面就能跳到对应的镜头。</p>
         </header>
         <div class="works-grid" id="grid-ai"></div>
         <details class="film-workflow">
@@ -2786,9 +2896,9 @@ html:has(body.negative){scroll-padding-top:0!important}
     <section id="interactive" class="section">
       <div class="section-inner">
         <header class="section-head reveal">
-          <p class="head-en">02 — INTERACTIVE ART</p>
+          <p class="head-en"><b>02</b> INTERACTIVE ART</p>
           <h2 class="head-title">交互装置</h2>
-          <p class="head-desc">当声音改变灯光，当手势唤醒画面，观众也参与了创作。</p>
+          <p class="head-desc">一段山歌、一次挥手，甚至心跳，都能改变眼前的画面。</p>
         </header>
         <div class="works-grid" id="grid-interactive"></div>
       </div>
@@ -2798,9 +2908,9 @@ html:has(body.negative){scroll-padding-top:0!important}
     <section id="film" class="section">
       <div class="section-inner">
         <header class="section-head reveal">
-          <p class="head-en">03 — FILM &amp; MOTION</p>
+          <p class="head-en"><b>03</b> FILM &amp; MOTION</p>
           <h2 class="head-title">影视创作</h2>
-          <p class="head-desc">从剧本、实拍到剪辑与调色，五次不同的叙事尝试。</p>
+          <p class="head-desc">雨天的东湖、深夜的宿舍，还有一碗刚煮好的面。</p>
         </header>
         <div class="works-grid" id="grid-film"></div>
       </div>
@@ -2810,7 +2920,7 @@ html:has(body.negative){scroll-padding-top:0!important}
     <section id="gallery" class="section">
       <div class="section-inner">
         <header class="section-head reveal">
-          <p class="head-en">04 — IP &amp; VISUAL DESIGN</p>
+          <p class="head-en"><b>04</b> IP &amp; VISUAL DESIGN</p>
           <h2 class="head-title">平面与视觉</h2>
           <p class="head-desc">角色设计、影像海报、展板与文创衍生。</p>
         </header>
@@ -2822,9 +2932,9 @@ html:has(body.negative){scroll-padding-top:0!important}
     <section id="process" class="section">
       <div class="section-inner">
         <header class="section-head reveal">
-          <p class="head-en">05 — PROCESS &amp; WORKFLOW</p>
+          <p class="head-en"><b>05</b> PROCESS &amp; WORKFLOW</p>
           <h2 class="head-title">创作过程</h2>
-          <p class="head-desc">从一件衣服、一个道具开始，追溯镜头里的选择。</p>
+          <p class="head-desc">把角色的几次换装和分镜草稿放在一起看。</p>
         </header>
         <div id="processWrap"></div>
       </div>
@@ -2834,7 +2944,7 @@ html:has(body.negative){scroll-padding-top:0!important}
     <section id="writing" class="section">
       <div class="section-inner">
         <header class="section-head reveal">
-          <p class="head-en">06 — WRITING &amp; PLANNING</p>
+          <p class="head-en"><b>06</b> WRITING &amp; PLANNING</p>
           <h2 class="head-title">文字与策划</h2>
           <p class="head-desc">剧本、世界观、分镜与运营方案。</p>
         </header>
@@ -2846,7 +2956,7 @@ html:has(body.negative){scroll-padding-top:0!important}
     <section id="code" class="section">
       <div class="section-inner">
         <header class="section-head reveal">
-          <p class="head-en">07 — CODE &amp; TOOLS</p>
+          <p class="head-en"><b>07</b> CODE &amp; TOOLS</p>
           <h2 class="head-title">技术与代码</h2>
           <p class="head-desc">影像制作工具与实时音画实验。</p>
         </header>
@@ -2858,7 +2968,7 @@ html:has(body.negative){scroll-padding-top:0!important}
     <section id="about" class="section">
       <div class="section-inner">
         <header class="section-head reveal">
-          <p class="head-en">08 — ABOUT</p>
+          <p class="head-en"><b>08</b> ABOUT</p>
           <h2 class="head-title">关于我</h2>
         </header>
 
@@ -3157,6 +3267,104 @@ function attachQuality(video, notify) {
   </noscript>
 
   <script>
+const filmFiles = {"ai_xiuzhang":{"title":"《绣藏》","groups":[["人物定妆",[["assets/images/xiuzang/xiuzang_char_01.jpg","染婆 / 柒婆 · 三视图"],["assets/images/xiuzang/xiuzang_char_02.jpg","墨尘 · 三视图 01"],["assets/images/xiuzang/xiuzang_char_03.jpg","墨尘 · 三视图 02"],["assets/images/xiuzang/xiuzang_char_04.jpg","墨尘 · 三视图 03"],["assets/images/xiuzang/xiuzang_char_05.jpg","幽鸩 · 三视图 01"],["assets/images/xiuzang/xiuzang_char_06.jpg","幽鸩 · 三视图 02"],["assets/images/xiuzang/xiuzang_char_07.jpg","幽鸩 · 三视图 03"],["assets/images/xiuzang/xiuzang_char_08.jpg","幽鸩 · 三视图 04"],["assets/images/xiuzang/xiuzang_char_09.jpg","苏璃 · 三视图"],["assets/images/xiuzang/xiuzang_char_10.jpg","公输烬 · 三视图"],["assets/images/xiuzang/xiuzang_char_11.jpg","青葛 · 三视图"],["assets/images/xiuzang/xiuzang_char_12.jpg","阿青 · 三视图"],["assets/images/xiuzang/xiuzang_char_13.jpg","绣娘 · 三视图"],["assets/images/xiuzang/xiuzang_char_14.jpg","阿烜 · 三视图"],["assets/images/xiuzang/xiuzang_char_15.jpg","卖花女 · 三视图 01"],["assets/images/xiuzang/xiuzang_char_16.jpg","卖花女 · 三视图 02"],["assets/images/xiuzang/xiuzang_char_17.jpg","卖花女 · 三视图 03"],["assets/images/xiuzang/xiuzang_char_18.jpg","得图谱小孩 · 三视图"],["assets/images/xiuzang/xiuzang_char_19.jpg","说书人 · 三视图"]]],["场景与全景",[["assets/images/xiuzang/scenes/scene-01.jpg","场景图 · 机关门"],["assets/images/xiuzang/scenes/scene-02.jpg","场景图 · 检测室"],["assets/images/xiuzang/scenes/scene-03.jpg","场景图 · 机械手细节"],["assets/images/xiuzang/scenes/scene-04.jpg","360 全景 · 360 全景 04"],["assets/images/xiuzang/scenes/scene-05.jpg","360 全景 · 360 全景 05"],["assets/images/xiuzang/scenes/scene-06.jpg","场景图 · 圆形机关空间"],["assets/images/xiuzang/scenes/scene-07.jpg","场景图 · 场景图 07"],["assets/images/xiuzang/scenes/scene-08.jpg","场景图 · 场景图 08"],["assets/images/xiuzang/scenes/scene-09.jpg","场景图 · 藏忆阁 · 书架与地面光纹"],["assets/images/xiuzang/scenes/scene-10.jpg","场景图 · 藏忆阁 · 侧光"],["assets/images/xiuzang/scenes/scene-11.jpg","场景图 · 藏忆阁 · 藏品陈列"],["assets/images/xiuzang/scenes/scene-12.jpg","场景图 · 场景图 12"],["assets/images/xiuzang/scenes/scene-13.jpg","360 全景 · 360 全景 13"],["assets/images/xiuzang/scenes/scene-14.jpg","360 全景 · 360 全景 14"],["assets/images/xiuzang/scenes/scene-15.jpg","道具参考 · 转运舱 · 造型方案"],["assets/images/xiuzang/scenes/scene-16.jpg","道具参考 · 转运舱 · 设定稿"],["assets/images/xiuzang/scenes/scene-17.jpg","场景图 · 场景图 17"],["assets/images/xiuzang/scenes/scene-18.jpg","场景图 · 场景图 18"],["assets/images/xiuzang/scenes/scene-19.jpg","场景图 · 场景图 19"],["assets/images/xiuzang/scenes/scene-20.jpg","场景图 · 场景图 20"],["assets/images/xiuzang/scenes/scene-21.jpg","场景图 · 场景图 21"],["assets/images/xiuzang/scenes/scene-22.jpg","场景图 · 场景图 22"],["assets/images/xiuzang/scenes/scene-23.jpg","场景图 · 场景图 23"],["assets/images/xiuzang/scenes/scene-24.jpg","场景图 · 培养室"],["assets/images/xiuzang/scenes/scene-25.jpg","场景图 · 培养室 · 同组场景"],["assets/images/xiuzang/scenes/scene-26.jpg","360 全景 · 360 全景 26"],["assets/images/xiuzang/scenes/scene-27.jpg","360 全景 · 360 全景 27"],["assets/images/xiuzang/scenes/scene-28.jpg","360 全景 · 360 全景 28"],["assets/images/xiuzang/scenes/scene-29.jpg","360 全景 · 360 全景 29"],["assets/images/xiuzang/scenes/scene-30.jpg","360 全景 · 360 全景 30"],["assets/images/xiuzang/scenes/scene-31.jpg","360 全景 · 360 全景 31"],["assets/images/xiuzang/scenes/scene-32.jpg","场景图 · 场景图 32"],["assets/images/xiuzang/scenes/scene-33.jpg","360 全景 · 360 全景 33"],["assets/images/xiuzang/scenes/scene-34.jpg","360 全景 · 360 全景 34"],["assets/images/xiuzang/scenes/scene-35.jpg","360 全景 · 360 全景 35"],["assets/images/xiuzang/scenes/scene-36.jpg","场景图 · 场景图 36"],["assets/images/xiuzang/scenes/scene-37.jpg","场景图 · 场景图 37"],["assets/images/xiuzang/scenes/scene-38.jpg","场景图 · 环形空间 · 红光版本"],["assets/images/xiuzang/scenes/scene-39.jpg","360 全景 · 环形空间 · 全景"]]],["预告分镜",[["assets/images/xiuzang/xiuzang_pv_board_01.jpg","PV 分镜原稿 · 第 1 页"],["assets/images/xiuzang/xiuzang_pv_board_02.jpg","PV 分镜原稿 · 第 2 页"],["assets/images/xiuzang/xiuzang_pv_board_03.jpg","PV 分镜原稿 · 第 3 页"],["assets/images/xiuzang/xiuzang_pv_board_04.jpg","PV 分镜原稿 · 第 4 页"],["assets/images/xiuzang/xiuzang_pv_board_05.jpg","PV 分镜原稿 · 第 5 页"]]],["分集开发",[["assets/images/xiuzang/xiuzang_story_ep1.jpg","第 1 集 · 分镜表与草图"],["assets/images/xiuzang/xiuzang_story_pv2.jpg","原表标签：PV 预告／第 2 集"],["assets/images/xiuzang/xiuzang_story_ep3.jpg","第 3 集 · 分镜表"],["assets/images/xiuzang/xiuzang_story_chars.jpg","跨集素材 · 分镜角色表"]]],["道具",[["assets/images/xiuzang/props/transfer-01.jpg","转运舱 · 方案一"],["assets/images/xiuzang/props/transfer-02.jpg","转运舱 · 方案二"],["assets/images/xiuzang/props/detector.jpg","小型检测器"],["assets/images/xiuzang/props/nutrition.jpg","营养液"]]]],"links":[["docs/daozang_worldbuilding.pdf","四域设定集 · 191 页"],["docs/xiuzang_script.pdf","预告片剧本 · 14 页"],["docs/xiuzang_pv_storyboard.pdf","完整分镜 · 30 页"]],"note":"先看染婆的银项圈和墨尘手指上的靛蓝，再回到片里看两次握手。预告分镜与分集开发资料分开展示。"},"ai_yangyangtang":{"title":"《盐阳叹》","groups":[["成片对照",[["images/film-notes/yangyangtang-19.jpg","道具｜剑：用来交代廪君的选拔"],["images/film-notes/yangyangtang-28.jpg","场景｜清江水域与舟"],["images/film-notes/yangyangtang-61.jpg","视觉意象｜蓝蝶群"]]]],"links":[["assets/case-materials/yangyangtang-script.html","打开《盐阳叹》剧本与设定 · 网页阅读"]],"note":"从《巴务相》的选首领、过滩压缩到剑与舟。把时间留给盐神阻行与诀别。成片用短弓影带过动作，把尾段留给歌声和蓝蝶。"},"ai_doubao":{"title":"《小奶与小美》","groups":[["角色原图",[["assets/case-materials/doubao-red-scarf-turnaround.webp","红围巾角色｜正面特写与正、侧、背三视图"],["assets/case-materials/doubao-winged-dragon.webp","飞翼造型｜角色正面资产原图"],["assets/case-materials/doubao-ep2-asset-02.webp","金鬃四足形态"],["assets/case-materials/doubao-ep2-asset-03.webp","黄衣角色 · 站姿"],["assets/case-materials/doubao-ep2-asset-04.webp","奶龙 · 粉色长发圆肚"],["assets/case-materials/doubao-ep2-asset-05.webp","奶龙 · 豹纹披肩迪斯科"],["assets/case-materials/doubao-ep2-asset-06.webp","奶龙 · 多头幼体 · 红蓝飘带"],["assets/case-materials/doubao-ep2-asset-07.webp","奶龙 · 金甲骷髅盾"],["assets/case-materials/doubao-ep2-asset-08.webp","奶龙 · 四足金鬃毛"],["assets/case-materials/doubao-ep2-asset-09.webp","奶龙 · 国风神兽水海"],["assets/case-materials/doubao-ep2-asset-10.webp","奶龙 · 东方龙形图腾"],["assets/case-materials/doubao-ep2-asset-11.webp","奶龙 · 黑红火焰纹紫珠"],["assets/case-materials/doubao-ep2-asset-12.webp","金甲角色 · 站姿"],["assets/case-materials/doubao-ep2-asset-13.webp","奶龙 · 学士帽法师 · 符纸蓝火"],["assets/case-materials/doubao-ep2-asset-14.webp","紫色学士帽法师 · 蓝火符纸"],["assets/case-materials/doubao-ep2-asset-15.webp","奶龙 · 熔岩态材质图"],["assets/case-materials/doubao-ep2-asset-16.webp","奶龙 · 冥幽态粉鬃"],["assets/case-materials/doubao-ep2-asset-17.webp","袋鼠 · 女仆装抱胸"],["assets/case-materials/doubao-ep2-asset-18.webp","袋鼠 · 古代武将12只群像"],["assets/case-materials/doubao-ep2-asset-20.webp","奶龙 · 田园武侠12只群像"],["assets/case-materials/doubao-ep2-asset-23.webp","袋鼠 · 18只带小传群像"],["assets/case-materials/doubao-ep2-asset-24.webp","袋鼠 · 混搭风12只群像"],["assets/case-materials/doubao-ep2-asset-25.webp","奶龙 · 黑西装商务"],["assets/case-materials/doubao-ep2-asset-26.webp","奶龙 · 粉POLO躺倒大脚"],["assets/case-materials/doubao-ep2-asset-27.webp","袋鼠 · 金黑花衫踩凳"],["assets/case-materials/doubao-ep2-asset-28.webp","袋鼠 · 白T拖鞋日常"],["assets/case-materials/doubao-ep2-asset-29.webp","金羽形态 · 设计备选"],["assets/case-materials/doubao-ep2-asset-30.webp","袋鼠 · 战甲皮肤三格"],["assets/case-materials/doubao-ep2-asset-31.webp","袋鼠 · 黄夹克紫发虎纹"]]],["场景原图",[["assets/case-materials/doubao-ep2-scene.webp","红光战场 · 场景构图与氛围设定"]]],["道具原图",[["assets/case-materials/doubao-ep2-asset-21.webp","阵营旗 · 袋鼠红旗"],["assets/case-materials/doubao-ep2-asset-22.webp","阵营旗 · 奶龙黑旗"]]],["成片对照",[["images/film-notes/doubao-12.jpg","角色与版式｜记者豆包、新闻直播包装"],["images/film-notes/doubao-20.jpg","角色表演｜记者镜头与直播画面"],["images/film-notes/doubao-29.jpg","角色与场景｜对峙双方"]]]],"links":[["assets/case-materials/doubao-script.html","打开第 2 集《混战》v17 剧本 · 网页阅读"],["assets/case-materials/doubao-ep2-shotlist.html","19 组分镜与生成提示词"],["assets/case-materials/clan-scene-reference.html","共用场景参考"]],"note":"先用新闻播报建立一本正经的口吻，再用踩旗照交代冲突。来电打断对决，剪辑保留双方等待的反应，笑点落在动作突然停下来。"},"ai_yegou":{"title":"《野生狗奶》","groups":[["角色原图",[["assets/case-materials/yegou-character-01.webp","黑红长袍角色 · 正面特写与三视图"],["assets/case-materials/yegou-character-02.webp","蓝发银衣角色 · 正面特写与三视图"],["assets/case-materials/yegou-character-03.webp","浅蓝衣角色 · 正面特写与三视图"],["assets/case-materials/yegou-character-04.webp","束发黑白衣角色 · 正面特写与三视图"],["assets/case-materials/yegou-character-05.webp","蓝鬃兽人铠甲 · 正面特写与三视图"]]],["场景原图",[["assets/case-materials/yegou-scene.webp","遗迹大殿 · 场景设定图"]]],["后期留档",[["assets/case-materials/yegou-upscale.jpg","后期验收：960×544 原片与 1920×1088 上线版对比"]]],["成片对照",[["images/film-notes/yegou-2.jpg","道具｜蓝白包装，追逐中的识别锚点"],["images/film-notes/yegou-6.jpg","角色与道具｜抢夺发生时的持物关系"],["images/film-notes/yegou-218.jpg","角色关系｜少年与首领的回忆"]]]],"links":[["assets/case-materials/yegou-script.html","打开最终修订开拍版剧本 · 网页阅读"],["assets/case-materials/yegou-shotlist.html","阅读 16 场分镜与生成提示词"],["assets/case-materials/clan-scene-reference.html","共用场景参考"]],"note":"先让观众看清道具，再通过持物人和对手的反应交代每一轮换手。少年折返时补关系回忆，最后才揭开他抢奶是为了救人。"},"ai_dasheng":{"title":"《灾厄战线》","groups":[["后期留档",[["assets/case-materials/dasheng-cover-a.jpg","封面候选 A｜看见人物与巨兽眼睛的尺度差"],["assets/case-materials/dasheng-cover-b.jpg","封面候选 B｜把焦点压在竖瞳上"]]],["成片对照",[["images/film-notes/dasheng-5.jpg","生物｜巨兽竖瞳与人物尺度"],["images/film-notes/dasheng-25.jpg","能力效果｜掌心水旋"],["images/film-notes/dasheng-89.jpg","能力效果｜力量汇流与灾害尺度"]]]],"links":[["assets/case-materials/dasheng-script.html","打开剧本、设定与 5 张角色三视图 · 网页阅读"]],"note":"先用巨兽竖瞳和人影建立比例。在巨浪与掌心之间匹配水旋形态，交代能力。最后把联手一击拉远到太空尺度，留下威胁。"},"ai_cannes":{"title":"《倒退的棕榈叶》","groups":[["生成画布",[["assets/case-materials/cannes-tapnow-workflow.webp","TapNow 团队画布｜角色和场景参考、静帧与视频节点的实际连线"],["assets/case-materials/cannes-teddy-node-preview.webp","玩具熊｜从项目画布下载的节点预览（200 × 112，不是高清原件）"]]],["成片对照",[["images/film-notes/cannes-65.jpg","角色与场景｜江澜、傍晚车内"],["images/film-notes/cannes-158.jpg","场景｜影节宫台阶，承载父女站位"],["images/film-notes/cannes-206.jpg","角色与道具｜长大的小雨、布偶熊"]]]],"links":[["assets/case-materials/cannes-script.html","归档剧本"]],"note":"车内承诺和生日闪回穿插，让观众先知道父亲曾经失约。影节宫用台阶距离拍他的选择。病房监护声先进入幻境，最后画面回到海边。"}};
+// Existing film records, grouped by their production stage. No requests before opening.
+function createFilmArchive(records){
+ const host=document.querySelector('#playerModal .playback-quality');
+ const entry=document.createElement('button');
+ entry.className='folio-open';entry.type='button';entry.hidden=true;
+ entry.setAttribute('aria-haspopup','dialog');
+ host.insertBefore(entry,host.lastElementChild);
+ const panel=document.createElement('dialog');
+ panel.className='folio';panel.setAttribute('aria-labelledby','folio-title');
+ panel.innerHTML='<header><div><small>PRODUCTION FILES</small><h2 id="folio-title"></h2></div><button type="button" class="folio-close" aria-label="关闭制作档案" autofocus>×</button></header><div class="folio-pages"><nav aria-label="制作阶段"></nav><div class="folio-info"></div><div class="folio-grid"></div></div>';
+ const zoom=document.createElement('dialog');
+ zoom.className='folio-zoom';zoom.setAttribute('aria-label','大图预览');
+ zoom.innerHTML='<button class="folio-close" aria-label="关闭大图">×</button><img alt=""><footer><button aria-label="上一张">←</button><span aria-live="polite"></span><button aria-label="下一张">→</button></footer>';
+ document.body.append(panel,zoom);
+ for(const box of [panel,zoom]){
+   box.querySelector('.folio-close').onclick=()=>box.close();
+   box.onclick=e=>{ if(e.target===box && box===zoom)box.close(); };
+   box.addEventListener('keydown',e=>{
+     e.stopPropagation();
+     if(box===zoom&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();show(pos+(e.key==='ArrowRight'?1:-1))}
+   });
+ }
+ const nav=panel.querySelector('nav'),grid=panel.querySelector('.folio-grid'),page=panel.querySelector('.folio-pages'),info=panel.querySelector('.folio-info');
+ const main=document.querySelector('#modalVideo');
+ let id,items,pos=0,last,tab=0;
+ function node(tag,txt,dst){const el=document.createElement(tag);el.textContent=txt;dst.append(el);return el}
+ function load(img,f,width){
+   const base='https://chenjinyu-portfolio.oss-cn-shanghai.aliyuncs.com/';
+   const url=base+(f.startsWith('images/')?'film-20261214-f7429ab0/':f.startsWith('assets/images/')?'portfolio-asset-preview-20261217/':'')+f;
+   const src=[url+'?x-oss-process=image/resize,w_'+width+'/format,jpg/quality,q_'+(width===800?84:93),f,url];
+   let i=0;
+   img.referrerPolicy='no-referrer';
+   img.onerror=()=>{ if(++i<src.length)img.src=src[i];else img.onerror=null };
+   img.src=src[0];
+ }
+ function show(n){
+   pos=(n+items.length)%items.length;
+   const [file,title]=items[pos],large=zoom.querySelector('img');
+   large.alt=title; load(large,file,2400);
+   zoom.querySelector('span').textContent=(pos+1)+' / '+items.length+'　'+title;
+   if(!zoom.open)zoom.showModal();
+ }
+ zoom.querySelector('footer button').onclick=()=>show(pos-1);
+ zoom.querySelector('footer button:last-child').onclick=()=>show(pos+1);
+ let start;
+ zoom.ontouchstart=e=>{start=e.touches.length===1?e.touches[0].clientX:null};
+ zoom.ontouchend=e=>{if(start!=null&&!e.touches.length&&window.visualViewport?.scale<=1){const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>58)show(pos+(dx<0?1:-1))}start=null};
+ zoom.onclose=()=>{zoom.querySelector('img').removeAttribute('src');last?.focus({preventScroll:true})};
+ function select(i){
+   tab=i;items=records[id].groups[i][1];grid.replaceChildren();
+   [...nav.children].forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));
+   items.forEach(([f,title],j)=>{
+     const button=node('button','',grid),img=node('img','',button);
+     button.setAttribute('aria-label','放大查看 '+title);
+     img.alt=title;img.loading='lazy';img.decoding='async';load(img,f,800);
+     node('span',title,button);
+     button.onclick=()=>{last=button;show(j)};
+   });
+   page.scrollTop=0;
+ }
+ function open(){
+   main.pause();
+   if(panel.dataset.work!==id){
+    const data=records[id];panel.dataset.work=id;
+    panel.querySelector('h2').textContent=data.title+' · 制作档案';
+    nav.replaceChildren();info.replaceChildren();
+    data.groups.forEach(([name,list],i)=>{
+      const b=node('button',name,nav);node('small',String(list.length).padStart(2,'0'),b);
+      b.onclick=()=>select(i);
+    });
+    node('p',data.note,info);
+    const links=node('div','',info);
+    for(const [f,txt] of data.links){
+     const link=node('a',txt+' ↗',links);
+     link.href=f.startsWith('docs/')?'doc-viewer.html?file='+encodeURIComponent(f)+'&work='+id:f;
+     link.target='_blank';link.rel='noopener';
+    }
+    select(0);
+   }
+   if(!panel.open)panel.showModal();
+ }
+ entry.onclick=open;
+ return key=>{
+   id=key;const data=records[key];
+   entry.hidden=!data;
+   if(!data)return;
+   entry.textContent='制作档案 ↗';
+   const inline=document.createElement('button');
+   inline.type='button';inline.className='folio-link';inline.setAttribute('aria-haspopup','dialog');
+   node('strong','制作档案',inline);
+   node('span',data.groups.map(([name,list])=>name+' '+list.length).join('　'),inline);
+   node('i','↗',inline);inline.onclick=open;
+   document.querySelector('#modalCase .film-reading')?.after(inline)
+ };
+}
+</script>
+<script>
 /* =====================================================================
    陈锦育 · 个人作品集 —— 前端脚本
    数据源：本文件内维护（纯原生 JS，无任何外部依赖）
@@ -3322,7 +3530,7 @@ function attachQuality(video, notify) {
       tools: ['Processing', '音画互动', '灯光联动'],
       poster: 'assets/images/itd_shange_v2.jpg',
       result: '', scale: '', teamSize: '',
-      desc: '声音与灯光交互装置：以《文山·沉积之书》影像为呈现载体，观众的声音与动作驱动灯光与画面回应，把「山歌」转译为空间中的声光回响。',
+      desc: '朝着装置唱一句，灯光和《文山·沉积之书》里的画面会接着回应你。',
       credit: '独立创作 · 中国好创意大赛 · 学术组国家级二等奖'
     },
     {
@@ -3334,7 +3542,7 @@ function attachQuality(video, notify) {
       team: '独立完成',
       tools: ['TouchDesigner', '粒子系统', '手势识别'],
       result: '', scale: '', teamSize: '',
-      desc: '壮锦·绣球非遗数字交互装置：蛙纹、花卉、祥云纹样转译为粒子，观众以自然手势操控纹样汇聚生长与解构重组。',
+      desc: '挥一挥手，把壮锦上的蛙纹、花卉和祥云打散，再看它们聚回绣球上。',
       credit: '独立创作 · 队长 · 米兰设计周国家级三等奖（指导教师：李紫阳、程思、刘琼）'
     },
     {
@@ -3346,7 +3554,7 @@ function attachQuality(video, notify) {
       team: '独立完成',
       tools: ['TouchDesigner', 'GPU 粒子', 'PowerShell / ffmpeg'],
       result: '', scale: '', teamSize: '',
-      desc: '非遗打铁花数字交互装置：1600℃ 铁水转译为 GPU 粒子，观众手势驱动铁火熔炼、迸发与绽放，让「看一次少一次」的打铁花可以被反复走近、反复体验。',
+      desc: '手一抬，铁花四散。用 TouchDesigner 试着重现铁水被击向夜空的那几秒。',
       credit: '独立创作 · 第十四届全国大学生数字媒体科技作品及创意竞赛参赛作品（编号 328499）'
     },
     {
@@ -3358,7 +3566,7 @@ function attachQuality(video, notify) {
       team: '计时赛团队',
       tools: ['TouchDesigner', '互动地图'],
       result: '', scale: '', teamSize: '',
-      desc: '恩施文旅融合创新计时赛作品，中国好创意大赛国家级三等奖。红花峰林景区十六景点交互游览地图。',
+      desc: '一张能自己选路线的地图，沿途是恩施红花峰林的十六处景点。',
       credit: '中国好创意大赛 · 国家级三等奖（“跃动峡谷，潮玩清江”文旅融合与创新计时赛）'
     },
     {
@@ -3370,7 +3578,7 @@ function attachQuality(video, notify) {
       team: '第九组协作',
       tools: ['TouchDesigner', 'MediaPipe', '心率传感'],
       result: '', scale: '', teamSize: '',
-      desc: '情绪可视化交互装置：心率传感与面部微表情（MediaPipe）实时驱动流体粒子，「心脉」被翻译成花与影。',
+      desc: '传感器读心跳，镜头读表情。试着不动声色，看看花影还会不会动。',
       credit: '组长（第九组）· 交互装置设计课程'
     },
     /* ---- 叁 · 影视创作 ---- */
@@ -3383,7 +3591,7 @@ function attachQuality(video, notify) {
       team: '独立完成',
       tools: ['After Effects', '动态图形合成'],
       result: '', scale: '', teamSize: '',
-      desc: '情绪物质化实验影像：缓慢流动的粘稠液体、机械与生物组织的碰撞、闪烁噪点，把难以宣泄的压抑转成视觉系统。',
+      desc: '黏液、齿轮和噪点挤在同一个画面里，一会儿缓慢流动，一会儿猛烈碰撞。',
       credit: '独立创作'
     },
     {
@@ -3395,7 +3603,7 @@ function attachQuality(video, notify) {
       team: '独立完成',
       tools: ['AI 生成', '实拍', '剪辑合成'],
       result: '', scale: '', teamSize: '',
-      desc: '丝绸之路主题影像：融合 AI 生成与实拍画面，从沙漠公路到森林、雪地、戈壁与城市高架，跨越古今讲述丝路传承。',
+      desc: '从沙漠公路到城市高架，用实拍和生成镜头走一趟丝路。',
       credit: '独立创作 · 影视创作课程'
     },
     {
@@ -3407,7 +3615,7 @@ function attachQuality(video, notify) {
       team: '双人合作（与焦星宇）',
       tools: ['实拍', '剪辑调色'],
       result: '', scale: '', teamSize: '',
-      desc: '雨中东湖的影像实验：刻意等待雨天拍摄，栈桥、荷叶、古亭在雨雾中如水墨，探索城市与自然的关系。',
+      desc: '雨雾遮住了东湖的远岸。栈桥、荷叶和亭子，只剩几层不同深浅的墨色。',
       credit: '与焦星宇合作 · 指导教师：彭隽'
     },
     {
@@ -3419,7 +3627,7 @@ function attachQuality(video, notify) {
       team: '独立完成',
       tools: ['剧本', '实拍', '剪辑调色'],
       result: '', scale: '', teamSize: '',
-      desc: '暖色调泡面创意短片：主角小吴从超市选购「茄皇」到宿舍煮食的线性叙事，把对家的思念藏进一碗面。',
+      desc: '从超市货架到宿舍的小锅，小吴买了一包面，也想起了家。',
       credit: '独立创作 · 指导教师：刘琼'
     },
     {
@@ -3431,7 +3639,7 @@ function attachQuality(video, notify) {
       team: '独立完成',
       tools: ['剧本', '实拍', '视听剪辑'],
       result: '', scale: '', teamSize: '',
-      desc: '视听语言课程短片：以暗调光影与手持镜头记录「早八」前后的宿舍深夜，把起床的挣扎拍成一场小型战役。',
+      desc: '明早八点有课，宿舍里的人却还没睡。',
       credit: '独立创作 · 视听语言课程'
     }
   ];
@@ -3865,15 +4073,15 @@ function attachQuality(video, notify) {
       foot: '技术上以 TouchDesigner 实时生成为核心：火花、锤打、涟漪、莲火四种视觉元素被转译为 GPU 粒子与图像粒子；观众的手势与位置实时驱动画面——靠近，星火聚拢；挥手，铁花迸发；伸手，莲在掌中绽开。'
     },
     {
-      title: '技术展示 · 工程化选片说明',
+      title: '四段录屏怎么选',
       src: '《铁火生花》成片自动化说明',
-      text: '技术展示段由 4 条录屏各出一条：选片不是凭感觉——把候选片段的平均 R/G/B、亮度、边缘能量算成特征向量，再按「最大最小距离」挑一组彼此差最远的，保证四个画面真的不同。',
+      text: '四条录屏里有不少相似的片段。我用脚本比较颜色、亮度和边缘细节，每条只留一段，尽量让四个画面各有看头。',
       foot: '入点同样量化：先做逐秒亮度 / 细节曲线，再取每条曲线里效果最饱满、且不跨越录屏内部跳变点的 6 秒；源 2496×1440 只裁底部 36px 成 16:9，Lanczos 缩放到 1080p，单次 h264_nvenc 编码。'
     },
     {
-      title: '剪辑文案 · 叙事拆解',
+      title: '从火星到花瓣',
       src: '东方美学视觉剪辑笔记',
-      text: '全片 100% 是 CG / 数字粒子特效，叙事弧线非常清楚：火 → 打铁花 → 金莲 → 落水。天然的「淬炼—碎裂—重生/开花」三段式隐喻，文案不是「提炼」而是「赋予」。',
+      text: '先看一团火被打散，再看火星落进水里。剪到金莲的时候，我想让人认出，那些花瓣就是刚才飞出去的火星。',
       foot: '发布文案方向（东方美学 · 治愈向）：「一束火落下来，是开端。被击碎的那一刻，万点金光散成星辰。而后它们沉进水面，开成了莲。」'
     }
   ];
@@ -4034,8 +4242,8 @@ function attachQuality(video, notify) {
     ai_xiuzhang: {
       world: '四域匠人靠手艺修行。染匠每用一次蜡染，就会淡忘一段往事里的感情。',
       setting: '旧文明崩塌后，幸存者靠四门手艺重建家园。刺绣消耗感情，烧窑耗去创作的热忱，木雕折损寿命。墨尘生活的墨染域以蜡染为生，染匠还记得发生了什么，却会失去当时的感受。永恒阁把这些代价收集起来，想让文明熬过下一场灾难。文明也许能留下，亲人之间的感情却在一点点消失。',
-      focus: '忘了一个人的名字，还记得怎么爱他吗？',
-      idea: '当时我看到的非遗短剧很少，想认真做一部。最先想清楚的是，蜡染在这个故事里能救谁，又会让谁失去什么。染婆用它护住墨尘，代价却是忘记了哄他睡觉的歌。我想把这段感情留在两个人的手上。',
+      focus: '失忆的墨尘，还记得那双手',
+      idea: '当时很少见到讲蜡染的短剧。我最想拍的是染婆把墨尘护在身后的那一刻。她救了孩子，却想不起哄他睡觉的歌。剪到这里，我把镜头留给她的手。',
       steps: [
         { at: 44, frame: 'images/film-notes/xiuzhang-46.56.jpg', title: '先看谁握着谁', text: '染婆俯下身，先是她的掌心贴着孩子的脸，再是两只手托住一只小手。切到端碗喝汤，墨尘已经长大，她还坐在他身边。' },
         { at: 61, frame: 'images/film-notes/xiuzhang-61.jpg', title: '让追逐停下来', text: '染婆掀起蓝色布浪挡住追兵。镜头从整座桥收回到两个人身上。刚刚撑起一片布海的人，现在连站都站不住了。' },
@@ -4060,8 +4268,8 @@ function attachQuality(video, notify) {
     ai_yangyangtang: {
       world: '在清江流域的传说里，五姓共推的首领要带族人迁徙，盐水女神却能以虫群遮住天日。',
       setting: '取材于湖北长阳的廪君传说。五姓以掷剑、浮舟选出首领，巴务相两次胜出，从此被尊为廪君。他率族人沿江迁徙，到了盐阳，盐水女神想留他共居。他不肯留下，女神化虫，虫群遮蔽日光。天不亮，船就走不了。短片把传说中的阻拦改写成了两个人的诀别。',
-      focus: '族人有了去路，廪君失去了谁？',
-      idea: '早期《巴务相》讲一个人怎样成为首领。《盐阳叹》只用剑和舟留下这段来历，把时间给了他成为首领之后最难做的一次选择。族人等着天亮，他却知道，天亮意味着再也见不到她。',
+      focus: '天亮以后，船还得走',
+      idea: '初稿叫《巴务相》，大半篇幅都在讲他怎么当上首领。后来我只留下掷剑、浮舟两个画面，好把时间留给最后那一箭。族人盼着天亮，廪君却知道，天一亮就再也见不到她了。',
       steps: [
         { at: 19, frame: 'images/film-notes/yangyangtang-19.jpg', title: '剑与舟先说清身份', text: '剑从光里显形，随后切到浪中的小舟。两件东西对应推举首领的两场考验。先让观众知道他是怎么当上首领的，再看女神挽留他，就明白这一船人也在等他做决定。' },
         { at: 45, frame: 'images/film-notes/yangyangtang-45.jpg', title: '把那一箭剪得很短', text: '蓝色水光转红，岩壁上闪过拉弓的剪影，随即又切回冷色水光里的人影。动作只占一瞬，歌声响起来时，观众已经在看一场告别。' },
@@ -4081,8 +4289,8 @@ function attachQuality(video, notify) {
     ai_doubao: {
       world: '部落决斗是一场全网直播。记者掌握开场和暂停，连挑战者也能打进热线约战。',
       setting: '热梗里的角色各自组成部落，旗帜代表整个部落的脸面。奶龙频道把两边的冲突做成现场直播。记者豆包既要报道，又要主持对决。她的手机一响，连刚才打得不可开交的双方都得等她。',
-      focus: '一场决斗，为什么得等记者接完电话？',
-      idea: '选这组热梗，起点很直接，想借大家熟悉的角色吸引点击。可观众认出角色只需要一秒。我把记者放到冲突中间，让一个日常的接电话动作改变整场决斗的节奏。',
+      focus: '等记者接完这通电话',
+      idea: '一开始就是想蹭热梗。我把笑点留在大家停手的那几秒。电话响了，记者接起来，刚才还拼命的两边居然都在等她。我把这段尴尬留长了一点。',
       steps: [
         { at: 12, frame: 'images/film-notes/doubao-12.jpg', title: '先把新闻播正经', text: '频道台标、滚动信息和现场连线都很像新闻。记者一本正经地介绍双方，镜头一转，列队等候的却是一群表情包式的角色。' },
         { at: 29, frame: 'images/film-notes/doubao-29.jpg', title: '让一张照片挑起争端', text: '把踩旗照插进两个人的对峙。观众一眼就懂火气从哪来，接下来的叫阵和大场面越当真，事情就越好笑。' },
@@ -4101,8 +4309,8 @@ function attachQuality(video, notify) {
     ai_yegou: {
       world: '这个江湖把一盒普通包装的奶奉为至宝。谁抢到它，谁就会被所有人追赶。',
       setting: '来自不同阵营的高手都在追逐一盒“野生狗奶”。包装一换手，刚才的追兵就可能变成被追的人。对别人来说，夺到它意味着赢。只有那个早早离场的少年知道，自己还有一个人要救。',
-      focus: '等大家抢累了，才告诉观众他为什么非要赢',
-      idea: '我想借热梗吸引人点开，再试一试，一个很荒唐的东西能不能撑起四分钟的故事。前面让观众跟着包装跑，等大家觉得少年只是个投机者，才给他一段和首领相处的回忆。',
+      focus: '这盒奶到了谁手里',
+      idea: '我想试试，一个热梗能撑多久。前半段只管跟着盒子跑，谁拿到谁就成了靶子。少年折返时才插进他和首领的回忆。到这里，观众才知道他为什么非得把奶抢回来。',
       steps: [
         { at: 2, frame: 'images/film-notes/yegou-2.jpg', title: '先给宝物一个特写', text: '庄重的旁白配发光的包装，下一拍就有人伸手来抢。先让观众看清争的是一盒奶，才知道这场大战有多夸张。' },
         { at: 50, frame: 'images/film-notes/yegou-50.jpg', title: '换人时先看反应', text: '追逐突然切成一格格瞪大的眼睛，再亮出拿着奶的新对手。多人混战里，每次回到蓝白包装，观众都能重新找到该追的人。' },
@@ -4121,8 +4329,8 @@ function attachQuality(video, notify) {
     ai_dasheng: {
       world: '巨兽以恐惧为食，灾害越大，它们越强。清障者用自己的寿命换取阻止它们的力量。',
       setting: '同一座城市里，普通人看到的是海啸、山火和倒塌的楼房，清障者能看见藏在灾害背后的巨兽。人越恐惧，怪物越强，下一次灾害就越猛烈。能打断这个循环的人，每次动用力量都要付出寿命。',
-      focus: '同一场海啸，普通人和清障者看见了什么？',
-      idea: '先让人看到一只眼睛能有多大，再看角色怎样把海啸收进掌心。力量的尺度来回改变，普通人眼中的天灾，才变成了一场有人能出手、也有人会付出代价的战斗。',
+      focus: '一场海啸，两种目击',
+      idea: '我先给了巨兽的眼睛一个近景，旁边的人小得几乎看不见。再把海上的漩涡切到清障者的掌心。前一个镜头交代他面对的东西有多大，后一个镜头才轮到他出手。',
       steps: [
         { at: 5, frame: 'images/film-notes/dasheng-5.jpg', title: '让人小到几乎看不见', text: '先让竖瞳占满银幕，再露出眼睛前的几个人影。观众用人的身高一比，才知道刚才那片火光只是一只眼睛。' },
         { at: 25, frame: 'images/film-notes/dasheng-25.jpg', title: '把海啸缩进掌心', text: '从海上的巨浪切到掌心的水旋，再看角色迎上浪头。水的形态把两个景别连在一起，也交代了她能做什么。' },
@@ -4141,8 +4349,8 @@ function attachQuality(video, notify) {
     ai_cannes: {
       world: '这家影院每放一部电影，时间就倒退一年。江澜能重看过去，却未必能改变它。',
       setting: '车祸把江澜带进一座能倒转时间的影院。每看一部电影，他就回到一年前。放映厅外是电影节的红毯，银幕里却藏着一次次失约。现实中的病房不受影院支配，监护仪的滴声会穿进他的幻境。',
-      focus: '时间可以倒退，错过的生日能重来吗？',
-      idea: '同一个戛纳，江澜想到的是走上红毯，小雨想到的是和爸爸一起去海边。把父女放在台阶两端，江澜往哪边走，观众就能看出这一次他选了什么。',
+      focus: '爸爸说的戛纳，小雨记得的海边',
+      idea: '江澜惦记的是走红毯，小雨记得的却是爸爸答应过要带她去海边。剪到影节宫，我把父女留在台阶两端，等江澜自己走出这一步。',
       steps: [
         { at: 65, frame: 'images/film-notes/cannes-65.jpg', title: '先听爸爸答应', text: '车里刚许下看海的承诺，画面就回到上次生日。爸爸那次也答应了。话音刚落，他已经坐回电脑前，小雨独自吹灭了蜡烛。再切回车里，她正兴奋地跟小熊报喜。' },
         { at: 158, frame: 'images/film-notes/cannes-158.jpg', title: '让他往下走', text: '影节宫的台阶原本通向荣誉。现在女儿站在最下面。先看两端的距离，再看父女的脸，江澜朝她奔去时，选择已经说清了。' },
@@ -4159,12 +4367,12 @@ function attachQuality(video, notify) {
       docs: []
     },
     itd_ironfire: {
-      focus: '非遗视觉转译 / 实时粒子 / ffmpeg 成片自动化',
-      idea: '将打铁花的火光、迸发与绽放转译为数字粒子，以交互视觉延续这一非遗主题的观看体验，并用脚本实现成片工程化构建。',
+      focus: '铁花落下去之前',
+      idea: '我把打铁花拆成蓄势、飞散和下落三个动作。手势触发铁花以后，要留意火星在空中停多久。拖得太长像烟花，落得太快又看不清弧线。',
       steps: [
-        { title: '概念与镜头', text: '概念卡确定黑金视觉基调，分镜脚本编排镜头、时长与声音。' },
-        { title: '交互与视觉', text: '使用 TouchDesigner 制作粒子视觉，工程清单包含图像粒子跟随、湍流与沉浸式空间。' },
-        { title: '成片自动化工具', text: '编写 PowerShell + ffmpeg 构建脚本与批量字卡脚本，自动完成分段剪接、字卡叠加与硬件编码。' }
+        { title: '分镜里的火光', text: '先用黑底压住环境，等锤子落下去再让火光铺满画面。每个落点都在分镜里标了时间和声音。' },
+        { title: '手势与火星', text: '靠近时，火星往一起聚。挥手时，粒子散开。我在 TouchDesigner 里用湍流打破整齐的轨迹。' },
+        { title: '反复出片', text: '字卡和录屏经常要换。我写了 PowerShell 脚本，让 ffmpeg 按时间表剪接、叠字，再一次编码。' }
       ],
       images: ['images/process/concept_card.jpg', 'images/process/storyboard_1.jpg', 'images/gallery/board_ironfire.jpg'],
       docs: [
@@ -4175,34 +4383,34 @@ function attachQuality(video, notify) {
       ]
     },
     itd_yixiu: {
-      focus: '非遗纹样 / 手势识别 / 粒子视觉',
-      idea: '以壮锦与绣球为主题，将蛙纹、花卉、祥云组织为可汇聚、解构与重组的粒子视觉。',
+      focus: '蛙纹散开以后',
+      idea: '我想让人把手伸进一幅壮锦里。纹样散开时还能认出蛙纹的轮廓，等粒子重新聚拢，花卉和祥云才显出来。',
       steps: [
-        { title: '文化元素', text: '围绕壮锦、绣球与传统纹样建立视觉主题，保留图案的识别特征。' },
-        { title: '交互表达', text: '通过 TouchDesigner 与手势识别，将观众动作与纹样变化连接起来。' },
-        { title: '成果呈现', text: '以作品视频与竞赛展板呈现方案，获米兰设计周国家级三等奖。' }
+        { title: '选纹样', text: '蛙纹看轮廓，花卉看层次。我选了散成小点后还认得出的图案。' },
+        { title: '手势识别', text: 'TouchDesigner 读取手势，让同一组粒子在散开和聚拢之间变化。' },
+        { title: '展板', text: '把原纹样和互动后的样子放在一起，方便对照。作品获米兰设计周国家级三等奖。' }
       ],
       images: ['images/gallery/board_yixiu.jpg'],
       docs: []
     },
     itd_shange: {
-      focus: 'Processing / 音画互动 / 声光表达',
-      idea: '以声音与视觉的实时关联为创作方向，将「山歌」延展为空间中的声光回应。',
+      focus: '灯光怎样接住一声山歌',
+      idea: '山歌里有一唱一答。这里只有一个人开口，接下一句的是墙上的光。',
       steps: [
-        { title: '主题', text: '围绕山歌与回响构思声音、灯光和视觉之间的关系。' },
-        { title: '实现', text: '以 Processing 音画互动为技术基础，相关核心源码可供阅读。' },
-        { title: '成果', text: '获中国好创意大赛学术组国家级二等奖。' }
+        { title: '回声', text: '人站在原地唱，光从别处亮起来。两者之间的距离让人觉得声音走了出去。' },
+        { title: '现场输入', text: '用 Processing 读取声音，灯光和画面随之变化。下方附有程序。' },
+        { title: '个人分工', text: '我负责装置构思、音画程序和灯光联调。作品获中国好创意大赛学术组国家级二等奖。' }
       ],
       images: [],
       docs: []
     },
     itd_honghua: {
-      focus: 'TouchDesigner 互动地图 / 恩施文旅计时赛 / 国家级三等奖',
-      idea: '围绕恩施红花峰林景区十六个核心景点，构建可交互游览的数字文旅地图，并结合《红仓》《江仓》文旅 IP 延展视觉体验。',
+      focus: '十六个景点，先看到哪一个',
+      idea: '红花峰林有十六处景点。做地图时，我先按游览路线排位置，再把《红仓》和《江仓》放进沿途的画面里。',
       steps: [
-        { title: '文旅调研与景点梳理', text: '提炼红花峰林与清江地域文化符号，将十六处景点组织为清晰的空间游览动线。' },
-        { title: 'TD 互动地图实现', text: '在计时赛周期内使用 TouchDesigner 完成地图交互逻辑与视觉反馈，兼顾导览清晰度与趣味性。' },
-        { title: '展板呈现与获奖成果', text: '配合恩施文旅展板与角色 IP 视觉完成汇报展示，获中国好创意大赛国家级三等奖。' }
+        { title: '梳理路线', text: '我先把十六处景点放回地图，沿着清江看它们的先后和远近。' },
+        { title: '选中景点', text: '我在 TouchDesigner 里做了景点选择和画面反馈，让人一眼看清自己点中了哪里。' },
+        { title: '地图与角色', text: '地图负责指路，角色负责介绍当地特色。作品获中国好创意大赛国家级三等奖。' }
       ],
       images: [
         'images/gallery/board_enshi.jpg',
@@ -4212,12 +4420,12 @@ function attachQuality(video, notify) {
       docs: []
     },
     itd_xinmai: {
-      focus: '心率传感 + MediaPipe / 情绪可视化 / 实时流体粒子',
-      idea: '将不可见的生理心率与面部微表情转译为实时流动的花影粒子，让观众的情绪波动在空间中具象可见。',
+      focus: '心跳和表情分开看',
+      idea: '心率传感器记录节拍，MediaPipe 捕捉脸上细小的变化。两组数据放到同一片花影里，表情很平静的时候，心跳依然会让画面动起来。',
       steps: [
-        { title: '多模态数据采集', text: '接入心率传感器与 MediaPipe 面部微表情识别，提取可驱动视觉变化的实时情绪参数。' },
-        { title: '流体粒子视觉映射', text: '在 TouchDesigner 中建立参数到粒子形态、流速与色彩的映射关系，呈现「心脉生花」的视觉隐喻。' },
-        { title: '小组协同与联调展示', text: '作为第九组组长统筹方案与实时联调，完成交互装置设计课程的现场体验演示。' }
+        { title: '两种输入', text: '心率来自传感器，面部变化由 MediaPipe 读取。两路信号分别进入画面。' },
+        { title: '粒子怎么动', text: '在 TouchDesigner 里把输入值分别接到粒子形状、流速和颜色上。' },
+        { title: '现场联调', text: '作为第九组组长，我和组员把感应、画面和现场演示串在一起，检查观众站到装置前能否看到反馈。' }
       ],
       images: [
         'assets/images/xinmai_board_1.jpg',
@@ -4232,23 +4440,23 @@ function attachQuality(video, notify) {
       ]
     },
     film_wusheng: {
-      focus: 'After Effects 动态视觉 / 情绪物质化 / 实验影像',
-      idea: '把难以宣泄的压抑情绪转译为粘稠液体、机械与生物组织碰撞及闪烁噪点，建立克制而具压迫感的实验视觉系统。',
+      focus: '让画面喘不过气',
+      idea: '黏液流得很慢，机械碰撞却来得很突然。我把两种速度剪在一起，又在中间插进闪烁的噪点，想拍出那种有话堵在喉咙里的感觉。',
       steps: [
-        { title: '情绪意象转译', text: '从材质质感与运动阻尼出发，确立暗调实验影像的视觉母题与节奏推进。' },
-        { title: 'AE 动态图形合成', text: '独立完成 After Effects 材质合成、噪点闪烁与镜头转场，突出声音与画面的张力。' },
-        { title: '成片与展板收束', text: '同步输出动态成片与结课展示展板，完整呈现实验影像的视觉概念。' }
+        { title: '两种速度', text: '液体拖得越慢，机械突然撞上来就越刺眼。' },
+        { title: '声音落点', text: '我在 After Effects 里合成材质和闪烁的噪点，把转场压在声音变化的位置。' },
+        { title: '展板选帧', text: '视频里靠快慢制造压迫感。到了展板上，就让两种材质在一帧里相遇。' }
       ],
       images: ['images/gallery/board_wusheng.jpg'],
       docs: []
     },
     film_silu: {
-      focus: 'AI 生成 × 实拍混剪 / 丝绸之路主题 / 跨时空叙事',
-      idea: '结合 AI 生成画面与实拍素材，串联沙漠公路、森林、雪地、戈壁与城市高架，跨越古今呈现丝绸之路的延续与变迁。海报为 AI 视觉延展（练习），非原画/实拍。',
+      focus: '从沙漠公路接到城市高架',
+      idea: '公路从画面里穿过去，沿途换成森林、雪地和戈壁，最后接回城市的高架桥。我把实拍和生成画面混在一起，靠路的走向把几个地方连起来。',
       steps: [
-        { title: '主题结构与场景串联', text: '按地理与时间双线索组织地貌切换，建立从古丝路到现代交通的视觉呼应。' },
-        { title: 'AI 与实拍风格融合', text: '统一 AI 生成镜头与实拍镜头的色彩影调与运动速度，减少跨媒介拼接割裂感。' },
-        { title: '节奏剪辑与音乐合成', text: '独立完成全片剪辑合成与调色，作为影视创作课程结课作品呈现。' }
+        { title: '沿路剪接', text: '从古丝路切到现代交通，画面里的路一直向前延伸。' },
+        { title: '实拍和生成', text: '先把相邻两段路的运动速度调近，再对照天空和地面的明暗。' },
+        { title: '后期', text: '我负责剪辑、合成和调色。音乐换段时，画面也从一种地貌进入下一种。' }
       ],
       images: [
         'assets/images/gen_film_silu_1_v2.jpg'
@@ -4256,23 +4464,23 @@ function attachQuality(video, notify) {
       docs: []
     },
     film_hucheng: {
-      focus: '雨景实拍实验 / 水墨影调调色 / 城市与自然',
-      idea: '刻意等待雨天前往东湖实地拍摄，以栈桥、荷叶与古亭在雨雾中的朦胧层次，探索城市空间与东方水墨意境的契合。',
+      focus: '等东湖下一场雨',
+      idea: '我和焦星宇特意等到下雨才去东湖。雨雾把远处的亭子冲淡，近处的荷叶却更黑了。调色时，我们把这层浓淡留了下来。',
       steps: [
-        { title: '气候等待与实地采风', text: '选择雨雾天气进行实拍，捕捉水面涟漪、雨幕反光与建筑剪影的自然肌理。' },
-        { title: '剪辑节奏与水墨调色', text: '与焦星宇合作完成镜头筛选、舒缓节奏剪辑与低饱和水墨风调色。' },
-        { title: '影像与海报延展', text: '同步完成《湖城烟雨》主题海报设计，统一短片与平面视觉气质。' }
+        { title: '等雨', text: '雨点落在水面上，把建筑的倒影一点点打散。远处的亭子只剩轮廓。' },
+        { title: '选镜头', text: '我和焦星宇一起挑镜头，给水面的变化留出时间，调色时再压低饱和度。' },
+        { title: '海报', text: '沿用片里的灰绿色和留白，让近处的荷叶从雾里显出来。' }
       ],
       images: ['images/gallery/poster_hucheng_1.jpg'],
       docs: []
     },
     film_qiehuang: {
-      focus: '暖调创意短片 / 剧本到成片 / 海报与展板全套',
-      idea: '以主角小吴从超市选购「茄皇」到宿舍煮食的日常线性叙事，借暖色调光影把对家的思念藏进一碗泡面里。',
+      focus: '宿舍里的一碗面',
+      idea: '小吴在超市挑了一包面，回宿舍烧水、煮面。拍到这儿，画面才慢慢暖起来。我希望观众想起自己在外面吃过的那一顿。',
       steps: [
-        { title: '剧本与视听策划', text: '独立撰写《茄皇》短片剧本，规划超市到宿舍的场景过渡与情感升温节点。' },
-        { title: '实拍与暖调剪辑', text: '突出食物热气、近景细节与暖色灯光，强化治愈日常的观看体验。' },
-        { title: '平面物料完整延展', text: '同步产出结课海报与展示展板，并保留完整剧本文档可供查阅。' }
+        { title: '从超市到宿舍', text: '写剧本时，我让小吴一路带着这包面。观众跟着它从货架走到宿舍。' },
+        { title: '热气和灯光', text: '锅里的热气要拍近，宿舍的灯要偏暖。这是小吴一天里终于能坐下来的一刻。' },
+        { title: '剧本与海报', text: '下方保留了剧本、海报和展板，可以对照纸上写的这顿饭和拍出来的样子。' }
       ],
       images: [
         'images/gallery/poster_qiehuang.jpg',
@@ -4283,12 +4491,12 @@ function attachQuality(video, notify) {
       ]
     },
     film_zaoba: {
-      focus: '校园题材短片 / 暗调手持镜头 / 视听语言训练',
-      idea: '以暗调光影与手持跟拍记录「早八」前后的宿舍深夜，把大学生起床的挣扎拍成一场充满张力的小型战役。',
+      focus: '离早八还有几个小时',
+      idea: '拍的是第二天起不来的故事，镜头却从前一晚的宿舍开始。手持摄影贴着人走，灯光也压得很暗，越到深夜，越替他们担心明早的闹钟。',
       steps: [
-        { title: '校园剧本创作', text: '围绕宿舍夜戏与清晨闹钟冲突撰写短片剧本，构建贴近真实生活的戏剧张力。' },
-        { title: '暗调光影与手持拍摄', text: '运用明暗对比与贴身手持运镜放大紧迫感，强化视听语言的情绪调度。' },
-        { title: '剪辑成片与剧本归档', text: '独立完成剪辑与声效设计，完整保留短片成片与原剧本 PDF。' }
+        { title: '从前一晚写起', text: '只拍早晨，很难讲清楚为什么起不来。我从前一晚宿舍里的动静开始写。' },
+        { title: '跟拍', text: '手持镜头跟着人走，暗处只留一点光，让视线落在眼前的动作上。' },
+        { title: '闹钟', text: '我负责剪辑和声音。闹钟响起来，前一晚拖着不睡的后果也就到了。' }
       ],
       images: [],
       docs: [
@@ -4961,11 +5169,13 @@ function attachQuality(video, notify) {
   var lastFocus = null;
   var currentWorkIdx = -1;
   var currentVideoUrl = '';
+  var mountArchive;
   var setQuality = attachQuality(modalVideo, function(url) {
     currentVideoUrl = url;
     hideVideoError();
   });
 
+  mountArchive = createFilmArchive(filmFiles);
   function renderProjectFacts(work) {
     if (!modalFacts) { return; }
     var rows = [];
@@ -4987,9 +5197,14 @@ function attachQuality(video, notify) {
     }).join('');
   }
 
+  function filmDocument(url) {
+    if (!url || !/\.pdf(?:#|$)/i.test(url) || !url.startsWith(IMG_BASE+'docs/')) return url;
+    var parts=url.slice(IMG_BASE.length).split('#page=');
+    return 'doc-viewer.html?file='+encodeURIComponent(parts[0])+(parts[1]?'&page='+encodeURIComponent(parts[1]):'');
+  }
   function filmReading(note) {
     var refs = (note.refs || []).map(function (ref) {
-      return '<a href="' + fileUrl(ref[1]) + '" target="_blank" rel="noopener noreferrer">' + ref[0] + ' ↗</a>';
+      return '<a href="' + filmDocument(fileUrl(ref[1])) + '" target="_blank" rel="noopener noreferrer">' + ref[0] + ' ↗</a>';
     }).join('');
     var shots = note.steps.map(function (step) {
       var time = ('0' + Math.floor(step.at / 60)).slice(-2) + ':' + ('0' + step.at % 60).slice(-2);
@@ -5083,7 +5298,7 @@ function attachQuality(video, notify) {
       }).join('') + '</ol>') +
       (photos ? '<div class="case-photos">' + photos + '</div>' : '') +
       (note.docs.length ? '<div class="case-links">' + note.docs.map(function (doc) {
-        return '<a href="' + doc.href + '" ' + (doc.download ? 'download' : 'target="_blank" rel="noopener"') + '>' +
+        return '<a href="' + filmDocument(doc.href) + '" ' + (doc.download ? 'download' : 'target="_blank" rel="noopener"') + '>' +
           '<span>' + doc.label + '</span><small>' + doc.kind + (doc.download ? ' ↓' : ' ↗') + '</small></a>';
       }).join('') + '</div>' : '') + '</section>';
   }
@@ -5105,6 +5320,7 @@ function attachQuality(video, notify) {
   var SHOWREEL_POSTER = imgUrl('assets/images/showreel_cover.jpg');
 
   function openShowreel() {
+    mountArchive('');
     setQuality();
     if (!modal) { return; }
     var escHint = document.querySelector('.modal-esc-hint');
@@ -5194,6 +5410,7 @@ function attachQuality(video, notify) {
     }
     byId('modalTags').innerHTML = work.tags.map(function (tag) { return '<li>' + tag + '</li>'; }).join('');
     byId('modalCase').innerHTML = renderProjectNotes(id);
+    mountArchive(id);
 
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
@@ -5313,7 +5530,7 @@ function attachQuality(video, notify) {
   /* 全局图片失败兜底：替换为内联 SVG 占位（灰底 + 作品名），避免破图 */
   document.addEventListener('error', function (e) {
     var t = e.target;
-    if (!t || t.tagName !== 'IMG') { return; }
+    if (!t || t.tagName !== 'IMG' || t.closest('.folio,.folio-zoom')) { return; }
     if (t.dataset.fallbackDone === '1') { return; }
     t.dataset.fallbackDone = '1';
     t.src = fallbackSvg(t.getAttribute('alt') || '作品画面');
@@ -5605,7 +5822,7 @@ let current=-1,chosen=0,hero=true,reading=false,hoverLine=-1;
 function move(){
  const h=innerHeight;let i=chapters.reduce((n,s,i)=>s.getBoundingClientRect().top<h*.33?i:n,0);
  if(i!==current){current=i;[rail,links].forEach(items=>items.forEach((a,k)=>a.classList.toggle('here',k===i)))}
- const r=poem.getBoundingClientRect();$('#mast').classList.toggle('paper',r.bottom<=42);hero=r.top>0;reading=r.top<h&&r.bottom>0;
+ const r=poem.getBoundingClientRect();$('#mast').classList.toggle('paper',r.bottom<=42);home.classList.toggle('under-mast',r.top<158);hero=r.top>0;reading=r.top<h&&r.bottom>0;
  if(reading){chosen=hoverLine>=0?hoverLine:Math.min(2,Math.max(0,Math.floor((h*.5-r.top)*3/r.height)));lines.forEach((a,k)=>a.classList.toggle('lit',k===chosen))}
 }
 lines.forEach((a,i)=>{a.onpointerenter=a.onfocus=()=>{hoverLine=i;move()};a.onpointerleave=a.onblur=()=>{hoverLine=-1;move()}});
@@ -5673,7 +5890,7 @@ function paint(n){
  const p=trail[i-1],q=trail[i];if(q.start)continue;
  const opacity=1-(n-q.n)/(q.down?2300:680);
  const width=(q.down?31:9)*Math.min(1,i/6)*opacity;
- c.strokeStyle='rgba(230,238,251,'+(.86*opacity)+')';c.lineWidth=Math.max(.2,width);
+ c.strokeStyle='rgba(182,211,255,'+(.86*opacity)+')';c.lineWidth=Math.max(.2,width);
  c.beginPath();c.moveTo(p.x,p.y);c.lineTo(q.x,q.y);c.stroke();
  }
 }
@@ -5699,6 +5916,33 @@ function face(n,t){
  }
 }
 
+// A single strip arrives, its registration edges disappear as the image settles.
+function splice(n){
+ if(raw||reduced||!cloud)return;
+ const age=n-t0-1420;
+ if(age<0)return;
+ const cycle=Math.floor(age/2980),u=(age%2980)/1590;
+ if(u>=1)return;
+ const vertical=cycle%2===1, span=vertical?F:D, long=vertical?D:F;
+ const at=[.34,.57,.47,.38,.25,.66,.55,.48][cycle%8]*span;
+ const thick=span*(cycle%3===1?.069:.041);
+ const dir=vertical?-1:(cycle%4===0?1:-1);
+ const t=1-Math.pow(1-u,4),offset=dir*long*(1-t)*.82;
+ const strength=Math.min(1,u*7,(1-u)*4);
+ a.save();
+ if(vertical){a.beginPath();a.rect(at,0,thick,D);a.clip()}
+ else{a.beginPath();a.rect(0,at,F,thick);a.clip()}
+ a.globalAlpha=strength*.84;a.fillStyle='#060710';a.fillRect(0,0,F,D);
+ a.globalAlpha=strength;
+ a.drawImage(cloud,vertical?0:offset,vertical?offset:0,F,D);
+ a.globalCompositeOperation='source-atop';
+ a.globalAlpha=strength*.75;a.fillStyle='#345dff';a.fillRect(0,0,F,D);
+ a.globalCompositeOperation='source-over';
+ a.globalAlpha=strength*.48;a.fillStyle='#7aeaff';
+ if(vertical)a.fillRect(at,0,1,D);else a.fillRect(0,at,F,1);
+ a.restore();
+ staticFace=false;
+}
 function waves(t){
  if(raw)return;
  b.clearRect(0,0,W,H);
@@ -5735,7 +5979,7 @@ function screen(t){
  for(let i=-22;i<=22;i++)for(let j=-22;j<=22;j++){
  const r=Math.hypot(i,j)/18,w=Math.sin(i*.34+t*1.22)*Math.cos(j*.26-t*.7);
  if(r>1+.16*w)continue;
- d.globalAlpha=Math.min(.9,(1+.16*w-r)*2.1);d.strokeStyle=w>.02?'#ff7532':'#bfc1c6';d.beginPath();d.arc(X+i*step,Y+j*step,step*(.21+.14*w),0,7);d.stroke()
+ d.globalAlpha=Math.min(.9,(1+.16*w-r)*2.1);d.strokeStyle=w>.84?'#788bfe':w>.02?'#e2e2e4':'#a1a1a3';d.beginPath();d.arc(X+i*step,Y+j*step,step*(.21+.14*w),0,7);d.stroke()
  }
  d.globalAlpha=1
 }
@@ -5743,8 +5987,17 @@ let prev=0;
 function frame(n,force){
  if(!force&&n-prev<31)return;
  prev=n;const t=reduced?0:n/1000;
- if(hero){face(n,t);waves(t);if(trail.length)paint(n)}
- if(reading||(force&&reduced))screen(t)
+ if(hero){face(n,t);if(!force)splice(n);waves(t);if(trail.length)paint(n)}
+ if(reading||(force&&reduced)){
+  screen(t);
+  const edge=$('#blueEdge');
+  let path='M0 60';
+  for(let i=0;i<=80;i++){
+    const y=31+9*Math.sin(i*.31+t)+3*Math.cos(i*.92-t*1.7)+3*Math.sin(i*2.4+t*.62);
+    path+='L'+i*15+' '+y.toFixed(1);
+  }
+  edge.setAttribute('d',path+'V90H0Z')
+ }
 }
 function tick(n){
  if(!document.hidden&&!menu.open&&!$('#reel31Dialog').open&&$('#playerModal').getAttribute('aria-hidden')!=='false'&&(hero||reading))frame(n,false);
